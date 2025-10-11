@@ -31,11 +31,11 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Number of Serving")]
         public int? Serving {  get; set; }
 
-        [DataType(DataType.Time)]
+        [DataType(DataType.Duration)]
         [Display(Name = "Preparation Time")]
         public TimeSpan? PreparationTime { get; set; }
 
-        [DataType(DataType.Time)]
+        [DataType(DataType.Duration)]
         [Display(Name = "Cooking Time")]
         public TimeSpan? CookingTime {  get; set; }
 
