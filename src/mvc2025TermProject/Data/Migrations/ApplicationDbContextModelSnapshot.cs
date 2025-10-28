@@ -282,8 +282,8 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<string>("Images")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Ingredient")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("IngredientID")
+                        .HasColumnType("int");
 
                     b.Property<string>("Instructions")
                         .IsRequired()
@@ -305,6 +305,8 @@ namespace mvc2025TermProject.Data.Migrations
                     b.HasKey("ID");
 
                     b.HasIndex("CategoryID");
+
+                    b.HasIndex("IngredientID");
 
                     b.ToTable("Recipes");
                 });
@@ -366,10 +368,21 @@ namespace mvc2025TermProject.Data.Migrations
                         .WithMany("Recipes")
                         .HasForeignKey("CategoryID");
 
+                    b.HasOne("mvc2025TermProject.Models.Ingredient", "Ingredient")
+                        .WithMany("Recipes")
+                        .HasForeignKey("IngredientID");
+
                     b.Navigation("Category");
+
+                    b.Navigation("Ingredient");
                 });
 
             modelBuilder.Entity("mvc2025TermProject.Models.Category", b =>
+                {
+                    b.Navigation("Recipes");
+                });
+
+            modelBuilder.Entity("mvc2025TermProject.Models.Ingredient", b =>
                 {
                     b.Navigation("Recipes");
                 });

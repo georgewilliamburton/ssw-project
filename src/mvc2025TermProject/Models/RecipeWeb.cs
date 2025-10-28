@@ -19,7 +19,9 @@ namespace mvc2025TermProject.Models
         public virtual Category? Category { get; set; }
 
         [Display(Name = "Ingredient")]
-        public string? Ingredient { get; set; }
+        public int? IngredientID { get; set; }
+
+        public virtual Ingredient? Ingredient { get; set; }
 
         [Required]
         public string? Instructions { get; set; }
@@ -71,6 +73,8 @@ namespace mvc2025TermProject.Models
         [Required]
         [Display(Name = "Ingredient Type")]
         public string? IngredientType { get; set; }
+
+        public virtual ICollection<Recipe>? Recipes { get; set; }
 
     }
 

@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +10,6 @@ using mvc2025TermProject.Models;
 
 namespace mvc2025TermProject.Controllers
 {
-    [Authorize]
     public class RecipesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -22,15 +20,13 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Recipes
-        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Recipes.Include(r => r.Category);
+            var applicationDbContext = _context.Recipes.Include(r => r.Category).Include(r => r.Ingredient);
             return View(await applicationDbContext.ToListAsync());
         }
 
         // GET: Recipes/Details/5
-        [AllowAnonymous]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -40,6 +36,7 @@ namespace mvc2025TermProject.Controllers
 
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
+                .Include(r => r.Ingredient)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (recipe == null)
             {
@@ -53,6 +50,7 @@ namespace mvc2025TermProject.Controllers
         public IActionResult Create()
         {
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName");
+            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName");
             return View();
         }
 
@@ -61,7 +59,7 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,RecipeName,CategoryID,Ingredient,Instructions,Tips,Images,Serving,PreparationTime,CookingTime")] Recipe recipe)
+        public async Task<IActionResult> Create([Bind("ID,RecipeName,CategoryID,IngredientID,Instructions,Tips,Images,Serving,PreparationTime,CookingTime")] Recipe recipe)
         {
             if (ModelState.IsValid)
             {
@@ -70,6 +68,7 @@ namespace mvc2025TermProject.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
+            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipe.IngredientID);
             return View(recipe);
         }
 
@@ -87,6 +86,7 @@ namespace mvc2025TermProject.Controllers
                 return NotFound();
             }
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
+            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipe.IngredientID);
             return View(recipe);
         }
 
@@ -95,7 +95,7 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,RecipeName,CategoryID,Ingredient,Instructions,Tips,Images,Serving,PreparationTime,CookingTime")] Recipe recipe)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,RecipeName,CategoryID,IngredientID,Instructions,Tips,Images,Serving,PreparationTime,CookingTime")] Recipe recipe)
         {
             if (id != recipe.ID)
             {
@@ -123,6 +123,7 @@ namespace mvc2025TermProject.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
+            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipe.IngredientID);
             return View(recipe);
         }
 
@@ -136,6 +137,7 @@ namespace mvc2025TermProject.Controllers
 
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
+                .Include(r => r.Ingredient)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (recipe == null)
             {
