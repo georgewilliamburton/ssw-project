@@ -58,11 +58,21 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("ID,IngredientName,IngredientType")] Ingredient ingredient)
         {
-            if (ModelState.IsValid)
+
+            //Create Ingredient
+
+            if (!IngredientExists(ingredient.IngredientName))
             {
-                _context.Add(ingredient);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                if (ModelState.IsValid)
+                {
+                    _context.Add(ingredient);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+            else
+            {
+                ModelState.AddModelError("IngredientName", $"The Indredient {ingredient.IngredientName} already exists");
             }
             return View(ingredient);
         }
@@ -99,6 +109,13 @@ namespace mvc2025TermProject.Controllers
             {
                 try
                 {
+                    //Edit INgredient
+                    if (IngredientExists(ingredient.IngredientName))
+                    {
+                        ModelState.AddModelError("IngredientName", $"The Ingredient Name {ingredient.IngredientName} already exists");
+                        return View(ingredient);
+                    }
+
                     _context.Update(ingredient);
                     await _context.SaveChangesAsync();
                 }
@@ -154,6 +171,10 @@ namespace mvc2025TermProject.Controllers
         private bool IngredientExists(int id)
         {
             return _context.Ingredients.Any(e => e.ID == id);
+        }
+        private bool IngredientExists(string? ingredientName)
+        {
+            return _context.Ingredients.Any(e => e.IngredientName == ingredientName);
         }
     }
 }

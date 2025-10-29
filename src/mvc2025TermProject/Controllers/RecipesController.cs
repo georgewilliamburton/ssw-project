@@ -61,11 +61,20 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("ID,RecipeName,CategoryID,IngredientID,Instructions,Tips,Images,Serving,PreparationTime,CookingTime")] Recipe recipe)
         {
-            if (ModelState.IsValid)
+            //Create Recipe
+            if (!RecipeExists(recipe.RecipeName))
             {
-                _context.Add(recipe);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                if (ModelState.IsValid)
+                {
+                    _context.Add(recipe);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+            else
+            {
+                ModelState.AddModelError("RecipeName", $"The Recipe {recipe.RecipeName} already exists");
+
             }
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
             ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipe.IngredientID);
@@ -106,6 +115,12 @@ namespace mvc2025TermProject.Controllers
             {
                 try
                 {
+
+                    if (RecipeExists(recipe.RecipeName))
+                    {
+                        ModelState.AddModelError("RecipeName", $"The Recipe Name {recipe.RecipeName} already exists");
+                        return View(recipe);
+                    }
                     _context.Update(recipe);
                     await _context.SaveChangesAsync();
                 }
@@ -165,6 +180,11 @@ namespace mvc2025TermProject.Controllers
         private bool RecipeExists(int id)
         {
             return _context.Recipes.Any(e => e.ID == id);
+        }
+
+        private bool RecipeExists(string? recipeName)
+        {
+            return _context.Recipes.Any(e => e.RecipeName == recipeName);
         }
     }
 }

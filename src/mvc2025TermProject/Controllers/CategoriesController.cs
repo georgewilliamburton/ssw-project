@@ -58,12 +58,19 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("ID,CategoryName,CategoryDescription")] Category category)
         {
-            if (ModelState.IsValid)
-            {
-                _context.Add(category);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+            if (!CategoryExists(category.CategoryName)){
+                if (ModelState.IsValid)
+                {
+                    _context.Add(category);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+            } else {
+                ModelState.AddModelError("CategoryName", $"The Category {category.CategoryName} already exists");
+                
             }
+
+            
             return View(category);
         }
 
@@ -99,6 +106,11 @@ namespace mvc2025TermProject.Controllers
             {
                 try
                 {
+                    if (CategoryExists(category.CategoryName))
+                    {
+                        ModelState.AddModelError("CategoryName", $"The Category Name {category.CategoryName} already exists");
+                        return View(category);
+                    }
                     _context.Update(category);
                     await _context.SaveChangesAsync();
                 }
@@ -154,6 +166,10 @@ namespace mvc2025TermProject.Controllers
         private bool CategoryExists(int id)
         {
             return _context.Categories.Any(e => e.ID == id);
+        }
+        private bool CategoryExists(string? CategoryName)
+        {
+            return _context.Categories.Any(e => e.CategoryName == CategoryName);
         }
     }
 }
