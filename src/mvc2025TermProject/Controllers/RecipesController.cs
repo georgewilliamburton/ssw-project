@@ -25,8 +25,28 @@ namespace mvc2025TermProject.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
+            IEnumerable<RecipeIndexViewModel> recipeList =
+               _context.Recipes.Select(s =>
+                   new RecipeIndexViewModel()
+                    {
+                        RecipeID = s.ID,
+                        RecipeName = s.RecipeName,
+                        CategoryName = s.CategoryID,
+                        Instructions = s.Instructions,
+                        Tips = s.Tips,
+                        Servings = s.Serving,
+                        PrepTimeMinutes = s.PreparationTime,
+                        CookTimeMinutes = s.CookingTime,
+                        //Image = "Image Awaiting Approval",
+                        CreationDate = s.CreationDate,
+                        RecipeStatus = s.Status
+                    }
+                );
+
             var applicationDbContext = _context.Recipes.Include(r => r.Category).Include(r => r.Owner);
-            return View(await applicationDbContext.ToListAsync());
+
+            //return View(await applicationDbContext.ToListAsync());
+            return View(recipeList);
         }
 
         // GET: Recipes/Details/5
