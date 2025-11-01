@@ -3,75 +3,120 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace mvc2025TermProject.Models
 {
-    public class Recipe
-    {
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int ID { get; set; }
+    //public enum RecipeStatus
+    //{
+    //    Draft,
+    //    Private,
+    //    Public,
+    //    Unlisted
+    //}
 
-        [Required]
-        [Display(Name = "Recipe Name")]
-        public string? RecipeName {  get; set; }
+    //public class Recipe
+    //{
+    //    [Key]
+    //    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    //    public int ID { get; set; }
 
-        [Display(Name = "Category")]
-        public int? CategoryID { get; set; }
+    //    [Required]
+    //    [Display(Name = "Recipe Name")]
+    //    public string? RecipeName {  get; set; }
 
-        public virtual Category? Category { get; set; }
+    //    [Display(Name = "Category")]
+    //    public int? CategoryID { get; set; }
 
-        [Display(Name = "Ingredient")]
-        public string? Ingredient { get; set; }
+    //    public virtual Category? Category { get; set; }
 
-        [Required]
-        public string? Instructions { get; set; }
+    //    //[Display(Name = "Ingredient")]
+    //    //public int? IngredientID { get; set; }
 
-        public string? Tips { get; set; }
+    //    //public virtual Ingredient? Ingredient { get; set; }
 
-        public string? Images { get; set; }
+    //    [Required]
+    //    public string? Instructions { get; set; }
 
-        [Display(Name = "Number of Serving")]
-        public int? Serving {  get; set; }
+    //    public string? Tips { get; set; }
 
-        [DataType(DataType.Duration)]
-        [Display(Name = "Preparation Time")]
-        public TimeSpan? PreparationTime { get; set; }
+    //    //public string? Images { get; set; }
 
-        [DataType(DataType.Duration)]
-        [Display(Name = "Cooking Time")]
-        public TimeSpan? CookingTime {  get; set; }
+    //    [Display(Name = "Number of Serving")]
+    //    public int? Serving {  get; set; }
 
-    }
+    //    //[DataType(DataType.Duration)]
+    //    //public TimeSpan? PreparationTime { get; set; }
 
-    public class Category
-    {
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int ID { get; set; }
+    //    [Display(Name = "Preparation Time")]
+    //    public int? PreparationTime { get; set; }
 
-        [Required]
-        [Display(Name = "Category Name")]
-        public string? CategoryName { get; set; }
+    //    //[DataType(DataType.Duration)]
+    //    //public TimeSpan? CookingTime {  get; set; }
 
-        [Display(Name = "Description")]
-        public string? CategoryDescription { get; set; }
+    //    [Display(Name = "Cooking Time")]
+    //    public int? CookingTime {  get; set; }
 
-        public virtual ICollection<Recipe>? Recipes { get; set; }
+    //    public double? Temperature { get; set; }
 
-    }
 
-    public class Ingredient
-    {
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int ID { get; set; }
+    //    [Display(Name = "Created On")]
+    //    [DataType(DataType.Date)]
+    //    public DateTime? CreationDate { get; set; }
 
-        [Required]
-        [Display(Name = "Ingredient Name")]
-        public string? IngredientName { get; set; }
+    //    public RecipeStatus? Status { get; set; } = RecipeStatus.Draft;
 
-        [Required]
-        [Display(Name = "Ingredient Type")]
-        public string? IngredientType { get; set; }
+    //}
 
-    }
+    //public class Category
+    //{
+    //    [Key]
+    //    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    //    public int ID { get; set; }
+
+    //    [Required]
+    //    [Display(Name = "Category Name")]
+    //    public string? CategoryName { get; set; }
+
+    //    [Display(Name = "Description")]
+    //    public string? CategoryDescription { get; set; }
+
+    //    public bool? IsApproved {  get; set; } = false;
+
+    //    public virtual ICollection<Recipe>? Recipes { get; set; }
+
+    //}
+
+    //public class Ingredient
+    //{
+    //    [Key]
+    //    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    //    public int ID { get; set; }
+
+    //    [Required]
+    //    [Display(Name = "Ingredient Name")]
+    //    public string? IngredientName { get; set; }
+
+    //    [Required]
+    //    [Display(Name = "Ingredient Type")]
+    //    public string? IngredientType { get; set; }
+
+    //    public bool? IsApproved { get; set; } = false;
+
+        //public virtual ICollection<Recipe>? Recipes { get; set; }
+
+    //}
+
+    //public class RecipeIngredient
+    //{
+    //    [Display(Name = "Recipe")]
+    //    public int? RecipeID { get; set; }
+    //    public virtual Recipe? Recipe { get; set; }
+
+    //    [Display(Name = "Ingredient")]
+    //    public int? IngredientID { get; set; }
+    //    public virtual Ingredient? Ingredient { get; set; }
+
+    //    public int? Amount { get; set; }
+
+    //    public string? Unit { get; set; }
+       
+    //}
 
 }

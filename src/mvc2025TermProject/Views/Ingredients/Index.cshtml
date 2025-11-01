@@ -1,10 +1,10 @@
 ﻿@model IEnumerable<mvc2025TermProject.Models.Ingredient>
 
 @{
-    ViewData["Title"] = "Ingredient";
+    ViewData["Title"] = "Index";
 }
 
-<h1>@ViewData["Title"]</h1>
+<h1>Index</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
@@ -18,6 +18,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.IngredientType)
             </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsApproved)
+            </th>
             <th></th>
         </tr>
     </thead>
@@ -29,6 +32,9 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.IngredientType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsApproved)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |

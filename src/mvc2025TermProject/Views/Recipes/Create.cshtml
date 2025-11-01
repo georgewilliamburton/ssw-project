@@ -22,9 +22,8 @@
                 <select asp-for="CategoryID" class ="form-control" asp-items="ViewBag.CategoryID"></select>
             </div>
             <div class="form-group">
-                <label asp-for="Ingredient" class="control-label"></label>
-                <input asp-for="Ingredient" class="form-control" />
-                <span asp-validation-for="Ingredient" class="text-danger"></span>
+                <label asp-for="OwnerId" class="control-label"></label>
+                <select asp-for="OwnerId" class ="form-control" asp-items="ViewBag.OwnerId"></select>
             </div>
             <div class="form-group">
                 <label asp-for="Instructions" class="control-label"></label>
@@ -35,11 +34,6 @@
                 <label asp-for="Tips" class="control-label"></label>
                 <input asp-for="Tips" class="form-control" />
                 <span asp-validation-for="Tips" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Images" class="control-label"></label>
-                <input asp-for="Images" class="form-control" />
-                <span asp-validation-for="Images" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Serving" class="control-label"></label>
@@ -55,6 +49,21 @@
                 <label asp-for="CookingTime" class="control-label"></label>
                 <input asp-for="CookingTime" class="form-control" />
                 <span asp-validation-for="CookingTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Temperature" class="control-label"></label>
+                <input asp-for="Temperature" class="form-control" />
+                <span asp-validation-for="Temperature" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreationDate" class="control-label"></label>
+                <input asp-for="CreationDate" class="form-control" />
+                <span asp-validation-for="CreationDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <input asp-for="Status" class="form-control" />
+                <span asp-validation-for="Status" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
