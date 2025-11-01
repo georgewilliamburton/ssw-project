@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -11,9 +10,6 @@ using mvc2025TermProject.Models;
 
 namespace mvc2025TermProject.Controllers
 {
-
-
-    [Authorize]
     public class RecipesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -24,15 +20,13 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Recipes
-        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Recipes.Include(r => r.Category).Include(r => r.Ingredient);
+            var applicationDbContext = _context.Recipes.Include(r => r.Category).Include(r => r.Owner);
             return View(await applicationDbContext.ToListAsync());
         }
 
         // GET: Recipes/Details/5
-        [AllowAnonymous]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -42,7 +36,7 @@ namespace mvc2025TermProject.Controllers
 
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
-                .Include(r => r.Ingredient)
+                .Include(r => r.Owner)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (recipe == null)
             {
@@ -56,7 +50,7 @@ namespace mvc2025TermProject.Controllers
         public IActionResult Create()
         {
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName");
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName");
+            ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "Id");
             return View();
         }
 
@@ -65,25 +59,16 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,RecipeName,CategoryID,IngredientID,Instructions,Tips,Images,Serving,PreparationTime,CookingTime")] Recipe recipe)
+        public async Task<IActionResult> Create([Bind("ID,RecipeName,CategoryID,OwnerId,Instructions,Tips,Serving,PreparationTime,CookingTime,Temperature,CreationDate,Status")] Recipe recipe)
         {
-            //Create Recipe
-            if (!RecipeExists(recipe.RecipeName))
+            if (ModelState.IsValid)
             {
-                if (ModelState.IsValid)
-                {
-                    _context.Add(recipe);
-                    await _context.SaveChangesAsync();
-                    return RedirectToAction(nameof(Index));
-                }
-            }
-            else
-            {
-                ModelState.AddModelError("RecipeName", $"The Recipe {recipe.RecipeName} already exists");
-
+                _context.Add(recipe);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipe.IngredientID);
+            ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "Id", recipe.OwnerId);
             return View(recipe);
         }
 
@@ -101,7 +86,7 @@ namespace mvc2025TermProject.Controllers
                 return NotFound();
             }
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipe.IngredientID);
+            ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "Id", recipe.OwnerId);
             return View(recipe);
         }
 
@@ -110,7 +95,7 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,RecipeName,CategoryID,IngredientID,Instructions,Tips,Images,Serving,PreparationTime,CookingTime")] Recipe recipe)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,RecipeName,CategoryID,OwnerId,Instructions,Tips,Serving,PreparationTime,CookingTime,Temperature,CreationDate,Status")] Recipe recipe)
         {
             if (id != recipe.ID)
             {
@@ -121,12 +106,6 @@ namespace mvc2025TermProject.Controllers
             {
                 try
                 {
-
-                    if (RecipeExists(recipe.RecipeName))
-                    {
-                        ModelState.AddModelError("RecipeName", $"The Recipe Name {recipe.RecipeName} already exists");
-                        return View(recipe);
-                    }
                     _context.Update(recipe);
                     await _context.SaveChangesAsync();
                 }
@@ -144,7 +123,7 @@ namespace mvc2025TermProject.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipe.IngredientID);
+            ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "Id", recipe.OwnerId);
             return View(recipe);
         }
 
@@ -158,7 +137,7 @@ namespace mvc2025TermProject.Controllers
 
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
-                .Include(r => r.Ingredient)
+                .Include(r => r.Owner)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (recipe == null)
             {
@@ -186,11 +165,6 @@ namespace mvc2025TermProject.Controllers
         private bool RecipeExists(int id)
         {
             return _context.Recipes.Any(e => e.ID == id);
-        }
-
-        private bool RecipeExists(string? recipeName)
-        {
-            return _context.Recipes.Any(e => e.RecipeName == recipeName);
         }
     }
 }

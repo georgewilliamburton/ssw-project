@@ -1,17 +1,15 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using mvc2025TermProject.Data;
 using mvc2025TermProject.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace mvc2025TermProject.Controllers
 {
-    [Authorize]
     public class IngredientsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -56,23 +54,13 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,IngredientName,IngredientType")] Ingredient ingredient)
+        public async Task<IActionResult> Create([Bind("ID,IngredientName,IngredientType,IsApproved")] Ingredient ingredient)
         {
-
-            //Create Ingredient
-
-            if (!IngredientExists(ingredient.IngredientName))
+            if (ModelState.IsValid)
             {
-                if (ModelState.IsValid)
-                {
-                    _context.Add(ingredient);
-                    await _context.SaveChangesAsync();
-                    return RedirectToAction(nameof(Index));
-                }
-            }
-            else
-            {
-                ModelState.AddModelError("IngredientName", $"The Indredient {ingredient.IngredientName} already exists");
+                _context.Add(ingredient);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
             return View(ingredient);
         }
@@ -98,7 +86,7 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,IngredientName,IngredientType")] Ingredient ingredient)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,IngredientName,IngredientType,IsApproved")] Ingredient ingredient)
         {
             if (id != ingredient.ID)
             {
@@ -109,13 +97,6 @@ namespace mvc2025TermProject.Controllers
             {
                 try
                 {
-                    //Edit INgredient
-                    if (IngredientExists(ingredient.IngredientName))
-                    {
-                        ModelState.AddModelError("IngredientName", $"The Ingredient Name {ingredient.IngredientName} already exists");
-                        return View(ingredient);
-                    }
-
                     _context.Update(ingredient);
                     await _context.SaveChangesAsync();
                 }
@@ -171,10 +152,6 @@ namespace mvc2025TermProject.Controllers
         private bool IngredientExists(int id)
         {
             return _context.Ingredients.Any(e => e.ID == id);
-        }
-        private bool IngredientExists(string? ingredientName)
-        {
-            return _context.Ingredients.Any(e => e.IngredientName == ingredientName);
         }
     }
 }

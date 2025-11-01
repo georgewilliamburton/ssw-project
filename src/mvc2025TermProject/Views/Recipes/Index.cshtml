@@ -19,16 +19,13 @@
                 @Html.DisplayNameFor(model => model.Category)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Ingredient)
+                @Html.DisplayNameFor(model => model.Owner)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Instructions)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Tips)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Images)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Serving)
@@ -38,6 +35,15 @@
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.CookingTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Temperature)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreationDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
             </th>
             <th></th>
         </tr>
@@ -52,16 +58,13 @@
                 @Html.DisplayFor(modelItem => item.Category.CategoryName)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Ingredient.IngredientName)
+                @Html.DisplayFor(modelItem => item.Owner.Id)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Instructions)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Tips)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Images)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Serving)
@@ -71,6 +74,15 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.CookingTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Temperature)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreationDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
