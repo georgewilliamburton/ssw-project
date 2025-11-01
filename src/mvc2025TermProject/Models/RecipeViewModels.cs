@@ -9,11 +9,10 @@ namespace mvc2025TermProject.Models
     //For the recipe, the user should not enter date and status, In the category and Ingredient, the IsApproval
     //is not enter by the user also. I don't really know for the ID though
 
-
     public class RecipeCreateViewModel
     {
         [Required]
-        [Display(Name = "Recipe Name")]     
+        [Display(Name = "Recipe Name")]
         public string? RecipeName { get; set; }
 
         [Required]
@@ -37,10 +36,10 @@ namespace mvc2025TermProject.Models
         public int? CookingTime { get; set; }
 
         [Display(Name = "Image")]
-        public string? Image{ get; set; }
+        public string? Image { get; set; }
 
-        [Display(Name = "Recipe Status")]
-        public string? RecipeStatus { get; set; }
+        //[Display(Name = "Recipe Status")]
+        //public string? RecipeStatus { get; set; }
 
     }
 
@@ -61,7 +60,7 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Recipe Name")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Recipe name must be between 2-50 characters")]
         public string? RecipeName { get; set; }
-        
+
         [Required]
         [Display(Name = "Instructions")]
         public string? Instructions { get; set; }
@@ -84,30 +83,54 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Image")]
         public string? Image { get; set; }
 
-        [Display(Name = "Recipe Status")]
-        public string? RecipeStatus { get; set; }
+        //[Display(Name = "Recipe Status")]
+        //public string? RecipeStatus { get; set; }
 
     }
 
     public class RecipeIndexViewModel
     {
-  
-        public int? RecipeID { get; set; }
-        public string? RecipeAuthor {  get; set; }
-        public string? CategoryName { get; set; }         
-        public string? RecipeStatus { get; set; }
-        public string? RecipeName { get; set; }
-        public string? Instructions { get; set; }
-        public string? Tips { get; set; }
-        public int? Servings { get; set; }
-        public int? PrepTimeMinutes { get; set; }
-        public int? CookTimeMinutes { get; set; }
-        public int? TotalCookTimeMinutes { get; set; }
-        public string? Image { get; set; }
-        public bool? ImageApproved { get; set; }
-        public DateTime CreationDate { get; set; }
 
+        public int? RecipeID { get; set; }
+
+        [Display(Name = "Recipe Name")]
+        public string? RecipeName { get; set; }
+
+        //[Display(Name = "Owner")]
+        //public string? RecipeAuthor { get; set; }
+
+        [Display(Name = "Category")]
+        public int? CategoryName { get; set; }
+        public virtual Category? Category { get; set; }
+
+        [Display(Name = "Instructions")]
+        public string? Instructions { get; set; }
+
+        [Display(Name = "Cooking Tips")]
+        public string? Tips { get; set; }
+
+        public int? Servings { get; set; }
+
+        [Display(Name = "Preparation Time (minutes)")]
+        public int? PrepTimeMinutes { get; set; }
+
+        [Display(Name = "Cooking Time (minutes)")]
+        public int? CookTimeMinutes { get; set; }
+
+        [Display(Name = "Image Placeholder")]
+        public string? Image { get; set; }
+
+        [Display(Name = "Image Approval")]
+        public bool? ImageApproved { get; set; }
+
+        [Display(Name = "Creation Date")]
+        public DateTime? CreationDate { get; set; }
+
+        [Display(Name = "Status")]
+        public RecipeStatus? RecipeStatus { get; set; }
     }
 
 
 }
+
+
