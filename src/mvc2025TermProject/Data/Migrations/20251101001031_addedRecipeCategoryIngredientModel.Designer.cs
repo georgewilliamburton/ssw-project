@@ -12,8 +12,8 @@ using mvc2025TermProject.Data;
 namespace mvc2025TermProject.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251011000532_addedRelationshipforRecipeCategory")]
-    partial class addedRelationshipforRecipeCategory
+    [Migration("20251101001031_addedRecipeCategoryIngredientModel")]
+    partial class addedRecipeCategoryIngredientModel
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -242,9 +242,12 @@ namespace mvc2025TermProject.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool?>("IsApproved")
+                        .HasColumnType("bit");
+
                     b.HasKey("ID");
 
-                    b.ToTable("Categories");
+                    b.ToTable("CategoryList", (string)null);
                 });
 
             modelBuilder.Entity("mvc2025TermProject.Models.Ingredient", b =>
@@ -263,9 +266,12 @@ namespace mvc2025TermProject.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool?>("IsApproved")
+                        .HasColumnType("bit");
+
                     b.HasKey("ID");
 
-                    b.ToTable("Ingredients");
+                    b.ToTable("IngredientList", (string)null);
                 });
 
             modelBuilder.Entity("mvc2025TermProject.Models.Recipe", b =>
@@ -276,24 +282,18 @@ namespace mvc2025TermProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<int?>("CategoryID")
+                    b.Property<int?>("CookingTime")
                         .HasColumnType("int");
 
-                    b.Property<TimeSpan?>("CookingTime")
-                        .HasColumnType("time");
-
-                    b.Property<string>("Images")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Ingredient")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<DateTime?>("CreationDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Instructions")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<TimeSpan?>("PreparationTime")
-                        .HasColumnType("time");
+                    b.Property<int?>("PreparationTime")
+                        .HasColumnType("int");
 
                     b.Property<string>("RecipeName")
                         .IsRequired()
@@ -302,14 +302,18 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<int?>("Serving")
                         .HasColumnType("int");
 
+                    b.Property<int?>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("Temperature")
+                        .HasColumnType("float");
+
                     b.Property<string>("Tips")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
 
-                    b.HasIndex("CategoryID");
-
-                    b.ToTable("Recipes");
+                    b.ToTable("RecipeList", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -361,20 +365,6 @@ namespace mvc2025TermProject.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("mvc2025TermProject.Models.Recipe", b =>
-                {
-                    b.HasOne("mvc2025TermProject.Models.Category", "Category")
-                        .WithMany("Recipes")
-                        .HasForeignKey("CategoryID");
-
-                    b.Navigation("Category");
-                });
-
-            modelBuilder.Entity("mvc2025TermProject.Models.Category", b =>
-                {
-                    b.Navigation("Recipes");
                 });
 #pragma warning restore 612, 618
         }
