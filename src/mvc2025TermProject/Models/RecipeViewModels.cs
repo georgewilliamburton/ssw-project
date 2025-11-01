@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
 namespace mvc2025TermProject.Models
 {
@@ -99,6 +100,9 @@ namespace mvc2025TermProject.Models
         //[Display(Name = "Owner")]
         //public string? RecipeAuthor { get; set; }
 
+        //public string? OwnerId { get; set; } // Foreign Key
+        public virtual IdentityUser? Owner { get; set; } // Navigation Property
+
         [Display(Name = "Category")]
         public int? CategoryName { get; set; }
         public virtual Category? Category { get; set; }
@@ -117,7 +121,10 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Cooking Time (minutes)")]
         public int? CookTimeMinutes { get; set; }
 
-        [Display(Name = "Image Placeholder")]
+        [Display(Name = "Temperature")]
+        public double? Temperature {get; set;}
+
+        [Display(Name = "Image")]
         public string? Image { get; set; }
 
         [Display(Name = "Image Approval")]
@@ -127,7 +134,7 @@ namespace mvc2025TermProject.Models
         public DateTime? CreationDate { get; set; }
 
         [Display(Name = "Status")]
-        public RecipeStatus? RecipeStatus { get; set; }
+        public string? RecipeStatus { get; set; }
     }
 
 

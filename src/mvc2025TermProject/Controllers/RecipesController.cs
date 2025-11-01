@@ -28,25 +28,27 @@ namespace mvc2025TermProject.Controllers
             IEnumerable<RecipeIndexViewModel> recipeList =
                _context.Recipes.Select(s =>
                    new RecipeIndexViewModel()
-                    {
-                        RecipeID = s.ID,
-                        RecipeName = s.RecipeName,
-                        CategoryName = s.CategoryID,
-                        Instructions = s.Instructions,
-                        Tips = s.Tips,
-                        Servings = s.Serving,
-                        PrepTimeMinutes = s.PreparationTime,
-                        CookTimeMinutes = s.CookingTime,
-                        //Image = "Image Awaiting Approval",
-                        CreationDate = s.CreationDate,
-                        RecipeStatus = s.Status
-                    }
+                   {
+                       RecipeID = s.ID,
+                       RecipeName = s.RecipeName,
+                       CategoryName = s.CategoryID,
+                       Owner = s.Owner,
+                       Instructions = s.Instructions,
+                       Tips = s.Tips,
+                       Servings = s.Serving,
+                       PrepTimeMinutes = s.PreparationTime,
+                       CookTimeMinutes = s.CookingTime,
+                       Temperature = s.Temperature,
+                       Image = "Image Awaiting Approval",
+                       CreationDate = s.CreationDate,
+                       RecipeStatus = "DRAFT"
+                   }
                 );
 
-            var applicationDbContext = _context.Recipes.Include(r => r.Category).Include(r => r.Owner);
+            //var applicationDbContext = _context.Recipes.Include(r => r.Category).Include(r => r.Owner);
 
-            //return View(await applicationDbContext.ToListAsync());
-            return View(recipeList);
+            return View(recipeList.ToList());
+
         }
 
         // GET: Recipes/Details/5
