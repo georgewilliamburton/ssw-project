@@ -46,8 +46,6 @@ namespace mvc2025TermProject.Controllers
                    }
                 );
 
-            //var applicationDbContext = _context.Recipes.Include(r => r.Category).Include(r => r.Owner);
-
             return View(recipeList.ToList());
 
         }
