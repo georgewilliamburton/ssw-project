@@ -1,4 +1,4 @@
-﻿@model IEnumerable<mvc2025TermProject.Models.Category>
+﻿@model IEnumerable<mvc2025TermProject.Models.CategoryIndexViewModel>
 
 @{
     ViewData["Title"] = "Categories";
@@ -37,9 +37,9 @@
                 @Html.DisplayFor(modelItem => item.IsApproved)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.CategoryID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.CategoryID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.CategoryID">Delete</a>
             </td>
         </tr>
 }
