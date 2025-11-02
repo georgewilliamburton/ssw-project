@@ -23,12 +23,28 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Ingredients
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Ingredients.ToListAsync());
+            IEnumerable<IngredientIndexViewModel> ingredientList =
+               await _context.Ingredients
+                .Select(s =>
+                new IngredientIndexViewModel()
+                {
+                    IngredientID = s.ID,
+                    IngredientName = s.IngredientName,
+                    IngredientType = s.IngredientType,
+                    IsApproved = s.IsApproved
+                })
+                .ToListAsync();
+
+            return View(ingredientList);
+
+            //return View(await _context.Ingredients.ToListAsync());
         }
 
         // GET: Ingredients/Details/5
+        [HttpGet]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -47,6 +63,7 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Ingredients/Create
+        [HttpGet]
         public IActionResult Create()
         {
             return View();
@@ -57,11 +74,25 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,IngredientName,IngredientType,IsApproved")] Ingredient ingredient)
+        public async Task<IActionResult> Create([Bind("IngredientName,IngredientType")] IngredientCreateViewModel ingredient)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(ingredient);
+                if (IngredientExists(ingredient.IngredientName))
+                {
+                    ModelState.AddModelError("IngredientName", $"The Ingredient Name {ingredient.IngredientName} already exists");
+                    return View(ingredient);
+                }
+
+                Ingredient newIngredient = new Ingredient
+                {
+                    IngredientName = ingredient.IngredientName,
+                    IngredientType = ingredient.IngredientType,
+
+                    IsApproved = false
+                };
+
+                _context.Add(newIngredient);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
@@ -69,6 +100,7 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Ingredients/Edit/5
+        [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -100,6 +132,12 @@ namespace mvc2025TermProject.Controllers
             {
                 try
                 {
+                    if (IngredientExists(ingredient.IngredientName))
+                    {
+                        ModelState.AddModelError("IngredientName", $"The Ingredient Name {ingredient.IngredientName} already exists");
+                        return View(ingredient);
+                    }
+
                     _context.Update(ingredient);
                     await _context.SaveChangesAsync();
                 }
@@ -120,6 +158,7 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Ingredients/Delete/5
+        [HttpGet]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -156,5 +195,10 @@ namespace mvc2025TermProject.Controllers
         {
             return _context.Ingredients.Any(e => e.ID == id);
         }
+        private bool IngredientExists(string? ingredientName)
+        {
+            return _context.Ingredients.Any(e => e.IngredientName == ingredientName);
+        }
+
     }
 }
