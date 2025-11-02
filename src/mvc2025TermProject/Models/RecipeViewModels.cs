@@ -18,7 +18,10 @@ namespace mvc2025TermProject.Models
 
         [Required]
         [Display(Name = "Category")]
-        public string? CategoryName { get; set; }
+        public int? CategoryID { get; set; }
+
+        public string? OwnerID { get; set; } // Foreign Key
+        public virtual IdentityUser? Owner { get; set; }
 
         [Required]
         [Display(Name = "Instructions")]
@@ -35,6 +38,9 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Cooking Time (minutes)")]
         public int? CookingTime { get; set; }
+
+        [Display(Name = "Temperature")]
+        public double? Temperature { get; set; }
 
         [Display(Name = "Image")]
         public string? Image { get; set; }
@@ -104,7 +110,7 @@ namespace mvc2025TermProject.Models
         public virtual IdentityUser? Owner { get; set; } // Navigation Property
 
         [Display(Name = "Category")]
-        public int? CategoryName { get; set; }
+        public string? CategoryName { get; set; }
         public virtual Category? Category { get; set; }
 
         [Display(Name = "Instructions")]

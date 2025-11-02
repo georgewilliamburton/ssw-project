@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -31,7 +32,7 @@ namespace mvc2025TermProject.Controllers
                    {
                        RecipeID = s.ID,
                        RecipeName = s.RecipeName,
-                       CategoryName = s.CategoryID,
+                       Category = s.Category,
                        Owner = s.Owner,
                        Instructions = s.Instructions,
                        Tips = s.Tips,
@@ -41,7 +42,7 @@ namespace mvc2025TermProject.Controllers
                        Temperature = s.Temperature,
                        Image = "Image Awaiting Approval",
                        CreationDate = s.CreationDate,
-                       RecipeStatus = "DRAFT"
+                       RecipeStatus = s.Status.ToString()
                    }
                 );
 
@@ -75,26 +76,43 @@ namespace mvc2025TermProject.Controllers
         public IActionResult Create()
         {
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName");
-            ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "Id");
+            ViewData["OwnerID"] = new SelectList(_context.Users, "Id", "UserName");
             return View();
         }
 
         // POST: Recipes/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // Ensure your bind string matches your ViewModel fields
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,RecipeName,CategoryID,OwnerId,Instructions,Tips,Serving,PreparationTime,CookingTime,Temperature,CreationDate,Status")] Recipe recipe)
+        public async Task<IActionResult> Create([Bind("RecipeName,CategoryID,OwnerID,Instructions,Tips,Servings,PrepTimeMinutes,CookingTime,Temperature")] RecipeCreateViewModel recipeVM)
         {
             if (ModelState.IsValid)
             {
+                Recipe recipe = new Recipe
+                {
+                    RecipeName = recipeVM.RecipeName,
+                    CategoryID = recipeVM.CategoryID,
+                    OwnerId = recipeVM.OwnerID,
+                    Instructions = recipeVM.Instructions,
+                    Tips = recipeVM.Tips,
+                    Serving = recipeVM.Servings,
+                    PreparationTime = recipeVM.PrepTimeMinutes,
+                    CookingTime = recipeVM.CookingTime,
+                    Temperature = recipeVM.Temperature,
+                    CreationDate = DateTime.Today,
+                    Status = RecipeStatus.Draft
+                };
+
                 _context.Add(recipe);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
-            ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "Id", recipe.OwnerId);
-            return View(recipe);
+            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipeVM.CategoryID);
+            ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "UserName", recipeVM.OwnerID);
+
+            return View(recipeVM);
         }
 
         // GET: Recipes/Edit/5
