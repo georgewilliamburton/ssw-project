@@ -25,7 +25,18 @@ namespace mvc2025TermProject.Controllers
         // GET: Categories
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Categories.ToListAsync());
+            IEnumerable<CategoryIndexViewModel> categoryList =
+               _context.Categories.Select(c =>
+                   new CategoryIndexViewModel()
+                   {
+                       CategoryID = c.ID,
+                       CategoryName = c.CategoryName,
+                       CategoryDescription = c.CategoryDescription,
+                       IsApproved = false
+                   }
+                );
+
+            return View(categoryList.ToList());
         }
 
         // GET: Categories/Details/5
@@ -57,15 +68,33 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,CategoryName,CategoryDescription,IsApproved")] Category category)
+        public async Task<IActionResult> Create([Bind("CategoryName,CategoryDescription")] CategoryCreateViewModel categoryVM)
         {
-            if (ModelState.IsValid)
+
+            if (!CategoryNameExists(categoryVM.CategoryName))
             {
-                _context.Add(category);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                if (ModelState.IsValid)
+                {
+                    Category category = new Category
+                    {
+                        CategoryName = categoryVM.CategoryName,
+                        CategoryDescription = categoryVM.CategoryDescription,
+                        IsApproved = false
+                    };
+
+                    _context.Add(category);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+
             }
-            return View(category);
+            else
+            {
+                ModelState.AddModelError("CategoryName", $"The category '{categoryVM.CategoryName}' already exists.");
+                
+            }
+        
+                return View(categoryVM);
         }
 
         // GET: Categories/Edit/5
@@ -91,32 +120,42 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("ID,CategoryName,CategoryDescription,IsApproved")] Category category)
         {
-            if (id != category.ID)
-            {
-                return NotFound();
-            }
 
-            if (ModelState.IsValid)
+            if (!CategoryNameExists(category.CategoryName))
             {
-                try
+
+                if (id != category.ID)
                 {
-                    _context.Update(category);
-                    await _context.SaveChangesAsync();
+                    return NotFound();
                 }
-                catch (DbUpdateConcurrencyException)
+
+                if (ModelState.IsValid)
                 {
-                    if (!CategoryExists(category.ID))
+                    try
                     {
-                        return NotFound();
+                        _context.Update(category);
+                        await _context.SaveChangesAsync();
                     }
-                    else
+                    catch (DbUpdateConcurrencyException)
                     {
-                        throw;
+                        if (!CategoryExists(category.ID))
+                        {
+                            return NotFound();
+                        }
+                        else
+                        {
+                            throw;
+                        }
                     }
+                    return RedirectToAction(nameof(Index));
                 }
-                return RedirectToAction(nameof(Index));
+
+            } 
+            else
+            {
+                ModelState.AddModelError("CategoryName", $"The category '{category.CategoryName}' already exists.");
             }
-            return View(category);
+                return View(category);
         }
 
         // GET: Categories/Delete/5
@@ -155,6 +194,11 @@ namespace mvc2025TermProject.Controllers
         private bool CategoryExists(int id)
         {
             return _context.Categories.Any(e => e.ID == id);
+        }
+
+        private bool CategoryNameExists(string? categoryName)
+        {
+            return _context.Categories.Any(e => e.CategoryName == categoryName);
         }
     }
 }

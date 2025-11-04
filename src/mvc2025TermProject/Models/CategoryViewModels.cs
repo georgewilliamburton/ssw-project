@@ -20,21 +20,21 @@
         {
         }
 
-        public class CategoryEditViewModel
-        {
-            public int CategoryID { get; set; }
+        //public class CategoryEditViewModel
+        //{
+        //    public int CategoryID { get; set; }
 
-            [Required]
-            [Display(Name = "Category Name")]
-            public string? CategoryName { get; set; }
+        //    [Required]
+        //    [Display(Name = "Category Name")]
+        //    public string? CategoryName { get; set; }
 
-            [Display(Name = "Category Description")]
-            public string? CategoryDescription { get; set; }
+        //    [Display(Name = "Category Description")]
+        //    public string? CategoryDescription { get; set; }
 
-            [Display(Name = "Approval Status")]
-            public bool IsApproved { get; set; }
+        //    [Display(Name = "Approval Status")]
+        //    public bool IsApproved { get; set; }
 
-        }
+        //}
 
         public class CategoryIndexViewModel
         {
@@ -47,7 +47,7 @@
             public string? CategoryDescription { get; set; }
 
             [Display(Name = "Approved")]
-            public bool IsApproved { get; set; }
+            public bool IsApproved { get; set; } = false;
         }
     }
 
