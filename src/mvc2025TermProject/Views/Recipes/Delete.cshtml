@@ -11,6 +11,14 @@
     <h4>Recipe</h4>
     <hr />
     <dl class="row">
+        <dt class="col-sm-2">
+            Image
+        </dt>
+        <dd class="col-sm-10">
+            <img src="~/img/no-image-available.png"
+                 alt="Recipe Image"
+                 style="width:150px; height:auto;" />
+        </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.RecipeName)
         </dt>
@@ -76,14 +84,6 @@
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Status)
-        </dd>
-        <dt class="col-sm-2">
-            Image
-        </dt>
-        <dd class="col-sm-10">
-            <img src="~/img/no-image-available.png"
-                 alt="Recipe Image"
-                 style="width:150px; height:auto;" />
         </dd>
     </dl>
     
