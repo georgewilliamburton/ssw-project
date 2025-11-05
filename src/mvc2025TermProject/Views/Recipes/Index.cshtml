@@ -88,7 +88,10 @@
                 @Html.DisplayFor(modelItem => item.RecipeStatus)
             </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Image)
+                    <img src="~/img/no-image-available.png"
+                         alt="Recipe Image"
+                         style="width:150px; height:auto;" />
+
                 </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.RecipeID">Edit</a> |
