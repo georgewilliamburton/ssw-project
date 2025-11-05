@@ -46,8 +46,9 @@
             [Display(Name = "Description")]
             public string? CategoryDescription { get; set; }
 
-            [Display(Name = "Approved")]
-            public bool IsApproved { get; set; } = false;
+
+            [Display(Name = "Is Approved?")]
+            public bool? IsApproved { get; set; }
         }
     }
 
