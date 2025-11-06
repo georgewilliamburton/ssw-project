@@ -3,8 +3,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace mvc2025TermProject.Models
 {
-
-
     public class RecipeCreateViewModel
     {
         [Required]
@@ -43,6 +41,8 @@ namespace mvc2025TermProject.Models
 
         //[Display(Name = "Recipe Status")]
         //public string? RecipeStatus { get; set; }
+        public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
+
 
     }
 
@@ -67,7 +67,7 @@ namespace mvc2025TermProject.Models
     //    [Required]
     //    [Display(Name = "Category")]
     //    public int? CategoryID { get; set; }
-    
+
     //    [Required]
     //    [Display(Name = "Instructions")]
     //    public string? Instructions { get; set; }

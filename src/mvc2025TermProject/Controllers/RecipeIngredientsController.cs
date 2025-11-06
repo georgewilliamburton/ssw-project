@@ -50,7 +50,7 @@ namespace mvc2025TermProject.Controllers
         public IActionResult Create()
         {
             ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName");
-            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "Instructions");
+            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName");
             return View();
         }
 
@@ -68,7 +68,7 @@ namespace mvc2025TermProject.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipeIngredient.IngredientID);
-            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "Instructions", recipeIngredient.RecipeID);
+            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName", recipeIngredient.RecipeID);
             return View(recipeIngredient);
         }
 
