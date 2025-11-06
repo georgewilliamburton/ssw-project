@@ -17,6 +17,7 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Ingredient Type")]
         public string? IngredientType { get; set; }
 
+        [Display(Name = "Is Approved?")]
         public bool? IsApproved { get; set; } = false;
 
         public virtual ICollection<RecipeIngredient>? Recipes { get; set; }

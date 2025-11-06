@@ -1,10 +1,10 @@
-﻿@model IEnumerable<mvc2025TermProject.Models.Recipe>
+﻿@model IEnumerable<mvc2025TermProject.Models.RecipeIndexViewModel>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Recipe";
 }
 
-<h1>Index</h1>
+<h1>@ViewData["Title"]</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
@@ -28,13 +28,13 @@
                 @Html.DisplayNameFor(model => model.Tips)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Serving)
+                @Html.DisplayNameFor(model => model.Servings)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.PreparationTime)
+                @Html.DisplayNameFor(model => model.PrepTimeMinutes)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.CookingTime)
+                @Html.DisplayNameFor(model => model.CookTimeMinutes)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Temperature)
@@ -43,7 +43,10 @@
                 @Html.DisplayNameFor(model => model.CreationDate)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Status)
+                @Html.DisplayNameFor(model => model.RecipeStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
             </th>
             <th></th>
         </tr>
@@ -58,7 +61,7 @@
                 @Html.DisplayFor(modelItem => item.Category.CategoryName)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Owner.Id)
+                @Html.DisplayFor(modelItem => item.Owner.UserName)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Instructions)
@@ -67,13 +70,13 @@
                 @Html.DisplayFor(modelItem => item.Tips)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Serving)
+                @Html.DisplayFor(modelItem => item.Servings)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.PreparationTime)
+                @Html.DisplayFor(modelItem => item.PrepTimeMinutes)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.CookingTime)
+                @Html.DisplayFor(modelItem => item.CookTimeMinutes)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Temperature)
@@ -82,12 +85,15 @@
                 @Html.DisplayFor(modelItem => item.CreationDate)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Status)
+                @Html.DisplayFor(modelItem => item.RecipeStatus)
             </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Image)
+                </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.RecipeID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.RecipeID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.RecipeID">Delete</a>
             </td>
         </tr>
 }
