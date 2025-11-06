@@ -34,36 +34,19 @@ namespace mvc2025TermProject.Controllers
         {
             var currentUserId = _userManager.GetUserId(User);
 
-            var recipes = await _context.Recipes
-                   .Include(r => r.Category)
-                   .Include(r => r.Owner)
-                   .Include(r => r.Ingredients)
-                       .ThenInclude(ri => ri.Ingredient)
-                   .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public))
-                   .ToListAsync();
 
-            return View(recipes);
+                var recipes = await _context.Recipes
+                       .Include(r => r.Category)
+                       .Include(r => r.Owner)
+                       .Include(r => r.Ingredients)
+                           .ThenInclude(ri => ri.Ingredient)
+                       .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public))
+                       .ToListAsync();
 
-            //IEnumerable<RecipeIndexViewModel> recipeList =
-            //   _context.Recipes.Select(s =>
-            //       new RecipeIndexViewModel()
-            //       {
-            //           RecipeID = s.ID,
-            //           RecipeName = s.RecipeName,
-            //           Category = s.Category,
-            //           Owner = s.Owner,
-            //           Instructions = s.Instructions,
-            //           Tips = s.Tips,
-            //           Servings = s.Serving,
-            //           PrepTimeMinutes = s.PreparationTime,
-            //           CookTimeMinutes = s.CookingTime,
-            //           Temperature = s.Temperature,
-            //           Image = "Image Awaiting Approval",
-            //           CreationDate = s.CreationDate,
-            //           RecipeStatus = s.Status.ToString()
-            //       }
-            //    );
-            //return View(recipeList.ToList());
+                return View(recipes);
+
+
+            
 
         }
 
@@ -114,6 +97,8 @@ namespace mvc2025TermProject.Controllers
                     return View(recipeVM);
                 }
 
+                var currentUserId = _userManager.GetUserId(User);
+
                 Recipe recipe = new Recipe
                 {
                     RecipeName =        recipeVM.RecipeName,
@@ -125,7 +110,7 @@ namespace mvc2025TermProject.Controllers
                     CookingTime =       recipeVM.CookTimeMinutes,
                     Temperature =       recipeVM.Temperature,
 
-                    OwnerId =           recipeVM.OwnerID,
+                    OwnerId =           currentUserId,
                     CreationDate =      DateTime.Today,
                     Status =            RecipeStatus.Draft
                 };
