@@ -164,7 +164,7 @@ namespace mvc2025TermProject.Controllers
             {
                 try
                 {
-                    if (RecipeExists(recipe.RecipeName))
+                    if (RecipeNameAndIDExists(recipe.RecipeName, recipe.ID))
                     {
                         ModelState.AddModelError("RecipeName", $"The Recipe Name {recipe.RecipeName} already exists");
                         return View(recipe);
@@ -234,6 +234,11 @@ namespace mvc2025TermProject.Controllers
         private bool RecipeExists(string? recipeName)
         {
             return _context.Recipes.Any(e => e.RecipeName == recipeName);
+        }
+
+        private bool RecipeNameAndIDExists(string? recipeName, int? recipeID)
+        {
+            return _context.Recipes.Any(e => e.RecipeName == recipeName && e.ID != recipeID);
         }
 
     }

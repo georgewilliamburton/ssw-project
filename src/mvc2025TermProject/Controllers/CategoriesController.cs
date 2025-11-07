@@ -126,7 +126,7 @@ namespace mvc2025TermProject.Controllers
         public async Task<IActionResult> Edit(int id, [Bind("ID,CategoryName,CategoryDescription,IsApproved")] Category category)
         {
 
-            if (!CategoryNameExists(category.CategoryName))
+            if (!CategoryNameAndIDExists(category.CategoryName, category.ID))
             {
 
                 if (id != category.ID)
@@ -205,6 +205,10 @@ namespace mvc2025TermProject.Controllers
         private bool CategoryNameExists(string? categoryName)
         {
             return _context.Categories.Any(e => e.CategoryName == categoryName);
+        }
+        private bool CategoryNameAndIDExists(string? categoryName, int? categoryId)
+        {
+            return _context.Categories.Any(e => e.CategoryName == categoryName && e.ID != categoryId);
         }
     }
 }
