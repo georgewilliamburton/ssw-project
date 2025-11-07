@@ -23,23 +23,26 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Categories
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             IEnumerable<CategoryIndexViewModel> categoryList =
-               _context.Categories.Select(c =>
+               await _context.Categories
+               .Select(c =>
                    new CategoryIndexViewModel()
                    {
                        CategoryID = c.ID,
                        CategoryName = c.CategoryName,
                        CategoryDescription = c.CategoryDescription,
-                       IsApproved = false
-                   }
-                );
+                       IsApproved = c.IsApproved
+                   })
+               .ToListAsync();
 
-            return View(categoryList.ToList());
+            return View(categoryList);
         }
 
         // GET: Categories/Details/5
+        [HttpGet]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -58,6 +61,7 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Categories/Create
+        [HttpGet]
         public IActionResult Create()
         {
             return View();
@@ -98,6 +102,7 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Categories/Edit/5
+        [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -121,7 +126,7 @@ namespace mvc2025TermProject.Controllers
         public async Task<IActionResult> Edit(int id, [Bind("ID,CategoryName,CategoryDescription,IsApproved")] Category category)
         {
 
-            if (!CategoryNameExists(category.CategoryName))
+            if (!CategoryNameAndIDExists(category.CategoryName, category.ID))
             {
 
                 if (id != category.ID)
@@ -159,6 +164,7 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Categories/Delete/5
+        [HttpGet]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -199,6 +205,10 @@ namespace mvc2025TermProject.Controllers
         private bool CategoryNameExists(string? categoryName)
         {
             return _context.Categories.Any(e => e.CategoryName == categoryName);
+        }
+        private bool CategoryNameAndIDExists(string? categoryName, int? categoryId)
+        {
+            return _context.Categories.Any(e => e.CategoryName == categoryName && e.ID != categoryId);
         }
     }
 }

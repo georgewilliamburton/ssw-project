@@ -3,8 +3,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace mvc2025TermProject.Models
 {
-
-
     public class RecipeCreateViewModel
     {
         [Required]
@@ -20,6 +18,7 @@ namespace mvc2025TermProject.Models
 
         [Required]
         [Display(Name = "Instructions")]
+        [DataType(DataType.MultilineText)]
         public string? Instructions { get; set; }
 
         [Display(Name = "Recipe Tips")]
@@ -28,20 +27,22 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Number of Servings")]
         public int? Servings { get; set; }
 
-        [Display(Name = "Preparation Time (minutes)")]
+        [Display(Name = "Preparation Time (mins)")]
         public int? PrepTimeMinutes { get; set; }
 
-        [Display(Name = "Cooking Time (minutes)")]
-        public int? CookingTime { get; set; }
+        [Display(Name = "Cooking Time (mins)")]
+        public int? CookTimeMinutes { get; set; }
 
-        [Display(Name = "Temperature")]
+        [Display(Name = "Temperature(°F)")]
         public double? Temperature { get; set; }
 
-        [Display(Name = "Image")]
-        public string? Image { get; set; }
+        //[Display(Name = "Image")]
+        //public string? Image { get; set; }
 
         //[Display(Name = "Recipe Status")]
         //public string? RecipeStatus { get; set; }
+        public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
+
 
     }
 
@@ -66,7 +67,7 @@ namespace mvc2025TermProject.Models
     //    [Required]
     //    [Display(Name = "Category")]
     //    public int? CategoryID { get; set; }
-    
+
     //    [Required]
     //    [Display(Name = "Instructions")]
     //    public string? Instructions { get; set; }

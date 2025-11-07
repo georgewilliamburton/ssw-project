@@ -2,11 +2,16 @@
 
 @{
     ViewData["Title"] = "Create a Recipe";
+
+    // Recipe recipe = new Recipe();
+
+    // var recipeName = $"Recipe {recipe.RecipeName}";
 }
 
 <h1>@ViewData["Title"]</h1>
 
 <h4>Recipe</h4>
+@* <h4>@recipeName</h4> *@
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -19,20 +24,22 @@
             </div>
             <div class="form-group">
                 <label asp-for="CategoryID" class="control-label"></label>
-                <select asp-for="CategoryID" class ="form-control" asp-items="ViewBag.CategoryID"></select>
+                <select asp-for="CategoryID" class="form-control" asp-items="ViewBag.CategoryID">
+                    <option disabled selected>-- Select a Category --</option>
+                </select>
             </div>
-            <div class="form-group">
+            @* <div class="form-group">
                 <label asp-for="OwnerID" class="control-label"></label>
                 <select asp-for="OwnerID" class ="form-control" asp-items="ViewBag.OwnerID"></select>
-            </div>
+            </div> *@
             <div class="form-group">
                 <label asp-for="Instructions" class="control-label"></label>
-                <input asp-for="Instructions" class="form-control" />
+                <textarea asp-for="Instructions" class="form-control" rows="4"></textarea>
                 <span asp-validation-for="Instructions" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Tips" class="control-label"></label>
-                <input asp-for="Tips" class="form-control" />
+                <textarea asp-for="Tips" class="form-control" rows="2"></textarea>
                 <span asp-validation-for="Tips" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -42,17 +49,26 @@
             </div>
             <div class="form-group">
                 <label asp-for="PrepTimeMinutes" class="control-label"></label>
-                <input asp-for="PrepTimeMinutes" class="form-control" />
+                <div class="input-group">
+                    <input asp-for="PrepTimeMinutes" class="form-control" />
+                    <span class="input-group-text">mins</span>
+                </div>
                 <span asp-validation-for="PrepTimeMinutes" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="CookingTime" class="control-label"></label>
-                <input asp-for="CookingTime" class="form-control" />
-                <span asp-validation-for="CookingTime" class="text-danger"></span>
+                <label asp-for="CookTimeMinutes" class="control-label"></label>
+                <div class="input-group">
+                    <input asp-for="CookTimeMinutes" class="form-control" />
+                    <span class="input-group-text">mins</span>
+                </div>
+                <span asp-validation-for="CookTimeMinutes" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Temperature" class="control-label"></label>
-                <input asp-for="Temperature" class="form-control" />
+                <div class="input-group">
+                    <input asp-for="Temperature" class="form-control" />
+                    <span class="input-group-text">°F</span>
+                </div>
                 <span asp-validation-for="Temperature" class="text-danger"></span>
             </div>
             @* <div class="form-group">
@@ -66,7 +82,8 @@
                 <span asp-validation-for="Status" class="text-danger"></span>
             </div> *@
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Add Ingredient" class="btn btn-primary" />
+
             </div>
         </form>
     </div>

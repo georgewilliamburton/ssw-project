@@ -1,22 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using mvc2025TermProject.Data;
 using mvc2025TermProject.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace mvc2025TermProject.Controllers
 {
     public class RecipeIngredientsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public RecipeIngredientsController(ApplicationDbContext context)
+        public RecipeIngredientsController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: RecipeIngredients
@@ -47,10 +50,11 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: RecipeIngredients/Create
+        [HttpGet]
         public IActionResult Create()
         {
             ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName");
-            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "Instructions");
+            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName");
             return View();
         }
 
@@ -59,17 +63,46 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("RecipeID,IngredientID,Amount,Unit")] RecipeIngredient recipeIngredient)
+        public async Task<IActionResult> Create([Bind("RecipeID,IngredientID,Amount,Unit")] RecipeIngredientCreateViewModel recipeIngredientVM)
         {
-            if (ModelState.IsValid)
+            var currentUserId = _userManager.GetUserId(User);
+
+            var lastRecipeIDfromCurrentUser = await _context.Recipes
+                .Where(recipe => recipe.OwnerId == currentUserId)
+                .MaxAsync(recipe => recipe.ID);
+
+
+            if (!IngredientIdAndRecipeIdExists(recipeIngredientVM.IngredientID, lastRecipeIDfromCurrentUser))
             {
-                _context.Add(recipeIngredient);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+
+                if (ModelState.IsValid)
+                {
+
+
+                    RecipeIngredient recipeIngredient = new RecipeIngredient
+                    {
+                        RecipeID = lastRecipeIDfromCurrentUser,
+                        IngredientID = recipeIngredientVM.IngredientID,
+                        Amount = recipeIngredientVM.Amount,
+                        Unit = recipeIngredientVM.Unit
+
+                    };
+
+
+                    _context.Add(recipeIngredient);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction("Create", "RecipeIngredients");
+                }
             }
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipeIngredient.IngredientID);
-            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "Instructions", recipeIngredient.RecipeID);
-            return View(recipeIngredient);
+            else
+            {
+                ModelState.AddModelError("IngredientID", "This ingredient already exists in this recipe, please choose another.");
+            }
+
+
+                ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipeIngredientVM.IngredientID);
+            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName", recipeIngredientVM.RecipeID);
+            return View(recipeIngredientVM);
         }
 
         // GET: RecipeIngredients/Edit/5
@@ -166,5 +199,12 @@ namespace mvc2025TermProject.Controllers
         {
             return _context.RecipeIngredients.Any(e => e.RecipeID == id);
         }
+
+        private bool IngredientIdAndRecipeIdExists(int? IngredientId, int? RecipeId)
+        {
+            return _context.RecipeIngredients.Any(e => e.IngredientID == IngredientId && e.RecipeID == RecipeId);
+        }
+
+
     }
 }
