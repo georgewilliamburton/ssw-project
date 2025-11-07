@@ -77,7 +77,7 @@ namespace mvc2025TermProject.Controllers
         public IActionResult Create()
         {
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName");
-            //ViewData["OwnerID"] = new SelectList(_context.Users, "Id", "UserName");
+            
             return View();
         }
 
@@ -115,9 +115,14 @@ namespace mvc2025TermProject.Controllers
                     Status =            RecipeStatus.Draft
                 };
 
+                
+
                 _context.Add(recipe);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+
+                
+
+                return RedirectToAction("Create", "RecipeIngredients");
             }
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipeVM.CategoryID);
             //ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "UserName", recipeVM.OwnerID);

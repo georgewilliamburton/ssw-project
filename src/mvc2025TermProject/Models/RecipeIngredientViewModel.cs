@@ -21,9 +21,17 @@ namespace mvc2025TermProject.Models
     public class RecipeIngredientCreateViewModel
     {
 
-        public double? Amount { get; set; }
+        public int? RecipeID { get; set; }
 
-        public string? UnitName { get; set; } 
+        [Required]
+        [Display(Name = "Ingredient")]
+        public int? IngredientID { get; set; }
+
+        [Required]
+        [Display(Name = "Amount")]
+        public int? Amount { get; set; }
+
+        public string? Unit { get; set; } 
     }
    
 }
