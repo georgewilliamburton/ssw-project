@@ -33,8 +33,8 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Ingredient Type")]
         public string? IngredientType { get; set; }
 
-        //[Display(Name = "Approval Status")]
-        //public bool? IsApproved { get; set; }
+        [Display(Name = "Approval Status")]
+        public bool? IsApproved { get; set; }
     }
 
     public class IngredientIndexViewModel

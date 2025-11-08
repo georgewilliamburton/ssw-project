@@ -113,7 +113,16 @@ namespace mvc2025TermProject.Controllers
             {
                 return NotFound();
             }
-            return View(ingredient);
+
+            IngredientEditViewModel ingredientVM = new IngredientEditViewModel
+            {
+                IngredientID = ingredient.ID,
+                IngredientName = ingredient.IngredientName,
+                IngredientType = ingredient.IngredientType,
+                IsApproved = ingredient.IsApproved
+            };
+
+            return View(ingredientVM);
         }
 
         // POST: Ingredients/Edit/5
@@ -121,40 +130,55 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,IngredientName,IngredientType,IsApproved")] Ingredient ingredient)
+        public async Task<IActionResult> Edit(int id, [Bind("IngredientID,IngredientName,IngredientType,IsApproved")] IngredientEditViewModel ingredientVM)
         {
-            if (id != ingredient.ID)
+            if (!IngredientExists(ingredientVM.IngredientName, ingredientVM.IngredientID))
             {
-                return NotFound();
-            }
 
-            if (ModelState.IsValid)
+                if (id != ingredientVM.IngredientID)
+                {
+                    return NotFound();
+                }
+
+                var ingredient = await _context.Ingredients.FindAsync(id);
+
+                if (ingredient == null)
+                {
+                    return NotFound();
+                }
+
+                if (ModelState.IsValid)
+                {
+                    ingredient.IngredientName = ingredientVM.IngredientName;
+                    ingredient.IngredientType = ingredientVM.IngredientType;
+
+                    try
+                    {
+                        
+
+                        _context.Update(ingredient);
+                        await _context.SaveChangesAsync();
+                    }
+                    catch (DbUpdateConcurrencyException)
+                    {
+                        if (!IngredientExists(ingredient.ID))
+                        {
+                            return NotFound();
+                        }
+                        else
+                        {
+                            throw;
+                        }
+                    }
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+            else
             {
-                try
-                {
-                    if (IngredientExists(ingredient.IngredientName))
-                    {
-                        ModelState.AddModelError("IngredientName", $"The Ingredient Name {ingredient.IngredientName} already exists");
-                        return View(ingredient);
-                    }
-
-                    _context.Update(ingredient);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!IngredientExists(ingredient.ID))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                ModelState.AddModelError("IngredientName", $"The Ingredient Name {ingredientVM.IngredientName} already exists");
+                return View(ingredientVM);
             }
-            return View(ingredient);
+            return View(ingredientVM);
         }
 
         // GET: Ingredients/Delete/5
@@ -198,6 +222,11 @@ namespace mvc2025TermProject.Controllers
         private bool IngredientExists(string? ingredientName)
         {
             return _context.Ingredients.Any(e => e.IngredientName == ingredientName);
+        }
+
+        private bool IngredientExists(string? ingredientName, int? ingredientID)
+        {
+            return _context.Ingredients.Any(e => e.IngredientName == ingredientName && e.ID != ingredientID);
         }
 
     }
