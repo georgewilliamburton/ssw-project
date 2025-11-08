@@ -94,6 +94,7 @@ namespace mvc2025TermProject.Controllers
                 if (RecipeExists(recipeVM.RecipeName))
                 {
                     ModelState.AddModelError("RecipeName", $"The Recipe Name {recipeVM.RecipeName} already exists");
+                    ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipeVM.CategoryID);
                     return View(recipeVM);
                 }
 

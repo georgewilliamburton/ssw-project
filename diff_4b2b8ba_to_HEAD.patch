@@ -1,0 +1,462 @@
+diff --git a/sql/Supporting Queries.sql b/sql/Supporting Queries.sql
+index 398e27e..1e8908f 100644
+--- a/sql/Supporting Queries.sql	
++++ b/sql/Supporting Queries.sql	
+@@ -1,16 +1,27 @@
++USE mvc2025TermProject;
++GO
++
++
+ SELECT * FROM AspNetUsers;
+ SELECT * FROM CategoryList;
+ SELECT * FROM IngredientList;
+ SELECT * FROM RecipeList;
+ SELECT * FROM RecipeIngredient;
+ 
+-DELETE FROM CategoryList WHERE 1 = 1;
+-DELETE FROM IngredientList WHERE 1 = 1;
+-DELETE FROM RecipeList WHERE 1 = 1;
++--DELETE FROM AspNetUsers
++--DELETE FROM CategoryList
++--DELETE FROM IngredientList
++--DELETE FROM RecipeList
++--SELECT * FROM RecipeIngredient;
++
++--DBCC CHECKIDENT ('CategoryList', RESEED, 0);
++--DBCC CHECKIDENT ('IngredientList', RESEED, 0);
++--DBCC CHECKIDENT ('RecipeList', RESEED, 0);
+ 
+-DBCC CHECKIDENT ('CategoryList', RESEED, 0);
+-DBCC CHECKIDENT ('IngredientList', RESEED, 0);
+-DBCC CHECKIDENT ('RecipeList', RESEED, 0);
++INSERT INTO AspNetUsers (Id, UserName, NormalizedUserName, Email, NormalizedEmail, EmailConfirmed, PasswordHash, SecurityStamp, ConcurrencyStamp, PhoneNumber, PhoneNumberConfirmed, TwoFactorEnabled, LockoutEnd, LockoutEnabled, AccessFailedCount)
++VALUES 
++	('18e27bb3-e5d1-4843-a391-598f363a4fc7', 'bruno@bruno.com', 'BRUNO@BRUNO.COM', 'bruno@bruno.com', 'BRUNO@BRUNO.COM', 1, 'AQAAAAIAAYagAAAAEAojfdw1e3RowYnwBJU0seSrwlS3e1Ih1NuUX+QVcGOd5fJg1BiHcvESbYrmuCkjwA==', 'CR52MQ4OWMLTJTIMM3DRSDLFUW24PD6Z', 'd1d42012-7dc4-474a-aaff-4531565e6d37', null, 0, 0, null, 1, 0),
++	('22e1fd3e-844c-4d9b-a93b-0802f1c06984', 'admin@admin.com', 'ADMIN@ADMIN.COM', 'admin@admin.com', 'ADMIN@ADMIN.COM', 1, 'AQAAAAIAAYagAAAAENNL8hSpZmxtf/vpg8DXK5dDb+hFYEsA3G3/zvRQNggfFs/+k0jFEFYM+VOZirEF3A==', 'OFDNZRMZTSWXS6RY3Q6QTOBGR463WZMJ', '69f02c00-5c96-4dee-8ea0-76c6fb75d7bf', null, 0, 0, null, 1, 0)
+ 
+ 
+ INSERT INTO CategoryList (CategoryName, CategoryDescription, IsApproved)
+@@ -19,11 +30,11 @@ VALUES
+     ('Breakfast', 'It�s brunch every day.', 0),
+ 	('Chinese', 'Think burgers and fries but more.', 0),
+ 	('Diner', 'Your favorite dishes Grandma never made you.', 0),
+-	('Italian', 'Your favorite dishes Grandma never made you.', 0),
++	('Italian', 'Your favorite dishes Grandma never made you.', 1),
+ 	('Lounge', 'Hold the veggies.', 0),
+-	('Meat Lovers', 'Hold the veggies.', 0),
++	('Meat Lovers', 'Hold the veggies.', 1),
+ 	('Mexican', 'How about a siesta.', 0),
+-	('Dessert', 'Yummy yum yum', 0),
++	('Dessert', 'Yummy yum yum', 1),
+ 	('Mongolian', null, 0);
+ 
+ INSERT INTO IngredientList (IngredientName, IngredientType, IsApproved)
+@@ -31,21 +42,36 @@ VALUES
+ 	('Celery', 'Vegetable', 0),
+ 	('Cheese', 'Dairy', 0),
+ 	('Chicken', 'Poultry', 0),
+-	('Eggs', 'Poultry', 0),
+-	('Milk', 'Dairy', 0),
++	('Eggs', 'Poultry', 1),
++	('Milk', 'Dairy', 1),
+ 	('Macaroni', 'Wheat', 0),
+ 	('Mustard', 'Sauce', 0),
+-	('Pepper', 'Spice', 0),
+-	('Salt', 'Spice', 0);
++	('Pepper', 'Spice', 1),
++	('Salt', 'Spice', 1);
+ 
+ 
+ 
+-INSERT INTO RecipeList (RecipeName, Instructions, Tips, Serving, PreparationTime, CookingTime, Temperature, Status, CategoryID)
++INSERT INTO RecipeList (RecipeName, Instructions, Tips, Serving, PreparationTime, CookingTime, Temperature, CreationDate, Status, OwnerId, CategoryID)
++VALUES
++('Chicken Parm', 'Bread chicken, bake and slather with marinara and cheese.', 'Best served hot with pasta.', 2, 20, 30, 350, '2025-11-06 00:00:00.0000000', 0, '18e27bb3-e5d1-4843-a391-598f363a4fc7', 5),
++('Steak Salad', 'Mix steak slices with greens and dressing.', 'Use medium-rare steak for best results.', 5, 25, 9, 500, '2025-11-06 00:00:00.0000000', 2, '18e27bb3-e5d1-4843-a391-598f363a4fc7', 7),
++('Ceasar Salad', 'Combine lettuce, croutons, and dressing.', 'Add chicken for extra protein.', 4, 5, null, null, '2025-11-06 00:00:00.0000000', 2, '18e27bb3-e5d1-4843-a391-598f363a4fc7', 5),
++('Vanilla Iced Cream', 'Cottage cheese, honey, vanilla extract', 'Blend chill and serve.', 1, 5, null, null, '2025-11-06 00:00:00.0000000', 0, '22e1fd3e-844c-4d9b-a93b-0802f1c06984', 9),
++('Chocolate Cake', 'Mix everything together and bake.', 'Use toothpick to check doneness.', 8, 25, 45, 350, '2025-11-06 00:00:00.0000000', 2, '22e1fd3e-844c-4d9b-a93b-0802f1c06984', 9),
++('Pudding Pops', 'Freeze your pudding.', 'Add chicken for extra protein.', 8, 2, null, null, '2025-11-06 00:00:00.0000000', 2, '22e1fd3e-844c-4d9b-a93b-0802f1c06984', 9);
++
++INSERT INTO RecipeIngredient (RecipeID, IngredientID, Amount, Unit)
+ VALUES
+-('Chicken Parm', 'Bread chicken, bake and slather with marinara and cheese.', 'Best served hot with pasta.', 2, 20, 30, 350, 0, 5),
+-('Steak Salad', 'Mix steak slices with greens and dressing.', 'Use medium-rare steak for best results.', 5, 25, 9, 500, 0, 7),
+-('Ceasar Salad', 'Combine lettuce, croutons, and dressing.', 'Add chicken for extra protein.', 4, 5, null, null, 0, 5),
+-('Vanilla Iced Cream', 'Cottage cheese, honey, vanilla extract', 'Blend chill and serve.', 1, 5, null, null, 0, 9),
+-('Chocolate Cake', 'Mix everything together and bake.', 'Use toothpick to check doneness.', 8, 25, 45, 350, 0, 9),
+-('Pudding Pops', 'Freeze your pudding.', 'Add chicken for extra protein.', 8, 2, null, null, 0, 9);
++('1', '2', '1', 'handful'),
++('1', '3', '1', 'breast'),
++('2', '8', '1', 'tsp'),
++('2', '9', '1', 'tsp'),
++('3', '8', '1', 'tsp'),
++('3', '9', '1', 'tsp'),
++('4', '5', '2', 'cups'),
++('4', '9', '1', 'tsp'),
++('5', '4', '3', null),
++('5', '5', '1', 'cup'),
++('6', '5', '1', 'cup'),
++('6', '9', '1', 'tsp')
+ 
+diff --git a/src/mvc2025TermProject/Controllers/CategoriesController.cs b/src/mvc2025TermProject/Controllers/CategoriesController.cs
+index 6b3155d..1141267 100644
+--- a/src/mvc2025TermProject/Controllers/CategoriesController.cs
++++ b/src/mvc2025TermProject/Controllers/CategoriesController.cs
+@@ -126,7 +126,7 @@ namespace mvc2025TermProject.Controllers
+         public async Task<IActionResult> Edit(int id, [Bind("ID,CategoryName,CategoryDescription,IsApproved")] Category category)
+         {
+ 
+-            if (!CategoryNameExists(category.CategoryName))
++            if (!CategoryNameAndIDExists(category.CategoryName, category.ID))
+             {
+ 
+                 if (id != category.ID)
+@@ -206,5 +206,9 @@ namespace mvc2025TermProject.Controllers
+         {
+             return _context.Categories.Any(e => e.CategoryName == categoryName);
+         }
++        private bool CategoryNameAndIDExists(string? categoryName, int? categoryId)
++        {
++            return _context.Categories.Any(e => e.CategoryName == categoryName && e.ID != categoryId);
++        }
+     }
+ }
+diff --git a/src/mvc2025TermProject/Controllers/RecipeIngredientsController.cs b/src/mvc2025TermProject/Controllers/RecipeIngredientsController.cs
+index 963a700..1f7c1ce 100644
+--- a/src/mvc2025TermProject/Controllers/RecipeIngredientsController.cs
++++ b/src/mvc2025TermProject/Controllers/RecipeIngredientsController.cs
+@@ -1,22 +1,25 @@
+-﻿using System;
+-using System.Collections.Generic;
+-using System.Linq;
+-using System.Threading.Tasks;
++﻿using Microsoft.AspNetCore.Identity;
+ using Microsoft.AspNetCore.Mvc;
+ using Microsoft.AspNetCore.Mvc.Rendering;
+ using Microsoft.EntityFrameworkCore;
+ using mvc2025TermProject.Data;
+ using mvc2025TermProject.Models;
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Threading.Tasks;
+ 
+ namespace mvc2025TermProject.Controllers
+ {
+     public class RecipeIngredientsController : Controller
+     {
+         private readonly ApplicationDbContext _context;
++        private readonly UserManager<IdentityUser> _userManager;
+ 
+-        public RecipeIngredientsController(ApplicationDbContext context)
++        public RecipeIngredientsController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
+         {
+             _context = context;
++            _userManager = userManager;
+         }
+ 
+         // GET: RecipeIngredients
+@@ -47,6 +50,7 @@ namespace mvc2025TermProject.Controllers
+         }
+ 
+         // GET: RecipeIngredients/Create
++        [HttpGet]
+         public IActionResult Create()
+         {
+             ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName");
+@@ -59,17 +63,46 @@ namespace mvc2025TermProject.Controllers
+         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+         [HttpPost]
+         [ValidateAntiForgeryToken]
+-        public async Task<IActionResult> Create([Bind("RecipeID,IngredientID,Amount,Unit")] RecipeIngredient recipeIngredient)
++        public async Task<IActionResult> Create([Bind("RecipeID,IngredientID,Amount,Unit")] RecipeIngredientCreateViewModel recipeIngredientVM)
+         {
+-            if (ModelState.IsValid)
++            var currentUserId = _userManager.GetUserId(User);
++
++            var lastRecipeIDfromCurrentUser = await _context.Recipes
++                .Where(recipe => recipe.OwnerId == currentUserId)
++                .MaxAsync(recipe => recipe.ID);
++
++
++            if (!IngredientIdAndRecipeIdExists(recipeIngredientVM.IngredientID, lastRecipeIDfromCurrentUser))
+             {
+-                _context.Add(recipeIngredient);
+-                await _context.SaveChangesAsync();
+-                return RedirectToAction(nameof(Index));
++
++                if (ModelState.IsValid)
++                {
++
++
++                    RecipeIngredient recipeIngredient = new RecipeIngredient
++                    {
++                        RecipeID = lastRecipeIDfromCurrentUser,
++                        IngredientID = recipeIngredientVM.IngredientID,
++                        Amount = recipeIngredientVM.Amount,
++                        Unit = recipeIngredientVM.Unit
++
++                    };
++
++
++                    _context.Add(recipeIngredient);
++                    await _context.SaveChangesAsync();
++                    return RedirectToAction("Create", "RecipeIngredients");
++                }
+             }
+-            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipeIngredient.IngredientID);
+-            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName", recipeIngredient.RecipeID);
+-            return View(recipeIngredient);
++            else
++            {
++                ModelState.AddModelError("IngredientID", "This ingredient already exists in this recipe, please choose another.");
++            }
++
++
++                ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipeIngredientVM.IngredientID);
++            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName", recipeIngredientVM.RecipeID);
++            return View(recipeIngredientVM);
+         }
+ 
+         // GET: RecipeIngredients/Edit/5
+@@ -166,5 +199,12 @@ namespace mvc2025TermProject.Controllers
+         {
+             return _context.RecipeIngredients.Any(e => e.RecipeID == id);
+         }
++
++        private bool IngredientIdAndRecipeIdExists(int? IngredientId, int? RecipeId)
++        {
++            return _context.RecipeIngredients.Any(e => e.IngredientID == IngredientId && e.RecipeID == RecipeId);
++        }
++
++
+     }
+ }
+diff --git a/src/mvc2025TermProject/Controllers/RecipesController.cs b/src/mvc2025TermProject/Controllers/RecipesController.cs
+index 4d61b4c..048849e 100644
+--- a/src/mvc2025TermProject/Controllers/RecipesController.cs
++++ b/src/mvc2025TermProject/Controllers/RecipesController.cs
+@@ -77,7 +77,7 @@ namespace mvc2025TermProject.Controllers
+         public IActionResult Create()
+         {
+             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName");
+-            //ViewData["OwnerID"] = new SelectList(_context.Users, "Id", "UserName");
++            
+             return View();
+         }
+ 
+@@ -115,9 +115,14 @@ namespace mvc2025TermProject.Controllers
+                     Status =            RecipeStatus.Draft
+                 };
+ 
++                
++
+                 _context.Add(recipe);
+                 await _context.SaveChangesAsync();
+-                return RedirectToAction(nameof(Index));
++
++                
++
++                return RedirectToAction("Create", "RecipeIngredients");
+             }
+             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipeVM.CategoryID);
+             //ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "UserName", recipeVM.OwnerID);
+@@ -159,7 +164,7 @@ namespace mvc2025TermProject.Controllers
+             {
+                 try
+                 {
+-                    if (RecipeExists(recipe.RecipeName))
++                    if (RecipeNameAndIDExists(recipe.RecipeName, recipe.ID))
+                     {
+                         ModelState.AddModelError("RecipeName", $"The Recipe Name {recipe.RecipeName} already exists");
+                         return View(recipe);
+@@ -231,5 +236,10 @@ namespace mvc2025TermProject.Controllers
+             return _context.Recipes.Any(e => e.RecipeName == recipeName);
+         }
+ 
++        private bool RecipeNameAndIDExists(string? recipeName, int? recipeID)
++        {
++            return _context.Recipes.Any(e => e.RecipeName == recipeName && e.ID != recipeID);
++        }
++
+     }
+ }
+diff --git a/src/mvc2025TermProject/Models/CategoryViewModels.cs b/src/mvc2025TermProject/Models/CategoryViewModels.cs
+index 09b7c7b..030abc6 100644
+--- a/src/mvc2025TermProject/Models/CategoryViewModels.cs
++++ b/src/mvc2025TermProject/Models/CategoryViewModels.cs
+@@ -20,23 +20,23 @@
+         {
+         }
+ 
+-        //public class CategoryEditViewModel
+-        //{
+-        //    public int CategoryID { get; set; }
++    //public class CategoryEditViewModel
++    //{
++    //    public int CategoryID { get; set; }
+ 
+-        //    [Required]
+-        //    [Display(Name = "Category Name")]
+-        //    public string? CategoryName { get; set; }
++    //    [Required]
++    //    [Display(Name = "Category Name")]
++    //    public string? CategoryName { get; set; }
+ 
+-        //    [Display(Name = "Category Description")]
+-        //    public string? CategoryDescription { get; set; }
++    //    [Display(Name = "Category Description")]
++    //    public string? CategoryDescription { get; set; }
+ 
+-        //    [Display(Name = "Approval Status")]
+-        //    public bool IsApproved { get; set; }
++    //    [Display(Name = "Approval Status")]
++    //    public bool IsApproved { get; set; }
+ 
+-        //}
++    //}
+ 
+-        public class CategoryIndexViewModel
++    public class CategoryIndexViewModel
+         {
+             public int CategoryID { get; set; }
+ 
+diff --git a/src/mvc2025TermProject/Models/RecipeIngredientViewModel.cs b/src/mvc2025TermProject/Models/RecipeIngredientViewModel.cs
+index a9bbf29..93a1e97 100644
+--- a/src/mvc2025TermProject/Models/RecipeIngredientViewModel.cs
++++ b/src/mvc2025TermProject/Models/RecipeIngredientViewModel.cs
+@@ -21,9 +21,17 @@ namespace mvc2025TermProject.Models
+     public class RecipeIngredientCreateViewModel
+     {
+ 
+-        public double? Amount { get; set; }
++        public int? RecipeID { get; set; }
++
++        [Required]
++        [Display(Name = "Ingredient")]
++        public int? IngredientID { get; set; }
++
++        [Required]
++        [Display(Name = "Amount")]
++        public int? Amount { get; set; }
+ 
+-        public string? UnitName { get; set; } 
++        public string? Unit { get; set; } 
+     }
+    
+ }
+diff --git a/src/mvc2025TermProject/Views/RecipeIngredients/Create.cshtml b/src/mvc2025TermProject/Views/RecipeIngredients/Create.cshtml
+index 1607ece..9436907 100644
+--- a/src/mvc2025TermProject/Views/RecipeIngredients/Create.cshtml
++++ b/src/mvc2025TermProject/Views/RecipeIngredients/Create.cshtml
+@@ -1,24 +1,25 @@
+-﻿@model mvc2025TermProject.Models.RecipeIngredient
++﻿@model mvc2025TermProject.Models.RecipeIngredientCreateViewModel
+ 
+ @{
+-    ViewData["Title"] = "Create";
++    ViewData["Title"] = "Ingredients";
+ }
+ 
+-<h1>Create</h1>
++<h1>@ViewData["Title"]</h1>
+ 
+-<h4>RecipeIngredient</h4>
++<h4>Add your ingredients here</h4>
+ <hr />
+ <div class="row">
+     <div class="col-md-4">
+         <form asp-action="Create">
+             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+-            <div class="form-group">
++            @* <div class="form-group">
+                 <label asp-for="RecipeID" class="control-label"></label>
+                 <select asp-for="RecipeID" class ="form-control" asp-items="ViewBag.RecipeID"></select>
+-            </div>
++            </div> *@
+             <div class="form-group">
+                 <label asp-for="IngredientID" class="control-label"></label>
+                 <select asp-for="IngredientID" class ="form-control" asp-items="ViewBag.IngredientID"></select>
++                
+             </div>
+             <div class="form-group">
+                 <label asp-for="Amount" class="control-label"></label>
+@@ -28,18 +29,21 @@
+             <div class="form-group">
+                 <label asp-for="Unit" class="control-label"></label>
+                 <input asp-for="Unit" class="form-control" />
+-                <span asp-validation-for="Unit" class="text-danger"></span>
++                <span asp-validation-for="IngredientID" class="text-danger"></span>
+             </div>
+             <div class="form-group">
+-                <input type="submit" value="Create" class="btn btn-primary" />
++                <input type="submit" value="Add Ingredient to Recipe" class="btn btn-primary" />
+             </div>
+         </form>
++        @Html.ActionLink("Add a New Ingredient", "Create", "Ingredients")
++        <br />
++        @Html.ActionLink("Back to Recipes", "Index", "Recipe")
+     </div>
+ </div>
+ 
+-<div>
++@* <div>
+     <a asp-action="Index">Back to List</a>
+-</div>
++</div> *@
+ 
+ @section Scripts {
+     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+diff --git a/src/mvc2025TermProject/Views/Recipes/Create.cshtml b/src/mvc2025TermProject/Views/Recipes/Create.cshtml
+index f660256..bb417eb 100644
+--- a/src/mvc2025TermProject/Views/Recipes/Create.cshtml
++++ b/src/mvc2025TermProject/Views/Recipes/Create.cshtml
+@@ -82,7 +82,8 @@
+                 <span asp-validation-for="Status" class="text-danger"></span>
+             </div> *@
+             <div class="form-group">
+-                <input type="submit" value="Create" class="btn btn-primary" />
++                <input type="submit" value="Add Ingredient" class="btn btn-primary" />
++
+             </div>
+         </form>
+     </div>
+diff --git a/src/mvc2025TermProject/Views/Shared/_Layout.cshtml b/src/mvc2025TermProject/Views/Shared/_Layout.cshtml
+index cbeac70..adc328c 100644
+--- a/src/mvc2025TermProject/Views/Shared/_Layout.cshtml
++++ b/src/mvc2025TermProject/Views/Shared/_Layout.cshtml
+@@ -1,4 +1,6 @@
+-﻿<!DOCTYPE html>
++﻿@using Microsoft.AspNetCore.Identity
++@inject SignInManager<IdentityUser> SignInManager
++<!DOCTYPE html>
+ <html lang="en">
+ <head>
+     <meta charset="utf-8" />
+@@ -25,15 +27,16 @@
+                         <li class="nav-item">
+                             <a class="nav-link text-dark" asp-area="" asp-controller="Recipes" asp-action="Index">Recipes</a>
+                         </li>
+-                        <li class="nav-item">
+-                            <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a>
+-                        </li>
+-                        <li class="nav-item">
+-                            <a class="nav-link text-dark" asp-area="" asp-controller="Ingredients" asp-action="Index">Ingredients</a>
+-                        </li>
+-                        <li class="nav-item">
+-                            <a class="nav-link text-dark" asp-area="" asp-controller="RecipeIngredients" asp-action="Index">RecipeIngredients</a>
+-                        </li>
++                        @if (SignInManager.IsSignedIn(User))
++                        {
++                            <li class="nav-item">
++                                <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Categories</a>
++                            </li>
++                            <li class="nav-item">
++                                <a class="nav-link text-dark" asp-area="" asp-controller="Ingredients" asp-action="Index">Ingredients</a>
++                            </li>
++                        }
++
+                     </ul>
+                     <partial name="_LoginPartial" />
+                 </div>

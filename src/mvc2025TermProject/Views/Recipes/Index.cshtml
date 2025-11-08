@@ -1,4 +1,6 @@
-﻿@model IEnumerable<mvc2025TermProject.Models.Recipe>
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<mvc2025TermProject.Models.Recipe>
+@inject SignInManager<IdentityUser> SignInManager
 
 @{
     ViewData["Title"] = "Recipe";
@@ -6,9 +8,12 @@
 
 <h1>@ViewData["Title"]</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+@if (SignInManager.IsSignedIn(User))
+{
+    <p>
+        <a asp-action="Create">Create New</a>
+    </p>
+}
 <table class="table">
     <thead>
         <tr>
