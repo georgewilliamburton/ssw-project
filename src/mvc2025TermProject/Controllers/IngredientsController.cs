@@ -109,6 +109,7 @@ namespace mvc2025TermProject.Controllers
             }
 
             var ingredient = await _context.Ingredients.FindAsync(id);
+
             if (ingredient == null)
             {
                 return NotFound();
