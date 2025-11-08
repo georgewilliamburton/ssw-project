@@ -1,13 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using mvc2025TermProject.Data;
 using mvc2025TermProject.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace mvc2025TermProject.Controllers
 {
@@ -16,10 +17,12 @@ namespace mvc2025TermProject.Controllers
     public class CategoriesController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public CategoriesController(ApplicationDbContext context)
+        public CategoriesController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: Categories
@@ -115,7 +118,16 @@ namespace mvc2025TermProject.Controllers
             {
                 return NotFound();
             }
-            return View(category);
+
+            CategoryEditViewModel categoryEditVM = new CategoryEditViewModel
+            {
+                CategoryID = category.ID,
+                CategoryName = category.CategoryName,
+                CategoryDescription = category.CategoryDescription,
+                IsApproved = category.IsApproved
+            };
+
+            return View(categoryEditVM);
         }
 
         // POST: Categories/Edit/5
@@ -123,19 +135,30 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,CategoryName,CategoryDescription,IsApproved")] Category category)
+        public async Task<IActionResult> Edit(int id, [Bind("CategoryID,CategoryName,CategoryDescription,IsApproved")] CategoryEditViewModel categoryEditVM)
         {
 
-            if (!CategoryNameAndIDExists(category.CategoryName, category.ID))
+            if (!CategoryNameAndIDExists(categoryEditVM.CategoryName, categoryEditVM.CategoryID))
             {
 
-                if (id != category.ID)
+                if (id != categoryEditVM.CategoryID)
+                {
+                    return NotFound();
+                }
+
+                var category = await _context.Categories.FindAsync(id);
+
+                if (category == null)
                 {
                     return NotFound();
                 }
 
                 if (ModelState.IsValid)
                 {
+
+                    category.CategoryName = categoryEditVM.CategoryName;
+                    category.CategoryDescription = categoryEditVM.CategoryDescription;
+
                     try
                     {
                         _context.Update(category);
@@ -158,9 +181,10 @@ namespace mvc2025TermProject.Controllers
             } 
             else
             {
-                ModelState.AddModelError("CategoryName", $"The category '{category.CategoryName}' already exists.");
+                ModelState.AddModelError("CategoryName", $"The category '{categoryEditVM.CategoryName}' already exists.");
+                return View(categoryEditVM);
             }
-                return View(category);
+                return View(categoryEditVM);
         }
 
         // GET: Categories/Delete/5
