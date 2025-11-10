@@ -19,15 +19,33 @@
 }
 </h1>
 
+<div class="position-fixed start-0 top-2 p-3 fw-bold">
+
+    Sort by:
+
+        <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]"
+           asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
+            Recipe |
+        </a>
+
+        <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParam"]"
+           asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
+            Category |
+        </a>
+
+        <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]"
+           asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
+            Date
+        </a>
 
 
-<form asp-action="Index" method="get">
+
+<form asp-action="Index" method="get" class="pt-3">
 
     <div class="form-actions no-color">
 
         <p>
-
-            Search for Recipe or Category <br />
+            Search Recipe or Category <br />
             <input type="text" name="filterCriteria" value="@ViewData["SearchFilterParam"]" />
             <input type="submit" value="Search" class="btn btn-dark" />
         </p>
@@ -38,39 +56,11 @@
 
 </form>
 
-<div>
 
-Sort by:
-
+    <a asp-action="Index" class="text-dark p-1 fw-light">Clear filters</a>
 
 
-<a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]"
-       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
-        Recipe |
-</a>
-
-
-
-    <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParam"]"
-       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
-        Category |
-    </a>
-
-
-
-
-    <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]"
-       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
-       Date
-    </a>
-
-
-
-    <br />
-</div>
-<p>
-    <a asp-action="Index" class="text-dark">Back to List</a>
-</p>
+    </div>
 
 
 @foreach (var item in Model) {
@@ -140,24 +130,29 @@ Sort by:
         </dt>
         <dd class = "col-sm-10">
          
-            <ul>
+
            
                 @foreach (var ingredients in item.Ingredients)
                 {
-                    <li>
-                    @Html.DisplayFor(item => ingredients.Ingredient.IngredientName)
-                    </li>
+                    <p>
+                           @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit) @Html.DisplayFor(item => ingredients.Ingredient.IngredientName)<br />
+                    </p>
                     
                 }
 
-            </ul>
+
 
         </dd>
 
 
     @if (SignInManager.IsSignedIn(User))
     {
-        <dt class = "col-sm-2">
+
+                if (true)
+                {
+                    
+                }
+                <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => item.Status)
         </dt>
         <dd class = "col-sm-10">

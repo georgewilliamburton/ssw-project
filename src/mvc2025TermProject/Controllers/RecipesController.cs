@@ -37,6 +37,9 @@ namespace mvc2025TermProject.Controllers
 
             var currentUserId = _userManager.GetUserId(User);
 
+            ViewData["CurrentUserId"] = currentUserId;
+            
+
 
 
 
@@ -45,7 +48,11 @@ namespace mvc2025TermProject.Controllers
                    .Include(r => r.Owner)
                    .Include(r => r.Ingredients)
                        .ThenInclude(ri => ri.Ingredient)
+                       
                    .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public));
+
+            ViewData["RecipeOwnerId"] = "";
+
 
             ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : null;
             ViewData["DateSortParam"] = (sortOrder == "date") ? "date_desc" : "date";
@@ -110,11 +117,6 @@ namespace mvc2025TermProject.Controllers
 
                     break;
             }
-
-
-
-
-
 
             if (pageNumber == null)
                 pageNumber = 1;
@@ -293,6 +295,8 @@ namespace mvc2025TermProject.Controllers
 
                         _context.Update(recipe);
                         await _context.SaveChangesAsync();
+
+
                     }
                     catch (DbUpdateConcurrencyException)
                     {
@@ -305,7 +309,7 @@ namespace mvc2025TermProject.Controllers
                             throw;
                         }
                     }
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToAction("Create", "RecipeIngredients", new {RecipeID = recipe.ID});
                 }
             }
             else

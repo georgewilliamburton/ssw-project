@@ -5,7 +5,8 @@ using mvc2025TermProject.Models;
 
 namespace mvc2025TermProject.Controllers
 {
-    [Authorize(Roles = "NormalUser")]
+    //[Authorize(Roles = "NormalUser")]
+    [Authorize]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -21,6 +22,7 @@ namespace mvc2025TermProject.Controllers
             return View();
         }
 
+        [AllowAnonymous]
         public IActionResult Privacy()
         {
             return View();

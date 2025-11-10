@@ -73,17 +73,16 @@
         </dt>
         <dd class="col-sm-10">
 
-            <ul>
+
 
                 @foreach (var ingredients in Model.Ingredients)
                 {
-                    <li>
-                        @Html.DisplayFor(item => ingredients.Ingredient.IngredientName)
-                    </li>
+                    <p>
+                        @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit) @Html.DisplayFor(item => ingredients.Ingredient.IngredientName)<br />
+                    </p>
 
                 }
 
-            </ul>
 
         </dd>
         <dt class = "col-sm-2">

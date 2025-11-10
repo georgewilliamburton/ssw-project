@@ -40,10 +40,12 @@
         </form>
         <div class="text-black">
 
-            @Html.ActionLink("Add a New Ingredient", "Create", "Ingredients", new { }, new { @class = "text-black" })
 
         <br />
-            @Html.ActionLink("Back to Recipes", "Index", "Recipes", new { }, new {@class = "text-black"})
+        <button class="btn btn-dark">
+
+            @Html.ActionLink("Save", "Index", "Recipes", new { }, new {@class = "text-white"})
+        </butto>
         </div>
     </div>
 </div>
