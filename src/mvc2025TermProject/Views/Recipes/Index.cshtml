@@ -22,6 +22,7 @@
 @foreach (var item in Model) {
 
 <div class="">
+        <hr />
         
         <dt class="col-sm-6">
             <h4>@Html.DisplayFor(model => item.RecipeName)</h4>
@@ -30,7 +31,7 @@
             @Html.DisplayFor(model => item.Category.CategoryName)
         </dt>
 
-    <hr />
+
     <dl class="row">
         <dt class="col-sm-12">
                 <img src="~/img/no-image-available.png"
