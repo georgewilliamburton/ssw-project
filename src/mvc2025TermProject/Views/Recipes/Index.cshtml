@@ -1,5 +1,5 @@
 ﻿@using Microsoft.AspNetCore.Identity
-@model IEnumerable<mvc2025TermProject.Models.Recipe>
+@model PaginatedList<mvc2025TermProject.Models.Recipe>
 @inject SignInManager<IdentityUser> SignInManager
 
 @{
@@ -18,6 +18,60 @@
 
 }
 </h1>
+
+
+
+<form asp-action="Index" method="get">
+
+    <div class="form-actions no-color">
+
+        <p>
+
+            Search for Recipe or Category <br />
+            <input type="text" name="filterCriteria" value="@ViewData["SearchFilterParam"]" />
+            <input type="submit" value="Search" class="btn btn-dark" />
+        </p>
+
+
+
+    </div>
+
+</form>
+
+<div>
+
+Sort by:
+
+
+
+<a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]"
+       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
+        Recipe |
+</a>
+
+
+
+    <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParam"]"
+       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
+        Category |
+    </a>
+
+
+
+
+    <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]"
+       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
+       Date
+    </a>
+
+
+
+    <br />
+</div>
+<p>
+    <a asp-action="Index" class="text-dark">Back to List</a>
+</p>
+
 
 @foreach (var item in Model) {
 
@@ -131,4 +185,30 @@
         }
 </div>
 <br />
+
 }
+<div>
+    @{
+
+        string prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+        string nextDisabled = !Model.HasNextPage ? "disabled" : "";
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-sm-2">
+            <a asp-action="Index"
+               asp-route-pageNumber="@(Model.PageIndex - 1)"
+               asp-route-sortOrder="@ViewData["CurrentSort"]"
+               asp-route-filterCriteria="@ViewData["SearchFilterParam"]"
+               class="btn btn-btndefault @prevDisabled">Previous</a>
+        </div>
+        <div class="col-sm-2">
+            <a asp-action="Index"
+               asp-route-pageNumber="@(Model.PageIndex + 1)"
+               asp-route-sortOrder="@ViewData["CurrentSort"]"
+               asp-route-filterCriteria="@ViewData["SearchFilterParam"]"
+               class="btn btn-btndefault @nextDisabled">Next</a>
+        </div>
+    </div>
+
+</div>

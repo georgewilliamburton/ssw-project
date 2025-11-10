@@ -10,7 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+
 
 namespace mvc2025TermProject.Controllers
 {
@@ -31,30 +31,102 @@ namespace mvc2025TermProject.Controllers
         // GET: Recipes
         [HttpGet]
         [AllowAnonymous]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? sortOrder, string? filterCriteria, string? searchString, int? pageNumber)
         {
+            const int pageSize = 3;
+
             var currentUserId = _userManager.GetUserId(User);
 
 
 
 
-            var recipes = await _context.Recipes
+            var recipeList = _context.Recipes
                    .Include(r => r.Category)
                    .Include(r => r.Owner)
                    .Include(r => r.Ingredients)
                        .ThenInclude(ri => ri.Ingredient)
-                   .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public))
-                   .ToListAsync();
+                   .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public));
+
+            ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : null;
+            ViewData["DateSortParam"] = (sortOrder == "date") ? "date_desc" : "date";
+            ViewData["CategorySortParam"] = (sortOrder == "category") ? "category_desc" : "category";
+
+            ViewData["CurrentSort"] = sortOrder;
+
+            ViewData["SearchFilterParam"] = filterCriteria;
+
+            if (searchString != null)
+            {
+                pageNumber = 1;
+            }
+            else
+            {
+                searchString = filterCriteria;
+            }
+
+            if (!(String.IsNullOrEmpty(filterCriteria) || String.IsNullOrWhiteSpace(filterCriteria)))
+            {
+                recipeList = recipeList.Where(sl =>
+
+                    sl.RecipeName.Contains(filterCriteria) || sl.Category.CategoryName.Contains(filterCriteria)
+                    
+
+                );
+
+            }
+
+            switch (sortOrder)
+            {
+                case "date":
+
+                    recipeList = recipeList.OrderBy(sl => sl.CreationDate);
+                    break;
+                case "date_desc":
+                    recipeList = recipeList.OrderByDescending(sl => sl.CreationDate);
+
+                    break;
+
+                case "name_desc":
+                    recipeList = recipeList.OrderByDescending(sl => sl.RecipeName);
+
+                    break;
+
+                case "category":
+
+                    recipeList = recipeList.OrderBy(sl => sl.Category.CategoryName);
+                    break;
+
+                case "category_desc":
+                    recipeList = recipeList.OrderByDescending(sl => sl.Category.CategoryName);
+
+                    break;
+
+
+                default:
+
+                    //ORDER BY LAST NAME (ASC)
+                    //studentList.OrderBy(sl => sl.LastName); <-- won't work on it's own, we need to assign/save to the collection below
+                    recipeList = recipeList.OrderBy(sl => sl.RecipeName);
+
+                    break;
+            }
 
 
 
 
-            return View(recipes);
 
 
+            if (pageNumber == null)
+                pageNumber = 1;
 
+            return View(await PaginatedList<Recipe>.CreateAsync(recipeList, (int)pageNumber, pageSize));
 
         }
+
+
+
+
+        
 
         // GET: Recipes/Details/5
         [HttpGet]
