@@ -99,52 +99,53 @@ namespace mvc2025TermProject.Models
         public RecipeStatus? RecipeStatus { get; set; }
 
     }
-
-    public class RecipeIndexViewModel
-    {
-
-        public int? RecipeID { get; set; }
-
-        [Display(Name = "Recipe Name")]
-        public string? RecipeName { get; set; }
-
-        public virtual IdentityUser? Owner { get; set; }
-
-        [Display(Name = "Category")]
-        public string? CategoryName { get; set; }
-        public virtual Category? Category { get; set; }
-
-        [Display(Name = "Instructions")]
-        public string? Instructions { get; set; }
-
-        [Display(Name = "Cooking Tips")]
-        public string? Tips { get; set; }
-
-        public int? Servings { get; set; }
-
-        [Display(Name = "Preparation Time (minutes)")]
-        public int? PrepTimeMinutes { get; set; }
-
-        [Display(Name = "Cooking Time (minutes)")]
-        public int? CookTimeMinutes { get; set; }
-
-        [Display(Name = "Temperature")]
-        public double? Temperature {get; set;}
-
-        [Display(Name = "Image")]
-        public string? Image { get; set; }
-
-        [Display(Name = "Image Approval")]
-        public bool? ImageApproved { get; set; }
-
-        [Display(Name = "Creation Date")]
-        public DateTime? CreationDate { get; set; }
-
-        [Display(Name = "Status")]
-        public string? RecipeStatus { get; set; }
-    }
-
-
 }
+
+//    public class RecipeIndexViewModel
+//    {
+
+//        public int? RecipeID { get; set; }
+
+//        [Display(Name = "Recipe Name")]
+//        public string? RecipeName { get; set; }
+
+//        public virtual IdentityUser? Owner { get; set; }
+
+//        [Display(Name = "Category")]
+//        public string? CategoryName { get; set; }
+//        public virtual Category? Category { get; set; }
+
+//        [Display(Name = "Instructions")]
+//        public string? Instructions { get; set; }
+
+//        [Display(Name = "Cooking Tips")]
+//        public string? Tips { get; set; }
+
+//        public int? Servings { get; set; }
+
+//        [Display(Name = "Preparation Time (minutes)")]
+//        public int? PrepTimeMinutes { get; set; }
+
+//        [Display(Name = "Cooking Time (minutes)")]
+//        public int? CookTimeMinutes { get; set; }
+
+//        [Display(Name = "Temperature")]
+//        public double? Temperature {get; set;}
+
+//        [Display(Name = "Image")]
+//        public string? Image { get; set; }
+
+//        [Display(Name = "Image Approval")]
+//        public bool? ImageApproved { get; set; }
+
+//        [Display(Name = "Creation Date")]
+//        public DateTime? CreationDate { get; set; }
+
+//        [Display(Name = "Status")]
+//        public string? RecipeStatus { get; set; }
+//    }
+
+
+//}
 
 

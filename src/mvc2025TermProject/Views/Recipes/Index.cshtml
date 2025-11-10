@@ -3,115 +3,131 @@
 @inject SignInManager<IdentityUser> SignInManager
 
 @{
-    ViewData["Title"] = "Recipe";
+    ViewData["Title"] = "World Famous Recipes";
 }
 
-<h1>@ViewData["Title"]</h1>
+<h1 class="fw-bold text-center">@ViewData["Title"]<br />
 
 @if (SignInManager.IsSignedIn(User))
 {
-    <p>
-        <a asp-action="Create">Create New</a>
-    </p>
-}
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.RecipeName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Category)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Owner)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Instructions)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Tips)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Serving)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.PreparationTime)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CookingTime)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Temperature)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CreationDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Status)
-            </th>
-            <th>
-                @* @Html.DisplayNameFor(model => model.Image) *@
-                Image
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.RecipeName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Category.CategoryName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Owner.UserName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Instructions)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Tips)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Serving)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PreparationTime)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CookingTime)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Temperature)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CreationDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Status)
-            </td>
-                <td>
-                    <img src="~/img/no-image-available.png"
-                         alt="Recipe Image"
-                         style="width:150px; height:auto;" />
 
-                </td>
-            <td>
-                    @if (@item.Status == RecipeStatus.Public)
-                    {
-                        <a asp-action="Details" asp-route-id="@item.ID">Details</a>
-                    }
-                    else
-                    {
-                        <a asp-action="Edit" asp-route-id="@item.ID">Edit</a>
-                        <a asp-action="Details" asp-route-id="@item.ID">Details</a>
-                        <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-                    }
-            </td>
-        </tr>
+
+    <a asp-action="Create" class="text-black-50 text-decoration-none fs-3">+Click here to submit a new Recipe</a>
+
+
+
 }
-    </tbody>
-</table>
+</h1>
+
+@foreach (var item in Model) {
+
+<div class="">
+        
+        <dt class="col-sm-6">
+            <h4>@Html.DisplayFor(model => item.RecipeName)</h4>
+        </dt>
+        <dt class="col-sm-2">
+            @Html.DisplayFor(model => item.Category.CategoryName)
+        </dt>
+
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-12">
+                <img src="~/img/no-image-available.png"
+                     alt="Recipe Image"
+                     style="width:150px; height:auto;" />
+        </dt>
+
+            <dt class="col-sm-12 text-black-50">
+        @Html.DisplayFor(model => item.Owner.UserName)
+            </dt>
+            <dt class="col-sm-12 text-black-50">
+                @Html.DisplayFor(model => item.CreationDate)
+            </dt>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => item.Instructions)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => item.Instructions)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => item.Tips)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => item.Tips)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => item.Serving)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => item.Serving)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => item.PreparationTime)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => item.PreparationTime)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => item.CookingTime)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => item.CookingTime)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => item.Temperature)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => item.Temperature)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => item.Ingredients)
+        </dt>
+        <dd class = "col-sm-10">
+         
+            <ul>
+           
+                @foreach (var ingredients in item.Ingredients)
+                {
+                    <li>
+                    @Html.DisplayFor(item => ingredients.Ingredient.IngredientName)
+                    </li>
+                    
+                }
+
+            </ul>
+
+        </dd>
+
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => item.Status)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => item.Status)
+        </dd>
+    }
+    </dl>
+</div>
+<div>
+
+    @if (SignInManager.IsSignedIn(User))
+        {
+            
+
+        }
+        @if (@item.Status == RecipeStatus.Public)
+        {
+            <a asp-action="Details" asp-route-id="@item.ID" class="text-black">Details</a>
+        }
+        else
+        {
+            <a asp-action="Edit" asp-route-id="@item.ID" class="text-black">Edit</a>
+            <a asp-action="Details" asp-route-id="@item.ID" class="text-black">Details</a>
+            <a asp-action="Delete" asp-route-id="@item.ID" class="text-black">Delete</a>
+        }
+</div>
+<br />
+}

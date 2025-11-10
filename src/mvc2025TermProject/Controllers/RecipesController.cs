@@ -36,6 +36,8 @@ namespace mvc2025TermProject.Controllers
             var currentUserId = _userManager.GetUserId(User);
 
 
+
+
             var recipes = await _context.Recipes
                    .Include(r => r.Category)
                    .Include(r => r.Owner)
@@ -43,6 +45,9 @@ namespace mvc2025TermProject.Controllers
                        .ThenInclude(ri => ri.Ingredient)
                    .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public))
                    .ToListAsync();
+
+
+
 
             return View(recipes);
 
@@ -64,6 +69,8 @@ namespace mvc2025TermProject.Controllers
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
+                .Include(r => r.Ingredients)
+                .ThenInclude(ri => ri.Ingredient)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (recipe == null)
             {

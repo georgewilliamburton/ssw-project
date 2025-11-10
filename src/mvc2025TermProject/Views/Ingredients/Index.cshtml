@@ -7,7 +7,7 @@
 <h1>@ViewData["Title"]</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create" class="text-black">Create New</a>
 </p>
 <table class="table">
     <thead>
@@ -40,13 +40,13 @@
                 <td>
                     @if (@item.IsApproved == false)
                     {
-                        <a asp-action="Details" asp-route-id="@item.IngredientID">Details</a>
+                        <a asp-action="Details" asp-route-id="@item.IngredientID" class="text-black">Details</a>
                     }
                     else
                     {
-                        <a asp-action="Edit" asp-route-id="@item.IngredientID">Edit</a>
-                        <a asp-action="Details" asp-route-id="@item.IngredientID">Details</a>
-                        <a asp-action="Delete" asp-route-id="@item.IngredientID">Delete</a>
+                        <a asp-action="Edit" asp-route-id="@item.IngredientID" class="text-black">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.IngredientID" class="text-black">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.IngredientID" class="text-black">Delete</a>
                     }
                 </td>
             </tr>
