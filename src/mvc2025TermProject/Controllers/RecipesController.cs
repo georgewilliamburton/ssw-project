@@ -75,7 +75,7 @@ namespace mvc2025TermProject.Controllers
             {
                 recipeList = recipeList.Where(sl =>
 
-                    sl.RecipeName.Contains(filterCriteria) || sl.Category.CategoryName.Contains(filterCriteria)
+                    sl.RecipeName.Contains(filterCriteria) || sl.Category.ApprovedCategoryName.Contains(filterCriteria)
                     
 
                 );
@@ -100,11 +100,11 @@ namespace mvc2025TermProject.Controllers
 
                 case "category":
 
-                    recipeList = recipeList.OrderBy(sl => sl.Category.CategoryName);
+                    recipeList = recipeList.OrderBy(sl => sl.Category.ApprovedCategoryName);
                     break;
 
                 case "category_desc":
-                    recipeList = recipeList.OrderByDescending(sl => sl.Category.CategoryName);
+                    recipeList = recipeList.OrderByDescending(sl => sl.Category.ApprovedCategoryName);
 
                     break;
 
