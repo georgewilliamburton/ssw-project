@@ -232,15 +232,20 @@ namespace mvc2025TermProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<string>("CategoryDescription")
+                    b.Property<string>("ApprovedCategoryName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("CategoryName")
-                        .IsRequired()
+                    b.Property<string>("ApprovedDescription")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool?>("IsApproved")
-                        .HasColumnType("bit");
+                    b.Property<string>("PendingCategoryName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PendingDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.HasKey("ID");
 
