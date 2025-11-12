@@ -32,8 +32,10 @@ namespace mvc2025TermProject.Models
 
         [Required]
         [Display(Name = "Amount")]
+        [Range(1, 10000, ErrorMessage = "Amount must be greater than 0")]
         public int? Amount { get; set; }
 
+        
         public string? Unit { get; set; } 
     }
    
