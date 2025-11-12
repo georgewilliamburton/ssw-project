@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.VisualBasic;
 using mvc2025TermProject.Data;
 using mvc2025TermProject.Models;
 using System;
@@ -158,6 +159,8 @@ namespace mvc2025TermProject.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+
+            ViewData["CurrentDate"] = DateTime.Now.ToString("d");
             ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName");
 
             return View();
@@ -194,7 +197,7 @@ namespace mvc2025TermProject.Controllers
                     Temperature = recipeVM.Temperature,
 
                     OwnerId = currentUserId,
-                    CreationDate = DateTime.Today,
+                    CreationDate = DateTime.Now,
                     Status = RecipeStatus.Draft
                 };
 

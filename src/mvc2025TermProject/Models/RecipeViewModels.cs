@@ -41,6 +41,8 @@ namespace mvc2025TermProject.Models
 
         //[Display(Name = "Recipe Status")]
         //public string? RecipeStatus { get; set; }
+
+        //public DateTime? CreationDate { get; set; }
         public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
 
 

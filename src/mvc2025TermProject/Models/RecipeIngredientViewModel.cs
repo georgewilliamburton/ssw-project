@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace mvc2025TermProject.Models
@@ -22,6 +23,8 @@ namespace mvc2025TermProject.Models
     {
 
         public int? RecipeID { get; set; }
+
+        public Recipe? CurrentRecipe { get; set; }
 
         [Required]
         [Display(Name = "Ingredient")]
