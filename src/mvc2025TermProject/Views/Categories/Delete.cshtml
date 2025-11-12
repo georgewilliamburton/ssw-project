@@ -1,4 +1,4 @@
-﻿@model mvc2025TermProject.Models.Category
+﻿@model mvc2025TermProject.Models.CategoryDetailsViewModel
 
 @{
     ViewData["Title"] = "Delete";
@@ -18,16 +18,16 @@
             @Html.DisplayFor(model => model.ApprovedCategoryName)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PendingCategoryName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PendingCategoryName)
-        </dd>
-        <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.ApprovedDescription)
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.ApprovedDescription)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.PendingCategoryName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.PendingCategoryName)
         </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.PendingDescription)
@@ -39,7 +39,19 @@
             @Html.DisplayNameFor(model => model.Status)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Status)
+            @* @Html.DisplayFor(model => model.Status) *@
+            @if (Model.Status == CategoryStatus.Approved)
+            {
+                <span class="badge bg-success">Approved</span>
+            }
+            else if (Model.Status == CategoryStatus.ApprovedPendingChange)
+            {
+                <span class="badge bg-secondary">Approved (Pending Changes)</span>
+            }
+            else
+            {
+                <span class="badge bg-warning text-dark">Pending</span>
+            }
         </dd>
     </dl>
     

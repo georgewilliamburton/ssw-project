@@ -52,6 +52,22 @@ namespace mvc2025TermProject.Models
 
     public class CategoryDetailsViewModel
     {
+        public int ID { get; set; }
+
+        [Display(Name = "Category Name: ")]
+        public string? ApprovedCategoryName { get; set; }
+
+        [Display(Name = "Description: ")]
+        public string? ApprovedDescription { get; set; }
+
+        [Display(Name = "Category Name (Pending): ")]
+        public string? PendingCategoryName { get; set; }
+
+        [Display(Name = "Description (Pending):")]
+        public string? PendingDescription { get; set; }
+
+        [Display(Name = "Status")]
+        public CategoryStatus? Status { get; set; }
     }
 }
 

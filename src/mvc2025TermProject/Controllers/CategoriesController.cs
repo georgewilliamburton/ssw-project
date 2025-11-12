@@ -27,9 +27,10 @@ namespace mvc2025TermProject.Controllers
                .Select(c => new CategoryIndexViewModel
                {
                    ID = c.ID,
-                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName,
-                   DisplayDescription = c.ApprovedDescription ?? c.PendingDescription,
+                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending)",
+                   DisplayDescription = GetCategoryDescription(c),
                    Status = GetCategoryStatus(c)
+                   //DisplayDescription = c.ApprovedDescription ?? c.PendingDescription,
                    //AuthorEmail = c.Author != null ? c.Author.Email : "Unknown"
                })
                .ToListAsync();
@@ -48,7 +49,18 @@ namespace mvc2025TermProject.Controllers
             }
 
             var category = await _context.Categories
+                .Select(c => new CategoryDetailsViewModel
+                {
+                    ID = c.ID,
+                    ApprovedCategoryName = c.ApprovedCategoryName,
+                    ApprovedDescription = c.ApprovedDescription,
+                    PendingCategoryName = c.PendingCategoryName,
+                    PendingDescription = c.PendingDescription,
+                    Status = GetCategoryStatus(c)
+                    //AuthorEmail = c.Author != null ? c.Author.Email : "Unknown"
+                })
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (category == null)
             {
                 return NotFound();
@@ -74,9 +86,15 @@ namespace mvc2025TermProject.Controllers
             if (ModelState.IsValid)
             {
 
+                if (CategoryExists(categoryVm.CategoryName))
+                {
+                    ModelState.AddModelError("CategoryName", $"The Category Name {categoryVm.CategoryName} already exists");
+                    return View(categoryVm);
+                }
+
                 var newCategory = new Category
                 {
-                    PendingCategoryName = categoryVm.CategoryName + " (Pending)",
+                    PendingCategoryName = categoryVm.CategoryName,
                     PendingDescription = categoryVm.Description,
                     Status = CategoryStatus.Pending
                     //AuthorId = userId
@@ -112,7 +130,9 @@ namespace mvc2025TermProject.Controllers
                 ApprovedDescription = category.ApprovedDescription,
                 PendingCategoryName = category.PendingCategoryName,
                 PendingDescription = category.PendingDescription,
-                Status = category.Status
+                Status = GetCategoryStatus(category)
+
+                //Status = category.Status
             };
 
             return View(categoryVm);
@@ -126,62 +146,74 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("ID,ApprovedCategoryName,PendingCategoryName,ApprovedDescription,PendingDescription,Status")] CategoryEditViewModel categoryVm)
         {
-            if (id != categoryVm.ID)
+            if (!CategoryExists(categoryVm.PendingCategoryName, categoryVm.ID))
             {
-                return NotFound();
+                if (id != categoryVm.ID)
+                {
+                    return NotFound();
+                }
+
+                var category = await _context.Categories.FindAsync(id);
+                if (category == null)
+                {
+                    return NotFound();
+                }
+
+                if (ModelState.IsValid)
+                {
+                    try
+                    {
+                        //var category = await _context.Categories.FindAsync(categoryVm.ID);
+                        //if (category == null) return NotFound();
+
+                        // if it's already approved, mark as "ApprovedPendingChange"
+                        //if (category.Status == CategoryStatus.Approved)
+                        // category.Status = CategoryStatus.ApprovedPendingChange;
+
+                        //category.PendingCategoryName = categoryVm.PendingCategoryName;
+                        //category.PendingDescription = categoryVm.PendingDescription;
+
+                        // If category was approved, we create pending changes
+                        if (category.Status == CategoryStatus.Approved)
+                        {
+                            category.PendingCategoryName = categoryVm.PendingCategoryName;
+                            category.PendingDescription = categoryVm.PendingDescription;
+                            category.Status = CategoryStatus.ApprovedPendingChange;
+
+                            TempData["Message"] = $"Changes saved in pending mode for '{category.ApprovedCategoryName}'.";
+                        }
+                        else
+                        {
+                            // If still pending, overwrite pending values
+                            category.PendingCategoryName = categoryVm.PendingCategoryName;
+                            category.PendingDescription = categoryVm.PendingDescription;
+                            TempData["Message"] = $"Pending category '{category.PendingCategoryName}' updated.";
+                        }
+
+                        _context.Update(category);
+                        await _context.SaveChangesAsync();
+                    }
+                    catch (DbUpdateConcurrencyException)
+                    {
+                        if (!CategoryExists(categoryVm.ID))
+                        {
+                            return NotFound();
+                        }
+                        else
+                        {
+                            throw;
+                        }
+                    }
+                    //TempData["Message"] = $"Changes to category '{categoryVm.ApprovedCategoryName ?? categoryVm.PendingCategoryName}' submitted for review.";
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+            else
+            {
+                ModelState.AddModelError("PendingCategoryName", $"The Category Name {categoryVm.PendingCategoryName} already exists");
+                return View(categoryVm);
             }
 
-            var category = await _context.Categories.FindAsync(id);
-            if (category == null) return NotFound();
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    //var category = await _context.Categories.FindAsync(categoryVm.ID);
-                    //if (category == null) return NotFound();
-
-                    // if it's already approved, mark as "ApprovedPendingChange"
-                    //if (category.Status == CategoryStatus.Approved)
-                    // category.Status = CategoryStatus.ApprovedPendingChange;
-
-                    //category.PendingCategoryName = categoryVm.PendingCategoryName;
-                    //category.PendingDescription = categoryVm.PendingDescription;
-
-                    // If category was approved, we create pending changes
-                    if (category.Status == CategoryStatus.Approved)
-                    {
-                        category.PendingCategoryName = categoryVm.PendingCategoryName;
-                        category.PendingDescription = categoryVm.PendingDescription;
-                        category.Status = CategoryStatus.ApprovedPendingChange;
-
-                        TempData["Message"] = $"Changes saved in pending mode for '{category.ApprovedCategoryName}'.";
-                    }
-                    else
-                    {
-                        // If still pending, overwrite pending values
-                        category.PendingCategoryName = categoryVm.PendingCategoryName;
-                        category.PendingDescription = categoryVm.PendingDescription;
-                        TempData["Message"] = $"Pending category '{category.PendingCategoryName}' updated.";
-                    }
-
-                    _context.Update(category);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!CategoryExists(categoryVm.ID))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                //TempData["Message"] = $"Changes to category '{categoryVm.ApprovedCategoryName ?? categoryVm.PendingCategoryName}' submitted for review.";
-                return RedirectToAction(nameof(Index));
-            }
             return View(categoryVm);
         }
 
@@ -194,6 +226,16 @@ namespace mvc2025TermProject.Controllers
             }
 
             var category = await _context.Categories
+                 .Select(c => new CategoryDetailsViewModel
+                 {
+                     ID = c.ID,
+                     ApprovedCategoryName = c.ApprovedCategoryName,
+                     ApprovedDescription = c.ApprovedDescription,
+                     PendingCategoryName = c.PendingCategoryName,
+                     PendingDescription = c.PendingDescription,
+                     Status = GetCategoryStatus(c)
+                     //AuthorEmail = c.Author != null ? c.Author.Email : "Unknown"
+                 })
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (category == null)
             {
@@ -222,16 +264,35 @@ namespace mvc2025TermProject.Controllers
         {
             return _context.Categories.Any(e => e.ID == id);
         }
-
-       static private CategoryStatus GetCategoryStatus(Category c)
+        private bool CategoryExists(string? categoryName)
         {
-            if (c.ApprovedCategoryName == null && c.PendingCategoryName != null)
+            return _context.Categories.Any(e => (e.ApprovedCategoryName == categoryName || e.PendingCategoryName == categoryName));
+        }
+        private bool CategoryExists(string? categoryName, int? id)
+        {
+            return _context.Categories.Any(e => 
+            (e.ApprovedCategoryName == categoryName || e.PendingCategoryName == categoryName) &&  e.ID == id);
+        }
+
+        static private CategoryStatus GetCategoryStatus(Category c)
+        {
+            if (c.ApprovedCategoryName == null
+                && c.PendingCategoryName != null)
                 return CategoryStatus.Pending;
-            if (c.ApprovedCategoryName != null && c.PendingCategoryName == null)
+            if (c.ApprovedCategoryName != null
+                && (c.PendingCategoryName == null && c.PendingDescription == null))
                 return CategoryStatus.Approved;
-            if (c.ApprovedCategoryName != null && c.PendingCategoryName != null)
+            if (c.ApprovedCategoryName != null
+                && (c.PendingCategoryName != null || c.PendingDescription != null))
                 return CategoryStatus.ApprovedPendingChange;
             return CategoryStatus.Pending;
+        }
+
+        static private string GetCategoryDescription(Category c)
+        {
+            if (c.ApprovedCategoryName != null)
+                return c.ApprovedDescription;
+            return c.PendingDescription;
         }
 
     }
