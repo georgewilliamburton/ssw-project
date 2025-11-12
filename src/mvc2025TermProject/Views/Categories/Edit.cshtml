@@ -1,4 +1,4 @@
-﻿@model mvc2025TermProject.Models.Category
+﻿@model mvc2025TermProject.Models.CategoryEditViewModel
 
 @{
     ViewData["Title"] = "Edit";
@@ -7,13 +7,19 @@
 <h1>Edit</h1>
 
 <h4>Category</h4>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ID" />
-            <div class="form-group">
+            @* <div class="form-group">
                 <label asp-for="ApprovedCategoryName" class="control-label"></label>
                 <input asp-for="ApprovedCategoryName" class="form-control" />
                 <span asp-validation-for="ApprovedCategoryName" class="text-danger"></span>
@@ -37,7 +43,43 @@
                 <label asp-for="Status" class="control-label"></label>
                 <select asp-for="Status" class="form-control"></select>
                 <span asp-validation-for="Status" class="text-danger"></span>
-            </div>
+            </div> *@
+
+            @if (Model.Status == mvc2025TermProject.Models.CategoryStatus.Approved)
+            {
+                <h4>Approved</h4>
+                <div class="mb-3">
+                    <label>Approved Category Name</label>
+                    <input asp-for="ApprovedCategoryName" class="form-control" readonly />
+                </div>
+                <div class="mb-3">
+                    <label>Approved Description</label>
+                    <textarea asp-for="ApprovedDescription" class="form-control" readonly></textarea>
+                </div>
+
+                <h4>Pending Changes</h4>
+                <div class="mb-3">
+                    <label asp-for="PendingCategoryName"></label>
+                    <input asp-for="PendingCategoryName" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PendingDescription"></label>
+                    <textarea asp-for="PendingDescription" class="form-control"></textarea>
+                </div>
+            }
+            else
+            {
+                <h4>Pending Category</h4>
+                <div class="mb-3">
+                    <label asp-for="PendingCategoryName"></label>
+                    <input asp-for="PendingCategoryName" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PendingDescription"></label>
+                    <textarea asp-for="PendingDescription" class="form-control"></textarea>
+                </div>
+            }
+
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>

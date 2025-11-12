@@ -1,54 +1,58 @@
-﻿    using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
-    namespace mvc2025TermProject.Models
+namespace mvc2025TermProject.Models
+{
+    public class CategoryCreateViewModel
     {
-        public class CategoryCreateViewModel
-        {
-            [Required]
-            [Display(Name = "Category Name")]
-            public string? CategoryName { get; set; }
-
-            [Display(Name = "Category Description")]
-            public string? CategoryDescription { get; set; }
-        }
-
-        public class CategoryDeleteViewModel
-        {
-        }
-
-        public class CategoryDetailsViewModel
-        {
-        }
-
-    public class CategoryEditViewModel
-    {
-        public int? CategoryID { get; set; }
-
         [Required]
         [Display(Name = "Category Name")]
         public string? CategoryName { get; set; }
 
-        [Display(Name = "Category Description")]
-        public string? CategoryDescription { get; set; }
+        [Display(Name = "Description")]
+        public string? Description { get; set; }
+    }
 
-        [Display(Name = "Approval Status")]
-        public bool? IsApproved { get; set; } = false;
+    public class CategoryEditViewModel
+    {
+        public int ID { get; set; }
+
+        [Display(Name = "Category Name")]
+        public string? ApprovedCategoryName { get; set; }
+
+        [Display(Name = "Description")]
+        public string? ApprovedDescription { get; set; }
+
+        [Display(Name = "(Pending) Category Name")]
+        public string? PendingCategoryName { get; set; }
+
+        [Display(Name = "(Pending) Description")]
+        public string? PendingDescription { get; set; }
+
+        [Display(Name = "Status")]
+        public CategoryStatus? Status { get; set; }
     }
 
     public class CategoryIndexViewModel
-        {
-            public int CategoryID { get; set; }
+    {
+        public int ID { get; set; }
 
-            [Display(Name = "Category")]
-            public string? CategoryName { get; set; }
+        [Display(Name = "Category Name")]
+        public string? DisplayCategoryName { get; set; }
 
-            [Display(Name = "Description")]
-            public string? CategoryDescription { get; set; }
+        [Display(Name = "Description")]
+        public string? DisplayDescription { get; set; }
 
-
-            [Display(Name = "Is Approved?")]
-            public bool? IsApproved { get; set; }
-        }
+        [Display(Name = "Status")]
+        public CategoryStatus? Status { get; set; }
     }
+
+    public class CategoryDeleteViewModel
+    {
+    }
+
+    public class CategoryDetailsViewModel
+    {
+    }
+}
 
 

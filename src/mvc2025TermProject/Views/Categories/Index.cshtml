@@ -1,29 +1,34 @@
-﻿@model IEnumerable<mvc2025TermProject.Models.Category>
+﻿@model IEnumerable<mvc2025TermProject.Models.CategoryIndexViewModel>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Categories";
 }
 
-<h1>Index</h1>
+<h1>@ViewData["Title"]</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.ApprovedCategoryName)
+                @Html.DisplayNameFor(model => model.DisplayCategoryName)
             </th>
             <th>
+                @Html.DisplayNameFor(model => model.DisplayDescription)
+            </th>
+            @* <th>
                 @Html.DisplayNameFor(model => model.PendingCategoryName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ApprovedDescription)
-            </th>
-            <th>
                 @Html.DisplayNameFor(model => model.PendingDescription)
-            </th>
+            </th> *@
             <th>
                 @Html.DisplayNameFor(model => model.Status)
             </th>
@@ -34,20 +39,31 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.ApprovedCategoryName)
+                @Html.DisplayFor(modelItem => item.DisplayCategoryName)
             </td>
             <td>
+                @Html.DisplayFor(modelItem => item.DisplayDescription)
+            </td>
+            @* <td>
                 @Html.DisplayFor(modelItem => item.PendingCategoryName)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.ApprovedDescription)
-            </td>
-            <td>
                 @Html.DisplayFor(modelItem => item.PendingDescription)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Status)
-            </td>
+            </td> *@
+                <td>
+                    @if (item.Status == CategoryStatus.Pending)
+                    {
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    }
+                    else if (item.Status == CategoryStatus.ApprovedPendingChange)
+                    {
+                        <span class="badge bg-secondary">Approved (Pending Changes)</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Approved</span>
+                    }
+                </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
                 <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
