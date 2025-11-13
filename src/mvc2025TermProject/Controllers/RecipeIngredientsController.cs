@@ -51,11 +51,30 @@ namespace mvc2025TermProject.Controllers
 
         // GET: RecipeIngredients/Create
         [HttpGet]
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+
+            var currentUserId = _userManager.GetUserId(User);
+
+
+
+            var recipeIngredientCreateVM = new RecipeIngredientCreateViewModel
+            {
+                CurrentRecipe = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients)
+                .ThenInclude(ri => ri.Ingredient)
+                .Where(recipe => recipe.OwnerId == currentUserId)
+                .OrderByDescending(r => r.ID)
+                .FirstOrDefaultAsync()
+            };
+
+
+
             ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName");
             ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName");
-            return View();
+            return View(recipeIngredientCreateVM);
         }
 
         // POST: RecipeIngredients/Create
@@ -99,8 +118,16 @@ namespace mvc2025TermProject.Controllers
                 ModelState.AddModelError("IngredientID", "This ingredient already exists in this recipe, please choose another.");
             }
 
+            recipeIngredientVM.CurrentRecipe = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients)
+                .ThenInclude(ri => ri.Ingredient)
+                .Where(recipe => recipe.OwnerId == currentUserId)
+                .OrderByDescending(r => r.ID)
+                .FirstOrDefaultAsync();
 
-                ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipeIngredientVM.IngredientID);
+            ViewData["IngredientID"] = new SelectList(_context.Ingredients, "ID", "IngredientName", recipeIngredientVM.IngredientID);
             ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName", recipeIngredientVM.RecipeID);
             return View(recipeIngredientVM);
         }
@@ -123,7 +150,7 @@ namespace mvc2025TermProject.Controllers
             return View(recipeIngredient);
         }
 
-        // POST: RecipeIngredients/Edit/5
+        // POST: RecipeIngredients/Edit/5   
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]

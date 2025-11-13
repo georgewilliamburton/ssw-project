@@ -8,15 +8,16 @@ SELECT * FROM IngredientList;
 SELECT * FROM RecipeList;
 SELECT * FROM RecipeIngredient;
 
---DELETE FROM AspNetUsers
---DELETE FROM CategoryList
---DELETE FROM IngredientList
---DELETE FROM RecipeList
---SELECT * FROM RecipeIngredient;
+DELETE FROM AspNetUsers
+DELETE FROM CategoryList
+DELETE FROM IngredientList
+DELETE FROM RecipeList
+DELETE FROM RecipeIngredient;
 
---DBCC CHECKIDENT ('CategoryList', RESEED, 0);
---DBCC CHECKIDENT ('IngredientList', RESEED, 0);
---DBCC CHECKIDENT ('RecipeList', RESEED, 0);
+DBCC CHECKIDENT ('CategoryList', RESEED, 0);
+DBCC CHECKIDENT ('IngredientList', RESEED, 0);
+DBCC CHECKIDENT ('RecipeList', RESEED, 0);
+DBCC CHECKIDENT ('RecipeList', RESEED, 0);
 
 INSERT INTO AspNetUsers (Id, UserName, NormalizedUserName, Email, NormalizedEmail, EmailConfirmed, PasswordHash, SecurityStamp, ConcurrencyStamp, PhoneNumber, PhoneNumberConfirmed, TwoFactorEnabled, LockoutEnd, LockoutEnabled, AccessFailedCount)
 VALUES 
@@ -24,18 +25,31 @@ VALUES
 	('22e1fd3e-844c-4d9b-a93b-0802f1c06984', 'admin@admin.com', 'ADMIN@ADMIN.COM', 'admin@admin.com', 'ADMIN@ADMIN.COM', 1, 'AQAAAAIAAYagAAAAENNL8hSpZmxtf/vpg8DXK5dDb+hFYEsA3G3/zvRQNggfFs/+k0jFEFYM+VOZirEF3A==', 'OFDNZRMZTSWXS6RY3Q6QTOBGR463WZMJ', '69f02c00-5c96-4dee-8ea0-76c6fb75d7bf', null, 0, 0, null, 1, 0)
 
 
-INSERT INTO CategoryList (CategoryName, CategoryDescription, IsApproved)
+--INSERT INTO CategoryList (CategoryName, CategoryDescription, IsApproved)
+--VALUES
+--	('Americano', 'Everything and the kitchen sink.', 0),
+--    ('Breakfast', 'It’s brunch every day.', 0),
+--	('Chinese', 'Think burgers and fries but more.', 0),
+--	('Diner', 'Your favorite dishes Grandma never made you.', 0),
+--	('Italian', 'Your favorite dishes Grandma never made you.', 1),
+--	('Lounge', 'Hold the veggies.', 0),
+--	('Meat Lovers', 'Hold the veggies.', 1),
+--	('Mexican', 'How about a siesta.', 0),
+--	('Dessert', 'Yummy yum yum', 1),
+--	('Mongolian', null, 0);
+
+INSERT INTO CategoryList (PendingDescription, ApprovedCategoryName, ApprovedDescription, PendingCategoryName, Status)
 VALUES
-	('Americano', 'Everything and the kitchen sink.', 0),
-    ('Breakfast', 'It’s brunch every day.', 0),
-	('Chinese', 'Think burgers and fries but more.', 0),
-	('Diner', 'Your favorite dishes Grandma never made you.', 0),
-	('Italian', 'Your favorite dishes Grandma never made you.', 1),
-	('Lounge', 'Hold the veggies.', 0),
-	('Meat Lovers', 'Hold the veggies.', 1),
-	('Mexican', 'How about a siesta.', 0),
-	('Dessert', 'Yummy yum yum', 1),
-	('Mongolian', null, 0);
+	('Good food, but more', 'Americano', 'Everything and the kitchen sink.', 'Americano', 2),
+    (null, 'Breakfast', 'It’s brunch every day.', null, 1),
+	(null, 'Chinese', 'Think burgers and fries but more.', null, 1),
+	('Your favorite dishes Grandma never made you.', null, null, 'Diner', 0),
+	('Delicious', 'Italian', 'Your favorite dishes Grandma never made you.', 'Italiano', 2),
+	(null, 'Lounge', 'Hold the veggies.', null, 1),
+	(null, 'Meat Lovers', 'Hold the veggies.', null, 1),
+	(null, 'Mexican', 'How about a siesta.', null, 1),
+	(null, 'Dessert', 'Yummy yum yum', null, 1),
+	(null, null, null, 'Mongolian', 0);
 
 INSERT INTO IngredientList (IngredientName, IngredientType, IsApproved)
 VALUES

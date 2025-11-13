@@ -24,7 +24,7 @@ namespace mvc2025TermProject
                     options.SignIn.RequireConfirmedAccount = true;
 
                     options.Lockout.AllowedForNewUsers = true;
-                    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(365);
+                    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(365 * 10000);
                     options.Lockout.MaxFailedAccessAttempts = 3;
                 })
 
