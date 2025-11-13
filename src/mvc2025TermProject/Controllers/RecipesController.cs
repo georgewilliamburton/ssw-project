@@ -158,7 +158,7 @@ namespace mvc2025TermProject.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName");
+            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName");
 
             return View();
         }
@@ -176,7 +176,7 @@ namespace mvc2025TermProject.Controllers
                 if (RecipeExists(recipeVM.RecipeName))
                 {
                     ModelState.AddModelError("RecipeName", $"The Recipe Name {recipeVM.RecipeName} already exists");
-                    ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipeVM.CategoryID);
+                    ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName", recipeVM.CategoryID);
                     return View(recipeVM);
                 }
 
@@ -207,7 +207,7 @@ namespace mvc2025TermProject.Controllers
 
                 return RedirectToAction("Create", "RecipeIngredients");
             }
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipeVM.CategoryID);
+            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName", recipeVM.CategoryID);
             //ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "UserName", recipeVM.OwnerID);
             return View(recipeVM);
         }
@@ -246,7 +246,7 @@ namespace mvc2025TermProject.Controllers
 
             };
 
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
+            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName", recipe.CategoryID);
 
             return View(recipeEditVM);
         }
@@ -318,7 +318,7 @@ namespace mvc2025TermProject.Controllers
                 return View(recipeEditVM);
             }
 
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipeEditVM.CategoryID);
+            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
             return View(recipeEditVM);
         }
 
