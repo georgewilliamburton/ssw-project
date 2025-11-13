@@ -22,21 +22,7 @@ DBCC CHECKIDENT ('RecipeList', RESEED, 0);
 INSERT INTO AspNetUsers (Id, UserName, NormalizedUserName, Email, NormalizedEmail, EmailConfirmed, PasswordHash, SecurityStamp, ConcurrencyStamp, PhoneNumber, PhoneNumberConfirmed, TwoFactorEnabled, LockoutEnd, LockoutEnabled, AccessFailedCount)
 VALUES 
 	('18e27bb3-e5d1-4843-a391-598f363a4fc7', 'bruno@bruno.com', 'BRUNO@BRUNO.COM', 'bruno@bruno.com', 'BRUNO@BRUNO.COM', 1, 'AQAAAAIAAYagAAAAEAojfdw1e3RowYnwBJU0seSrwlS3e1Ih1NuUX+QVcGOd5fJg1BiHcvESbYrmuCkjwA==', 'CR52MQ4OWMLTJTIMM3DRSDLFUW24PD6Z', 'd1d42012-7dc4-474a-aaff-4531565e6d37', null, 0, 0, null, 1, 0),
-	('22e1fd3e-844c-4d9b-a93b-0802f1c06984', 'admin@admin.com', 'ADMIN@ADMIN.COM', 'admin@admin.com', 'ADMIN@ADMIN.COM', 1, 'AQAAAAIAAYagAAAAENNL8hSpZmxtf/vpg8DXK5dDb+hFYEsA3G3/zvRQNggfFs/+k0jFEFYM+VOZirEF3A==', 'OFDNZRMZTSWXS6RY3Q6QTOBGR463WZMJ', '69f02c00-5c96-4dee-8ea0-76c6fb75d7bf', null, 0, 0, null, 1, 0)
-
-
---INSERT INTO CategoryList (CategoryName, CategoryDescription, IsApproved)
---VALUES
---	('Americano', 'Everything and the kitchen sink.', 0),
---    ('Breakfast', 'It’s brunch every day.', 0),
---	('Chinese', 'Think burgers and fries but more.', 0),
---	('Diner', 'Your favorite dishes Grandma never made you.', 0),
---	('Italian', 'Your favorite dishes Grandma never made you.', 1),
---	('Lounge', 'Hold the veggies.', 0),
---	('Meat Lovers', 'Hold the veggies.', 1),
---	('Mexican', 'How about a siesta.', 0),
---	('Dessert', 'Yummy yum yum', 1),
---	('Mongolian', null, 0);
+	('22e1fd3e-844c-4d9b-a93b-0802f1c06984', 'admin@admin.com', 'ADMIN@ADMIN.COM', 'admin@admin.com', 'ADMIN@ADMIN.COM', 1, 'AQAAAAIAAYagAAAAENNL8hSpZmxtf/vpg8DXK5dDb+hFYEsA3G3/zvRQNggfFs/+k0jFEFYM+VOZirEF3A==', 'OFDNZRMZTSWXS6RY3Q6QTOBGR463WZMJ', '69f02c00-5c96-4dee-8ea0-76c6fb75d7bf', null, 0, 0, null, 1, 0);
 
 INSERT INTO CategoryList (PendingDescription, ApprovedCategoryName, ApprovedDescription, PendingCategoryName, Status)
 VALUES
@@ -51,17 +37,25 @@ VALUES
 	(null, 'Dessert', 'Yummy yum yum', null, 1),
 	(null, null, null, 'Mongolian', 0);
 
-INSERT INTO IngredientList (IngredientName, IngredientType, IsApproved)
+INSERT INTO IngredientList (ApprovedIngredientName, ApprovedIngredientType, PendingIngredientName, PendingIngredientType, Status)
 VALUES
-	('Celery', 'Vegetable', 0),
-	('Cheese', 'Dairy', 0),
-	('Chicken', 'Poultry', 0),
-	('Eggs', 'Poultry', 1),
-	('Milk', 'Dairy', 1),
-	('Macaroni', 'Wheat', 0),
-	('Mustard', 'Sauce', 0),
-	('Pepper', 'Spice', 1),
-	('Salt', 'Spice', 1);
+	('Celery', 'Vegetable', null, null, 1),
+	('Carrot', 'Vegetable', null, null, 1),
+	('Onion', 'Vegetable', null, null, 1),
+	(null, null, 'Potatoe', 'Vegetable', 0),
+	('Cheese', 'Dairy', null, null, 1),
+	('Chicken', 'Poultry', null, null, 1),
+	('Steak', 'Beef', null, null, 1),
+	('Hamburger', 'Beef', 'Ground Beef', 'Protein',2),
+	('Eggs', 'Poultry', 'Egg', 'Protein', 2),
+	('Milk', 'Dairy', null, null, 1),
+	(null, null, 'Macaroni', 'Wheat', 0),
+	('Mustard', 'Sauce', null, null, 1),
+	('Pepper', 'Spice', null, null, 1),
+	('Salt', 'Spice', null, null, 1),
+	('Sugar', 'Spice', 'Sugar', 'Sweetener', 2),
+	('Flour', 'Wheat', null, null, 1),
+	('Water', 'h2O', null, null, 1);
 
 
 
@@ -87,5 +81,5 @@ VALUES
 ('5', '4', '3', null),
 ('5', '5', '1', 'cup'),
 ('6', '5', '1', 'cup'),
-('6', '9', '1', 'tsp')
+('6', '9', '1', 'tsp');
 

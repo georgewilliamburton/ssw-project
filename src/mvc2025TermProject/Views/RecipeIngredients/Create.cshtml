@@ -69,7 +69,7 @@
             @foreach (var ingredients in Model.CurrentRecipe.Ingredients)
         {
             <li>
-                @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit) @Html.DisplayFor(item => ingredients.Ingredient.IngredientName)
+                @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit) @Html.DisplayFor(item => ingredients.Ingredient.ApprovedIngredientName)
             </li>
 
         }

@@ -1,20 +1,18 @@
 ﻿@using Microsoft.AspNetCore.Identity
-@model PaginatedList<mvc2025TermProject.Models.Recipe>
+@model mvc2025TermProject.Models.Recipe
 @inject SignInManager<IdentityUser> SignInManager
 @*
     For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
 *@
-
-
-@* <div class="">
+<div class="">
     <hr />
     <dl class="row">
 
         <dt class="col-sm-6">
-            <h4>@Html.DisplayFor(Model => R)</h4>
+            <h4>@Html.DisplayFor(model => model.RecipeName)</h4>
         </dt>
         <dt class="col-sm-2">
-            @Html.DisplayFor(model => item.Category.ApprovedCategoryName)
+            @Html.DisplayFor(model => model.Category)
         </dt>
 
 
@@ -26,58 +24,58 @@
         </dt>
 
         <dt class="col-sm-12 text-black-50">
-            @Html.DisplayFor(model => item.Owner.UserName)
+            @Html.DisplayFor(model => model.Owner.UserName)
         </dt>
         <dt class="col-sm-12 text-black-50">
-            @Html.DisplayFor(model => item.CreationDate)
+            @Html.DisplayFor(model => model.CreationDate)
         </dt>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => item.Instructions)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => item.Instructions)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => item.Tips)
+            @Html.DisplayNameFor(model => model.Instructions)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => item.Tips)
+            @Html.DisplayFor(model => model.Instructions)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => item.Serving)
+            @Html.DisplayNameFor(model => model.Tips)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => item.Serving)
+            @Html.DisplayFor(model => model.Tips)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => item.PreparationTime)
+            @Html.DisplayNameFor(model => model.Serving)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => item.PreparationTime)
+            @Html.DisplayFor(model => model.Serving)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => item.CookingTime)
+            @Html.DisplayNameFor(model => model.PreparationTime)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => item.CookingTime)
+            @Html.DisplayFor(model => model.PreparationTime)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => item.Temperature)
+            @Html.DisplayNameFor(model => model.CookingTime)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => item.Temperature)
+            @Html.DisplayFor(model => model.CookingTime)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => item.Ingredients)
+            @Html.DisplayNameFor(model => model.Temperature)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Temperature)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Ingredients)
         </dt>
         <dd class="col-sm-10">
 
 
 
-            @foreach (var ingredients in item.Ingredients)
+            @foreach (var ingredients in Model.Ingredients)
             {
                 <p>
-                    @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit) @Html.DisplayFor(item => ingredients.Ingredient.IngredientName)<br />
+                    @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit) @Html.DisplayFor(item => ingredients.Ingredient.ApprovedIngredientName)<br />
                 </p>
 
             }
@@ -95,10 +93,10 @@
 
             }
             <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => item.Status)
+                @Html.DisplayNameFor(model => model.Status)
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => item.Status)
+                @Html.DisplayFor(model => model.Status)
             </dd>
         }
     </dl>
@@ -110,14 +108,14 @@
 
 
     }
-    @if (@item.Status == RecipeStatus.Public)
+    @if (@Model.Status == RecipeStatus.Public)
     {
-        <a asp-action="Details" asp-route-id="@item.ID" class="text-black">Details</a>
+        <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
     }
     else
     {
-        <a asp-action="Edit" asp-route-id="@item.ID" class="text-black">Edit</a>
-        <a asp-action="Details" asp-route-id="@item.ID" class="text-black">Details</a>
-        <a asp-action="Delete" asp-route-id="@item.ID" class="text-black">Delete</a>
+        <a asp-action="Edit" asp-route-id="@Model.ID" class="text-black">Edit</a>
+        <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
+        <a asp-action="Delete" asp-route-id="@Model.ID" class="text-black">Delete</a>
     }
-</div> *@
+</div>
