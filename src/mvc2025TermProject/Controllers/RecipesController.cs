@@ -158,7 +158,7 @@ namespace mvc2025TermProject.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName");
+            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName");
 
             return View();
         }
