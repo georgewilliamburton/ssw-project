@@ -3,23 +3,33 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace mvc2025TermProject.Models
 {
+    public enum IngredientStatus
+    {
+        Pending,
+        Approved,
+        ApprovedPendingChange
+    }
+
     public class Ingredient
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int ID { get; set; }
 
-        [Required]
         [Display(Name = "Ingredient Name")]
-        public string? IngredientName { get; set; }
+        public string? ApprovedIngredientName { get; set; }
 
-        [Required]
         [Display(Name = "Ingredient Type")]
-        public string? IngredientType { get; set; }
+        public string? ApprovedIngredientType { get; set; }
 
-        [Display(Name = "Is Approved?")]
-        public bool? IsApproved { get; set; } = false;
+        [Display(Name = "(Pending) Ingredient Name")]
+        public string? PendingIngredientName { get; set; }
 
+        [Display(Name = "(Pending) Ingredient Type")]
+        public string? PendingIngredientType { get; set; }
+
+        [Display(Name = "Status")]
+        public IngredientStatus Status { get; set; } = IngredientStatus.Pending;
         public virtual ICollection<RecipeIngredient>? Recipes { get; set; }
 
     }

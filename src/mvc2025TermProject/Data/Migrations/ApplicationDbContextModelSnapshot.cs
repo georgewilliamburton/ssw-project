@@ -260,16 +260,20 @@ namespace mvc2025TermProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<string>("IngredientName")
-                        .IsRequired()
+                    b.Property<string>("ApprovedIngredientName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("IngredientType")
-                        .IsRequired()
+                    b.Property<string>("ApprovedIngredientType")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool?>("IsApproved")
-                        .HasColumnType("bit");
+                    b.Property<string>("PendingIngredientName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PendingIngredientType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.HasKey("ID");
 
