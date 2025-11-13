@@ -1,10 +1,10 @@
-﻿@model IEnumerable<mvc2025TermProject.Models.Ingredient>
+﻿@model IEnumerable<mvc2025TermProject.Models.IngredientIndexViewModel>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Ingredients";
 }
 
-<h1>Index</h1>
+<h1>@ViewData["Title"]</h1>
 
 <p>
     <a asp-action="Create">Create New</a>
@@ -13,17 +13,17 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.ApprovedIngredientName)
+                @Html.DisplayNameFor(model => model.DisplayIngredientName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ApprovedIngredientType)
+                @Html.DisplayNameFor(model => model.DisplayIngredientType)
             </th>
-            <th>
+            @* <th>
                 @Html.DisplayNameFor(model => model.PendingIngredientName)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.PendingIngredientType)
-            </th>
+            </th> *@
             <th>
                 @Html.DisplayNameFor(model => model.Status)
             </th>
@@ -31,29 +31,42 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.ApprovedIngredientName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ApprovedIngredientType)
-            </td>
-            <td>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DisplayIngredientName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DisplayIngredientType)
+                </td>
+                @* <td>
                 @Html.DisplayFor(modelItem => item.PendingIngredientName)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.PendingIngredientType)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Status)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-            </td>
-        </tr>
-}
+            </td> *@
+                <td>
+                    @* @Html.DisplayFor(modelItem => item.Status) *@
+                    @if (item.Status == IngredientStatus.Approved)
+                    {
+                        <span class="badge bg-success">Approved</span>
+                    }
+                    else if (item.Status == IngredientStatus.ApprovedPendingChange)
+                    {
+                        <span class="badge bg-secondary">Approved (Pending Changes)</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

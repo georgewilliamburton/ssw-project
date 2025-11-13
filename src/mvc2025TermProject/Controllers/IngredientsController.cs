@@ -22,7 +22,21 @@ namespace mvc2025TermProject.Controllers
         // GET: Ingredients
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Ingredients.ToListAsync());
+            var ingredients = await _context.Ingredients
+                .Select(i => new IngredientIndexViewModel
+                {
+                    ID = i.ID,
+                    DisplayIngredientName = i.ApprovedIngredientName ?? i.PendingIngredientName + " (Pending)",
+                    DisplayIngredientType = GetIngredientType(i),
+                    Status = GetIngredientStatus(i)
+                    //DisplayIngredientType = i.ApprovedIngredientType ?? i.PendingIngredientType,
+                    //Status = i.Status
+                })
+                .ToListAsync();
+
+            return View(ingredients);
+
+            //return View(await _context.Ingredients.ToListAsync());
         }
 
         // GET: Ingredients/Details/5
@@ -34,6 +48,15 @@ namespace mvc2025TermProject.Controllers
             }
 
             var ingredient = await _context.Ingredients
+                .Select(i => new IngredientDetailsViewModel
+                {
+                    ID = i.ID,
+                    ApprovedIngredientName = i.ApprovedIngredientName,
+                    ApprovedIngredientType = i.ApprovedIngredientType,
+                    PendingIngredientName = i.PendingIngredientName,
+                    PendingIngredientType = i.PendingIngredientType,
+                    Status = GetIngredientStatus(i)
+                })
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (ingredient == null)
             {
@@ -54,15 +77,31 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,ApprovedIngredientName,ApprovedIngredientType,PendingIngredientName,PendingIngredientType,Status")] Ingredient ingredient)
+        //public async Task<IActionResult> Create([Bind("ID,ApprovedIngredientName,ApprovedIngredientType,PendingIngredientName,PendingIngredientType,Status")] Ingredient ingredient)
+        public async Task<IActionResult> Create([Bind("IngredientName,IngredientType")] IngredientCreateViewModel ingredientVm)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(ingredient);
+                if (IngredientExists(ingredientVm.IngredientName))
+                {
+                    ModelState.AddModelError("IngredientName", $"The Ingredient Name {ingredientVm.IngredientName} already exists");
+                    return View(ingredientVm);
+                }
+
+                var newIngredient = new Ingredient
+                {
+                    PendingIngredientName = ingredientVm.IngredientName,
+                    PendingIngredientType = ingredientVm.IngredientType,
+                    Status = IngredientStatus.Pending
+                };
+
+                _context.Add(newIngredient);
                 await _context.SaveChangesAsync();
+
+                TempData["Message"] = $"Ingredient'{ingredientVm.IngredientName}' created and set to Pending.";
                 return RedirectToAction(nameof(Index));
             }
-            return View(ingredient);
+            return View(ingredientVm);
         }
 
         // GET: Ingredients/Edit/5
@@ -78,7 +117,18 @@ namespace mvc2025TermProject.Controllers
             {
                 return NotFound();
             }
-            return View(ingredient);
+
+            var ingredientVm = new IngredientEditViewModel
+            {
+                ID = ingredient.ID,
+                ApprovedIngredientName = ingredient.ApprovedIngredientName,
+                ApprovedIngredientType = ingredient.ApprovedIngredientType,
+                PendingIngredientName = ingredient.PendingIngredientName,
+                PendingIngredientType = ingredient.PendingIngredientType,
+                Status = GetIngredientStatus(ingredient)
+            };
+
+            return View(ingredientVm);
         }
 
         // POST: Ingredients/Edit/5
@@ -86,34 +136,64 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,ApprovedIngredientName,ApprovedIngredientType,PendingIngredientName,PendingIngredientType,Status")] Ingredient ingredient)
+        public async Task<IActionResult> Edit(int id, [Bind("ID,ApprovedIngredientName,ApprovedIngredientType,PendingIngredientName,PendingIngredientType,Status")] IngredientEditViewModel ingredientVm)
         {
-            if (id != ingredient.ID)
+            if (!IngredientExists(ingredientVm.PendingIngredientName, ingredientVm.ID))
             {
-                return NotFound();
-            }
+                if (id != ingredientVm.ID)
+                {
+                    return NotFound();
+                }
 
-            if (ModelState.IsValid)
-            {
-                try
+                var ingredient = await _context.Ingredients.FindAsync(id);
+                if (ingredient == null)
                 {
-                    _context.Update(ingredient);
-                    await _context.SaveChangesAsync();
+                    return NotFound();
                 }
-                catch (DbUpdateConcurrencyException)
+
+                if (ModelState.IsValid)
                 {
-                    if (!IngredientExists(ingredient.ID))
+                    try
                     {
-                        return NotFound();
+                        if (ingredient.Status == IngredientStatus.Approved)
+                        {
+                            ingredient.PendingIngredientName = ingredientVm.PendingIngredientName;
+                            ingredient.PendingIngredientType = ingredientVm.PendingIngredientType;
+                            ingredient.Status = IngredientStatus.ApprovedPendingChange;
+
+                            TempData["Message"] = $"Changes saved in pending mode for '{ingredient.ApprovedIngredientName}'.";
+                        }
+                        else
+                        {
+                            // If still pending, overwrite pending values
+                            ingredient.PendingIngredientName = ingredientVm.PendingIngredientName;
+                            ingredient.PendingIngredientType = ingredientVm.PendingIngredientType;
+                            TempData["Message"] = $"Pending ingredient '{ingredient.PendingIngredientName}' updated.";
+                        }
+
+                        _context.Update(ingredient);
+                        await _context.SaveChangesAsync();
                     }
-                    else
+                    catch (DbUpdateConcurrencyException)
                     {
-                        throw;
+                        if (!IngredientExists(ingredientVm.ID))
+                        {
+                            return NotFound();
+                        }
+                        else
+                        {
+                            throw;
+                        }
                     }
+                    return RedirectToAction(nameof(Index));
                 }
-                return RedirectToAction(nameof(Index));
             }
-            return View(ingredient);
+            else
+            {
+                ModelState.AddModelError("PendingIngredientName", $"The Ingredient Name {ingredientVm.PendingIngredientName} already exists");
+                return View(ingredientVm);
+            }
+            return View(ingredientVm);
         }
 
         // GET: Ingredients/Delete/5
@@ -125,7 +205,16 @@ namespace mvc2025TermProject.Controllers
             }
 
             var ingredient = await _context.Ingredients
-                .FirstOrDefaultAsync(m => m.ID == id);
+                    .Select(i => new IngredientDetailsViewModel
+                    {
+                        ID = i.ID,
+                        ApprovedIngredientName = i.ApprovedIngredientName,
+                        ApprovedIngredientType = i.ApprovedIngredientType,
+                        PendingIngredientName = i.PendingIngredientName,
+                        PendingIngredientType = i.PendingIngredientType,
+                        Status = GetIngredientStatus(i)
+                    })
+                    .FirstOrDefaultAsync(m => m.ID == id);
             if (ingredient == null)
             {
                 return NotFound();
@@ -152,6 +241,36 @@ namespace mvc2025TermProject.Controllers
         private bool IngredientExists(int id)
         {
             return _context.Ingredients.Any(e => e.ID == id);
+        }
+        private bool IngredientExists(string? ingredientName)
+        {
+            return _context.Ingredients.Any(e => (e.ApprovedIngredientName == ingredientName || e.PendingIngredientName == ingredientName));
+        }
+        private bool IngredientExists(string? ingredientName, int? id)
+        {
+            return _context.Ingredients.Any(e =>
+            (e.ApprovedIngredientName == ingredientName || e.PendingIngredientName == ingredientName) && e.ID == id);
+        }
+
+        static private IngredientStatus GetIngredientStatus(Ingredient i)
+        {
+            if (i.ApprovedIngredientName == null
+                && i.PendingIngredientName != null)
+                return IngredientStatus.Pending;
+            if (i.ApprovedIngredientName != null
+                && (i.PendingIngredientName == null && i.PendingIngredientType == null))
+                return IngredientStatus.Approved;
+            if (i.ApprovedIngredientName != null
+                && (i.PendingIngredientName != null && i.PendingIngredientType != null))
+                return IngredientStatus.ApprovedPendingChange;
+            return IngredientStatus.Pending;
+        }
+
+        static private string GetIngredientType(Ingredient i)
+        {
+            if (i.ApprovedIngredientName != null)
+                return i.ApprovedIngredientType;
+            return i.PendingIngredientType;
         }
     }
 }

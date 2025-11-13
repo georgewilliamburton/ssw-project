@@ -44,7 +44,7 @@ namespace mvc2025TermProject.Models
         public string? DisplayIngredientType { get; set; }
 
         [Display(Name = "Status")]
-        public CategoryStatus? Status { get; set; }
+        public IngredientStatus? Status { get; set; }
     }
     public class IngredientDeleteViewModel
     {
