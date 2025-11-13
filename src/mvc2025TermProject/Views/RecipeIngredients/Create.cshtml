@@ -4,20 +4,91 @@
     ViewData["Title"] = "Ingredients";
 }
 
-<h1>@ViewData["Title"]</h1>
+<h4>Recipe Details:</h4>
 
-<h4>Add your ingredients here</h4>
+
+<dl class="row">
+
+
+    <dt class="col-sm-2">
+        @Html.DisplayNameFor(model => model.CurrentRecipe.RecipeName):
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.CurrentRecipe.RecipeName)
+    </dd>
+    <dt class="col-sm-2">
+        @Html.DisplayNameFor(model => model.CurrentRecipe.Category):
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.CurrentRecipe.Category.CategoryName)
+    </dd>
+    <dt class="col-sm-2">
+        @Html.DisplayNameFor(model => model.CurrentRecipe.Instructions):
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.CurrentRecipe.Instructions)
+    </dd>
+    <dt class="col-sm-2">
+        @Html.DisplayNameFor(model => model.CurrentRecipe.Tips):
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.CurrentRecipe.Tips)
+    </dd>
+    <dt class="col-sm-2">
+        Servings:
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.CurrentRecipe.Serving)
+    </dd>
+    <dt class="col-sm-2">
+        Prep Time (mins):
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.CurrentRecipe.PreparationTime)
+    </dd>
+    <dt class="col-sm-2">
+        Cook Time (mins):
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.CurrentRecipe.CookingTime)
+    </dd>
+    <dt class="col-sm-2">
+        @Html.DisplayNameFor(model => model.CurrentRecipe.Temperature):
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.CurrentRecipe.Temperature)
+    </dd>
+
+    <dt class="col-sm-2">
+        Current Ingredients:
+    </dt>
+    <dd class="col-sm-10">
+
+        
+        <ul class="list-unstyled">
+            @foreach (var ingredients in Model.CurrentRecipe.Ingredients)
+        {
+            <li>
+                @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit) @Html.DisplayFor(item => ingredients.Ingredient.IngredientName)
+            </li>
+
+        }
+        </ul>
+
+        
+
+    </dd>
+    <br />
+    <br />
 <hr />
+
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            @* <div class="form-group">
-                <label asp-for="RecipeID" class="control-label"></label>
-                <select asp-for="RecipeID" class ="form-control" asp-items="ViewBag.RecipeID"></select>
-            </div> *@
+
             <div class="form-group">
-                <label asp-for="IngredientID" class="control-label"></label>
+                <label asp-for="IngredientID" class="control-label fw-bold">Choose your Ingredient from the List Below</label>
 
                 <select asp-for="IngredientID" class ="form-control" asp-items="ViewBag.IngredientID">
                     <option disabled selected>--Pick an Ingredient--</option>
@@ -25,34 +96,35 @@
                 
             </div>
             <div class="form-group">
-                <label asp-for="Amount" class="control-label"></label>
+                <label asp-for="Amount" class="control-label fw-bold">What amount would you like to add?</label>
                 <input asp-for="Amount" class="form-control" />
                 <span asp-validation-for="Amount" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Unit" class="control-label"></label>
+                <label asp-for="Unit" class="control-label fw-bold">In what measurement? (cups/tsp/whole etc)</label>
                 <input asp-for="Unit" class="form-control" />
                 <span asp-validation-for="IngredientID" class="text-danger"></span>
             </div>
+            <hr />
             <div class="form-group">
                 <input type="submit" value="Add Ingredient to Recipe" class="btn btn-dark" />
             </div>
         </form>
+        <hr />
         <div class="text-black">
-
-
-        <br />
+        
         <button class="btn btn-dark">
 
-            @Html.ActionLink("Save", "Index", "Recipes", new { }, new {@class = "text-white"})
-        </butto>
+            @Html.ActionLink("Save Recipe", "Details", "Recipes", new { id= Model.CurrentRecipe.ID }, new {@class = "text-white text-decoration-none"})
+
+        </button>
         </div>
     </div>
 </div>
 
-@* <div>
-    <a asp-action="Index">Back to List</a>
-</div> *@
+<div>
+    <a asp-action="Index" asp-controller="Recipes" class="text-black">Back to Recipes</a>
+</div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

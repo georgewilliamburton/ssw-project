@@ -3,54 +3,47 @@
 @inject SignInManager<IdentityUser> SignInManager
 
 @{
-    // ViewData["Title"] = "Create a Recipe";
+    ViewData["Title"] = "Share your Recipe";
 
     // Recipe recipe = new Recipe();
 
     // var recipeName = $"Recipe {recipe.RecipeName}";
 }
 
-<h1>Create a Recipe</h1>
+<p class="fs-6 fw-bold">Step 1: Add your Recipe details below (Date: @ViewData["CurrentDate"])</p>
 
-<h4>Recipe</h4>
-@* <h4>@recipeName</h4> *@
-<hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <label asp-for="RecipeName" class="control-label"></label>
+                <label asp-for="RecipeName" class="control-label fw-bold"></label>
                 <input asp-for="RecipeName" class="form-control" />
                 <span asp-validation-for="RecipeName" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="CategoryID" class="control-label"></label>
+                <label asp-for="CategoryID" class="control-label fw-bold"></label>
                 <select asp-for="CategoryID" class="form-control" asp-items="ViewBag.CategoryID">
                     <option disabled selected>-- Select a Category --</option>
                 </select>
             </div>
-            @* <div class="form-group">
-                <label asp-for="OwnerID" class="control-label"></label>
-                <select asp-for="OwnerID" class ="form-control" asp-items="ViewBag.OwnerID"></select>
-            </div> *@
             <div class="form-group">
-                <label asp-for="Instructions" class="control-label"></label>
-                <textarea asp-for="Instructions" class="form-control" rows="4"></textarea>
+                <label asp-for="Instructions" class="control-label fw-bold"></label>
+                <textarea asp-for="Instructions" class="form-control" rows="3"></textarea>
                 <span asp-validation-for="Instructions" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Tips" class="control-label"></label>
+                <label asp-for="Tips" class="control-label fw-bold"></label>
                 <textarea asp-for="Tips" class="form-control" rows="2"></textarea>
                 <span asp-validation-for="Tips" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Servings" class="control-label"></label>
+                <label asp-for="Servings" class="control-label fw-bold"></label>
                 <input asp-for="Servings" class="form-control" />
                 <span asp-validation-for="Servings" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="PrepTimeMinutes" class="control-label"></label>
+                <label asp-for="PrepTimeMinutes" class="control-label fw-bold"></label>
                 <div class="input-group">
                     <input asp-for="PrepTimeMinutes" class="form-control" />
                     <span class="input-group-text">mins</span>
@@ -58,7 +51,7 @@
                 <span asp-validation-for="PrepTimeMinutes" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="CookTimeMinutes" class="control-label"></label>
+                <label asp-for="CookTimeMinutes" class="control-label fw-bold"></label>
                 <div class="input-group">
                     <input asp-for="CookTimeMinutes" class="form-control" />
                     <span class="input-group-text">mins</span>
@@ -66,24 +59,17 @@
                 <span asp-validation-for="CookTimeMinutes" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Temperature" class="control-label"></label>
+                <label asp-for="Temperature" class="control-label fw-bold"></label>
                 <div class="input-group">
                     <input asp-for="Temperature" class="form-control" />
                     <span class="input-group-text">°F</span>
                 </div>
                 <span asp-validation-for="Temperature" class="text-danger"></span>
             </div>
-            @* <div class="form-group">
-                <label asp-for="CreationDate" class="control-label"></label>
-                <input asp-for="CreationDate" class="form-control" />
-                <span asp-validation-for="CreationDate" class="text-danger"></span>
-            </div> *@
-            @* <div class="form-group">
-                <label asp-for="Status" class="control-label"></label>
-                <input asp-for="Status" class="form-control" />
-                <span asp-validation-for="Status" class="text-danger"></span>
-            </div> *@
+<br />
+<p class="fw-bold">Step 2: Click below to add Ingredient(s) </p>
             <div class="form-group">
+
                 <input type="submit" value="Add Ingredient" class="btn btn-dark" />
 
             </div>
@@ -91,10 +77,9 @@
     </div>
 </div>
 
-
-
 <div>
-    <a asp-action="Index" class="text-black">Back to List</a>
+    <a asp-action="Index" asp-controller="Recipes" class="text-black">Back to Recipes</a>
+
 </div>
 
 @section Scripts {
