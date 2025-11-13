@@ -12,28 +12,40 @@
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IngredientName)
+            @Html.DisplayNameFor(model => model.ApprovedIngredientName)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IngredientName)
+            @Html.DisplayFor(model => model.ApprovedIngredientName)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IngredientType)
+            @Html.DisplayNameFor(model => model.ApprovedIngredientType)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IngredientType)
+            @Html.DisplayFor(model => model.ApprovedIngredientType)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IsApproved)
+            @Html.DisplayNameFor(model => model.PendingIngredientName)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IsApproved)
+            @Html.DisplayFor(model => model.PendingIngredientName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.PendingIngredientType)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.PendingIngredientType)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Status)
         </dd>
     </dl>
     
     <form asp-action="Delete">
         <input type="hidden" asp-for="ID" />
-        <input type="submit" value="Delete" class="btn btn-dark" /> |
-        <a asp-action="Index" class="text-black">Back to List</a>
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
     </form>
 </div>

@@ -1,55 +1,59 @@
-﻿@model IEnumerable<mvc2025TermProject.Models.IngredientIndexViewModel>
+﻿@model IEnumerable<mvc2025TermProject.Models.Ingredient>
 
 @{
-    ViewData["Title"] = "Ingredients";
+    ViewData["Title"] = "Index";
 }
 
-<h1>@ViewData["Title"]</h1>
+<h1>Index</h1>
 
 <p>
-    <a asp-action="Create" class="text-black">Create New</a>
+    <a asp-action="Create">Create New</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.IngredientName)
+                @Html.DisplayNameFor(model => model.ApprovedIngredientName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.IngredientType)
+                @Html.DisplayNameFor(model => model.ApprovedIngredientType)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.IsApproved)
+                @Html.DisplayNameFor(model => model.PendingIngredientName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PendingIngredientType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.IngredientName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.IngredientType)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.IsApproved)
-                </td>
-                <td>
-                    @if (@item.IsApproved == false)
-                    {
-                        <a asp-action="Details" asp-route-id="@item.IngredientID" class="text-black">Details</a>
-                    }
-                    else
-                    {
-                        <a asp-action="Edit" asp-route-id="@item.IngredientID" class="text-black">Edit</a>
-                        <a asp-action="Details" asp-route-id="@item.IngredientID" class="text-black">Details</a>
-                        <a asp-action="Delete" asp-route-id="@item.IngredientID" class="text-black">Delete</a>
-                    }
-                </td>
-            </tr>
-        }
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApprovedIngredientName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApprovedIngredientType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PendingIngredientName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PendingIngredientType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
     </tbody>
 </table>
