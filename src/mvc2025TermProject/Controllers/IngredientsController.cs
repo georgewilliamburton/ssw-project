@@ -290,7 +290,7 @@ namespace mvc2025TermProject.Controllers
                 && (i.PendingIngredientName == null && i.PendingIngredientType == null))
                 return IngredientStatus.Approved;
             if (i.ApprovedIngredientName != null
-                && (i.PendingIngredientName != null && i.PendingIngredientType != null))
+                && (i.PendingIngredientName != null || i.PendingIngredientType != null))
                 return IngredientStatus.ApprovedPendingChange;
             return IngredientStatus.Pending;
         }
