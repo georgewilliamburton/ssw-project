@@ -89,7 +89,7 @@ namespace mvc2025TermProject.Controllers
 
 
 
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved), "ID", "ApprovedIngredientName");
+            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved || i.Status == IngredientStatus.ApprovedPendingChange), "ID", "ApprovedIngredientName");
             ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName");
             return View(recipeIngredientCreateVM);
         }
@@ -144,7 +144,7 @@ namespace mvc2025TermProject.Controllers
                 .OrderByDescending(r => r.ID)
                 .FirstOrDefaultAsync();
 
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved), "ID", "ApprovedIngredientName", recipeIngredientVM.IngredientID);
+            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved || i.Status == IngredientStatus.ApprovedPendingChange), "ID", "ApprovedIngredientName", recipeIngredientVM.IngredientID);
 
             ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName", recipeIngredientVM.RecipeID);
             return View(recipeIngredientVM);
@@ -163,7 +163,7 @@ namespace mvc2025TermProject.Controllers
             {
                 return NotFound();
             }
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved), "ID", "ApprovedIngredientName", recipeIngredient.IngredientID);
+            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved || i.Status == IngredientStatus.ApprovedPendingChange), "ID", "ApprovedIngredientName", recipeIngredient.IngredientID);
             ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "Instructions", recipeIngredient.RecipeID);
             return View(recipeIngredient);
         }
@@ -200,7 +200,7 @@ namespace mvc2025TermProject.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved), "ID", "ApprovedIngredientName", recipeIngredient.IngredientID);
+            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved || i.Status == IngredientStatus.ApprovedPendingChange), "ID", "ApprovedIngredientName", recipeIngredient.IngredientID);
             ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "Instructions", recipeIngredient.RecipeID);
             return View(recipeIngredient);
         }

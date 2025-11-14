@@ -184,7 +184,7 @@ namespace mvc2025TermProject.Controllers
         public IActionResult Create()
         {
             ViewData["CurrentDate"] = DateTime.Now.ToString("d");
-            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName");
+            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName");
 
             return View();
         }
@@ -202,7 +202,7 @@ namespace mvc2025TermProject.Controllers
                 if (RecipeExists(recipeVM.RecipeName))
                 {
                     ModelState.AddModelError("RecipeName", $"The Recipe Name {recipeVM.RecipeName} already exists");
-                    ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName");
+                    ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName");
                     return View(recipeVM);
                 }
 
@@ -233,7 +233,7 @@ namespace mvc2025TermProject.Controllers
 
                 return RedirectToAction("Create", "RecipeIngredients");
             }
-            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName");
+            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName");
             //ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "UserName", recipeVM.OwnerID);
             return View(recipeVM);
         }
@@ -277,7 +277,7 @@ namespace mvc2025TermProject.Controllers
 
             };
 
-            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
+            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
 
             return View(recipeEditVM);
         }
@@ -349,7 +349,7 @@ namespace mvc2025TermProject.Controllers
                
             }
 
-            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
+            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
             return View(recipeEditVM);
         }
 
