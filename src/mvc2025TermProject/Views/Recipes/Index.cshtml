@@ -6,36 +6,29 @@
     ViewData["Title"] = "World Famous Recipes";
 }
 
-<h1 class="fw-bold text-center">@ViewData["Title"]<br />
-
-@if (SignInManager.IsSignedIn(User))
-{
-
-    <button>
-    <a asp-action="Create" class="text-decoration-none fs-3" style="color: green">+Click here to submit a new Recipe</a>
-        </button>
-
-
-
-}
-</h1>
-
 <div class="position-fixed start-0 top-2 p-3 fw-bold">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <button class="btn btn-success btn-lg">
+            <a asp-action="Create" class="text-decoration-none fs-3 text-white">Create New Recipe</a>
+        </button>
+        <br />
+    }
 
     Sort by:
 
         <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]"
-           asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
+           asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
             Recipe |
         </a>
 
         <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParam"]"
-           asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
+       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
             Category |
         </a>
 
         <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]"
-           asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark">
+       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
             Date
         </a>
 
@@ -92,13 +85,13 @@
 
                             @if (item.Status == RecipeStatus.Public)
                             {
-                                <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1">View</a>
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">View</a>
                             }
                             else
                             {
-                                <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-warning me-1">Edit</a>
-                                <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1">View</a>
-                                <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger">Delete</a>
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">View</a>
+                                <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger bg-white">Delete</a>
                             }
 
                         </div>

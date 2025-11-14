@@ -278,7 +278,7 @@ namespace mvc2025TermProject.Controllers
         private bool IngredientExists(string? ingredientName, int? id)
         {
             return _context.Ingredients.Any(e =>
-            (e.ApprovedIngredientName == ingredientName || e.PendingIngredientName == ingredientName) && e.ID == id);
+            (e.ApprovedIngredientName == ingredientName || e.PendingIngredientName == ingredientName) && e.ID != id);
         }
 
         static private IngredientStatus GetIngredientStatus(Ingredient i)

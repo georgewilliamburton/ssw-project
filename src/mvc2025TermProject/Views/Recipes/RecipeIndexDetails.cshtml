@@ -1,18 +1,18 @@
 ﻿@using Microsoft.AspNetCore.Identity
 @model mvc2025TermProject.Models.Recipe
 @inject SignInManager<IdentityUser> SignInManager
-@*
-    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
-*@
-<div class="">
-    <hr />
-    <dl class="row">
 
-        <dt class="col-sm-6">
+@{
+    ViewData["Title"] = $"{Model.RecipeName}";
+}
+
+<div class="container mt-4">
+
+    <div>
             <h4>@Html.DisplayFor(model => model.RecipeName)</h4>
-        </dt>
+        </div>
         <dt class="col-sm-2">
-            @Html.DisplayFor(model => model.Category)
+            @Html.DisplayFor(model => model.Category.ApprovedCategoryName)
         </dt>
 
 
@@ -29,6 +29,8 @@
         <dt class="col-sm-12 text-black-50">
             @Html.DisplayFor(model => model.CreationDate)
         </dt>
+    <dl class="row">
+
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Instructions)
         </dt>
@@ -118,4 +120,7 @@
         <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
         <a asp-action="Delete" asp-route-id="@Model.ID" class="text-black">Delete</a>
     }
+</div>
+
+    <a asp-action="Index" class="text-black">Back to Recipes</a>
 </div>

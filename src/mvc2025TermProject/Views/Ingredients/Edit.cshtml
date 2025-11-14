@@ -51,7 +51,7 @@
                 <input value="@ViewData["Owner"]" class="form-control" readonly />
             </div>
 
-            @if (Model.Status == mvc2025TermProject.Models.IngredientStatus.Pending || Model.Status == null)
+            @if (Model.Status == mvc2025TermProject.Models.IngredientStatus.Pending || (Model.Status == null && Model.Status == mvc2025TermProject.Models.IngredientStatus.Pending))
             {
                 <h4>Pending Ingredient</h4>
                 <div class="form-group">

@@ -155,6 +155,30 @@ namespace mvc2025TermProject.Controllers
             return View(recipe);
         }
 
+        // GET: Recipe/RecipeIndexDetails/5
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> RecipeIndexDetails(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var recipe = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients)
+                .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (recipe == null)
+            {
+                return NotFound();
+            }
+
+            return View(recipe);
+        }
+
         // GET: Recipes/Create
         [HttpGet]
         public IActionResult Create()

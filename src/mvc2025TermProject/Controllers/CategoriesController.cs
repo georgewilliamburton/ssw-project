@@ -303,7 +303,7 @@ namespace mvc2025TermProject.Controllers
         private bool CategoryExists(string? categoryName, int? id)
         {
             return _context.Categories.Any(e => 
-            (e.ApprovedCategoryName == categoryName || e.PendingCategoryName == categoryName) &&  e.ID == id);
+            (e.ApprovedCategoryName == categoryName || e.PendingCategoryName == categoryName) &&  e.ID != id);
         }
 
         static private CategoryStatus GetCategoryStatus(Category c)
