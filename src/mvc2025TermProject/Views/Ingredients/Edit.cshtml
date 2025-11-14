@@ -48,7 +48,9 @@
             </div> *@
             <div class="form-group">
                 <label class="control-label">Author</label>
-                <input value="@ViewData["Owner"]" class="form-control" readonly />
+                @* <input value="@ViewData["Owner"]" class="form-control" readonly /> *@
+                <input asp-for="OwnerName" class="form-control" readonly />
+
             </div>
 
             @if (Model.Status == mvc2025TermProject.Models.IngredientStatus.Pending || (Model.Status == null && Model.Status == mvc2025TermProject.Models.IngredientStatus.Pending))
@@ -64,6 +66,10 @@
                     <input asp-for="PendingIngredientType" class="form-control" />
                     <span asp-validation-for="PendingIngredientType" class="text-danger"></span>
                 </div>
+                <div class="mb-3">
+                    <label asp-for="PendingDescription"></label>
+                    <textarea asp-for="PendingDescription" class="form-control"></textarea>
+                </div>
             }
             else
             {
@@ -78,6 +84,10 @@
                     <input asp-for="ApprovedIngredientType" class="form-control" readonly />
                     @* <span asp-validation-for="ApprovedIngredientType" class="text-danger"></span> *@
                 </div>
+                <div class="form-group">
+                    <label>Approved Description</label>
+                    <textarea asp-for="ApprovedDescription" class="form-control" readonly></textarea>
+                </div>
 
                 <h4>Pending Changes</h4>
                 <div class="form-group">
@@ -89,6 +99,10 @@
                     <label asp-for="PendingIngredientType" class="control-label"></label>
                     <input asp-for="PendingIngredientType" class="form-control" />
                     <span asp-validation-for="PendingIngredientType" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="PendingDescription"></label>
+                    <textarea asp-for="PendingDescription" class="form-control"></textarea>
                 </div>
             }
 

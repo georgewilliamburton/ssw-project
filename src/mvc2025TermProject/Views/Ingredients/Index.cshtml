@@ -9,6 +9,12 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
 <table class="table">
     <thead>
         <tr>
@@ -18,14 +24,14 @@
             <th>
                 @Html.DisplayNameFor(model => model.DisplayIngredientType)
             </th>
-            @* <th>
-                @Html.DisplayNameFor(model => model.PendingIngredientName)
+            <th>
+                @Html.DisplayNameFor(model => model.DisplayDescription)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.PendingIngredientType)
-            </th> *@
-            <th>
                 @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Owner)
             </th>
             <th></th>
         </tr>
@@ -40,14 +46,10 @@
                 <td>
                     @Html.DisplayFor(modelItem => item.DisplayIngredientType)
                 </td>
-                @* <td>
-                @Html.DisplayFor(modelItem => item.PendingIngredientName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PendingIngredientType)
-            </td> *@
                 <td>
-                    @* @Html.DisplayFor(modelItem => item.Status) *@
+                    @Html.DisplayFor(modelItem => item.DisplayDescription)
+                </td>
+                <td>
                     @if (item.Status == IngredientStatus.Approved)
                     {
                         <span class="badge bg-success">Approved</span>
@@ -60,6 +62,9 @@
                     {
                         <span class="badge bg-warning text-dark">Pending</span>
                     }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.OwnerName)
                 </td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
