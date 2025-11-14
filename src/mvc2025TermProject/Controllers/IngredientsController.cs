@@ -166,7 +166,7 @@ namespace mvc2025TermProject.Controllers
                 {
                     return NotFound();
                 }
-            if (!IngredientExists(ingredientVm.PendingIngredientName, ingredientVm.ID) && (ingredientVm.PendingIngredientName != ingredientVm.ApprovedIngredientName))
+            if (!IngredientExists(ingredientVm.PendingIngredientName, ingredientVm.ID))
             { 
 
                 if (ModelState.IsValid)
