@@ -23,17 +23,24 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Ingredient Type")]
         public string? ApprovedIngredientType { get; set; }
 
+        [Display(Name = "Description")]
+        public string? ApprovedDescription {  get; set; }
+
         [Display(Name = "(Pending) Ingredient Name")]
         public string? PendingIngredientName { get; set; }
 
         [Display(Name = "(Pending) Ingredient Type")]
         public string? PendingIngredientType { get; set; }
 
-        [Display(Name = "Status")]
-        public IngredientStatus Status { get; set; } = IngredientStatus.Pending;
+        [Display(Name = "PendingDescription")]
+        public string? PendingDescription { get; set; }
         public virtual ICollection<RecipeIngredient>? Recipes { get; set; }
         public string? OwnerId { get; set; } // Foreign Key
         public virtual IdentityUser? Owner { get; set; } // Navigation Property
+
+        [NotMapped]
+        [Display(Name = "Status")]
+        public IngredientStatus Status { get; set; } = IngredientStatus.Pending;
 
     }
 }
