@@ -83,6 +83,15 @@
 
 
         </dd>
+        <div class="text-black">
+
+            <button class="btn btn-dark">
+
+                @Html.ActionLink("Add Ingredient", "Create", "RecipeIngredients", new { id = Model.RecipeID }, new { @class = "text-white text-decoration-none" })
+
+            </button>
+        </div>
+        <br />
             @* <div class="form-group">
                 <label asp-for="CreationDate" class="control-label"></label>
                 <input asp-for="CreationDate" class="form-control" />
@@ -94,9 +103,10 @@
                 <span asp-validation-for="Status" class="text-danger"></span>
             </div> *@
             <div class="form-group">
-                <input type="submit" value="Add Ingredient" class="btn btn-dark" />
+                <input type="submit" value="Save" class="btn btn-dark" />
             </div>
         </form>
+
     </div>
 </div>
 

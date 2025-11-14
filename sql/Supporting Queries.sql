@@ -8,16 +8,16 @@ SELECT * FROM IngredientList;
 SELECT * FROM RecipeList;
 SELECT * FROM RecipeIngredient;
 
-DELETE FROM AspNetUsers
-DELETE FROM CategoryList
-DELETE FROM IngredientList
-DELETE FROM RecipeList
-DELETE FROM RecipeIngredient;
+--DELETE FROM AspNetUsers
+--DELETE FROM CategoryList
+--DELETE FROM IngredientList
+--DELETE FROM RecipeList
+--DELETE FROM RecipeIngredient;
 
-DBCC CHECKIDENT ('CategoryList', RESEED, 0);
-DBCC CHECKIDENT ('IngredientList', RESEED, 0);
-DBCC CHECKIDENT ('RecipeList', RESEED, 0);
-DBCC CHECKIDENT ('RecipeList', RESEED, 0);
+--DBCC CHECKIDENT ('CategoryList', RESEED, 0);
+--DBCC CHECKIDENT ('IngredientList', RESEED, 0);
+--DBCC CHECKIDENT ('RecipeList', RESEED, 0);
+--DBCC CHECKIDENT ('RecipeList', RESEED, 0);
 
 INSERT INTO AspNetUsers (Id, UserName, NormalizedUserName, Email, NormalizedEmail, EmailConfirmed, PasswordHash, SecurityStamp, ConcurrencyStamp, PhoneNumber, PhoneNumberConfirmed, TwoFactorEnabled, LockoutEnd, LockoutEnabled, AccessFailedCount)
 VALUES 
@@ -70,16 +70,20 @@ VALUES
 
 INSERT INTO RecipeIngredient (RecipeID, IngredientID, Amount, Unit)
 VALUES
-('1', '2', '1', 'handful'),
-('1', '3', '1', 'breast'),
-('2', '8', '1', 'tsp'),
-('2', '9', '1', 'tsp'),
-('3', '8', '1', 'tsp'),
-('3', '9', '1', 'tsp'),
-('4', '5', '2', 'cups'),
-('4', '9', '1', 'tsp'),
-('5', '4', '3', null),
-('5', '5', '1', 'cup'),
-('6', '5', '1', 'cup'),
-('6', '9', '1', 'tsp');
+(1, 6, '1', 'breast'),
+(1, 5, '1', 'cup'),
+(2, 7, '1', 'steak'),
+(2, 1, '1', 'stalk'),
+(3, 9, '1', 'whole'),
+(3, 5, '1', 'cup'),
+(3, 12, '1', 'tsp'),
+(4, 5, '2', 'cup'),
+(4, 15, '2', 'tbsp'),
+(4, 10, '1', 'cup'),
+(5, 16, '2', 'cup'),
+(5, 15, '1', 'cup'),
+(5, 9, '2', 'whole'),
+(5, 10, '1', 'cup'),
+(6, 10, '2', 'cup'),
+(6, 15, '1', 'cup');
 

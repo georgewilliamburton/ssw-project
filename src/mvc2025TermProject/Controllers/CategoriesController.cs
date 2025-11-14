@@ -174,7 +174,7 @@ namespace mvc2025TermProject.Controllers
                     return NotFound();
                 }
 
-            if (!CategoryExists(categoryVm.PendingCategoryName, categoryVm.ID) || (categoryVm.PendingCategoryName != categoryVm.ApprovedCategoryName))
+            if (!CategoryExists(categoryVm.PendingCategoryName, categoryVm.ID) && (categoryVm.PendingCategoryName != categoryVm.ApprovedCategoryName))
             {
                 if (ModelState.IsValid)
                 {

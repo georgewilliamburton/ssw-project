@@ -340,7 +340,7 @@ namespace mvc2025TermProject.Controllers
                             throw;
                         }
                     }
-                    return RedirectToAction("Create", "RecipeIngredients", new {RecipeID = recipe.ID});
+                    return RedirectToAction("Details", "Recipes", new {recipe.ID});
                 }
             }
             else

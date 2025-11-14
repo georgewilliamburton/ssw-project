@@ -51,10 +51,12 @@ namespace mvc2025TermProject.Controllers
 
         // GET: RecipeIngredients/Create
         [HttpGet]
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> Create(int? id)
         {
 
             var currentUserId = _userManager.GetUserId(User);
+            
+            
 
 
 
@@ -69,6 +71,21 @@ namespace mvc2025TermProject.Controllers
                 .OrderByDescending(r => r.ID)
                 .FirstOrDefaultAsync()
             };
+
+            if (id != null)
+            {
+                recipeIngredientCreateVM = new RecipeIngredientCreateViewModel
+                {
+                    CurrentRecipe = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients)
+                .ThenInclude(ri => ri.Ingredient)
+                .Where(recipe => recipe.ID == id)
+                .OrderByDescending(r => r.ID)
+                .FirstOrDefaultAsync()
+                };
+            }
 
 
 
