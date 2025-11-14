@@ -9,9 +9,10 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
-@if (TempData["Message"] != null)
+
+@if (TempData["CategoryMessage"] != null)
 {
-    <div class="alert alert-success">@TempData["Message"]</div>
+    <div class="alert alert-success">@TempData["CategoryMessage"]</div>
 }
 
 <table class="table">
@@ -23,14 +24,11 @@
             <th>
                 @Html.DisplayNameFor(model => model.DisplayDescription)
             </th>
-            @* <th>
-                @Html.DisplayNameFor(model => model.PendingCategoryName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.PendingDescription)
-            </th> *@
             <th>
                 @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Owner)
             </th>
             <th></th>
         </tr>
@@ -45,12 +43,6 @@
                 <td>
                     @Html.DisplayFor(modelItem => item.DisplayDescription)
                 </td>
-                @* <td>
-                @Html.DisplayFor(modelItem => item.PendingCategoryName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PendingDescription)
-            </td> *@
                 <td>
                     @if (item.Status == CategoryStatus.Approved)
                     {
@@ -64,6 +56,10 @@
                     {
                         <span class="badge bg-warning text-dark">Pending</span>
                     }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.OwnerID) 
+                    @* @item.OwnerID *@
                 </td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |

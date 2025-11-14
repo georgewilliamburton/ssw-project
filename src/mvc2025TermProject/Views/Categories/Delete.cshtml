@@ -11,6 +11,12 @@
     <h4>Category</h4>
     <hr />
     <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.OwnerID)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.OwnerID)
+        </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.ApprovedCategoryName)
         </dt>
@@ -39,7 +45,6 @@
             @Html.DisplayNameFor(model => model.Status)
         </dt>
         <dd class = "col-sm-10">
-            @* @Html.DisplayFor(model => model.Status) *@
             @if (Model.Status == CategoryStatus.Approved)
             {
                 <span class="badge bg-success">Approved</span>

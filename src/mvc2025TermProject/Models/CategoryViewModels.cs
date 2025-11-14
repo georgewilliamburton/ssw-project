@@ -35,8 +35,8 @@ namespace mvc2025TermProject.Models
         public CategoryStatus? Status { get; set; }
 
         
-        public string? OwnerID { get; set; }
         [Display(Name = "Author")]
+        public string? OwnerID { get; set; }
         public virtual IdentityUser? Owner { get; set; }
     }
 
@@ -52,6 +52,10 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Status")]
         public CategoryStatus? Status { get; set; }
+
+        [Display(Name = "Author")]
+        public string? OwnerID { get; set; }
+        public virtual IdentityUser? Owner { get; set; }
     }
 
     public class CategoryDeleteViewModel
@@ -76,6 +80,10 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Status")]
         public CategoryStatus? Status { get; set; }
+
+        [Display(Name = "Author")]
+        public string? OwnerID { get; set; }
+        public virtual IdentityUser? Owner { get; set; }
     }
 }
 

@@ -23,27 +23,26 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Categories
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             var categories = await _context.Categories
-               //.Include(c => c.Author)
+               .Include(c => c.Owner)
                .Select(c => new CategoryIndexViewModel
                {
                    ID = c.ID,
                    DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending)",
                    DisplayDescription = GetCategoryDescription(c),
-                   Status = GetCategoryStatus(c)
-                   //DisplayDescription = c.ApprovedDescription ?? c.PendingDescription,
-                   //AuthorEmail = c.Author != null ? c.Author.Email : "Unknown"
+                   Status = GetCategoryStatus(c),
+                   OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
                })
                .ToListAsync();
 
             return View(categories);
-
-            //return View(await _context.Categories.ToListAsync());
         }
 
         // GET: Categories/Details/5
+        [HttpGet]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -52,6 +51,7 @@ namespace mvc2025TermProject.Controllers
             }
 
             var category = await _context.Categories
+                .Include(c => c.Owner)
                 .Select(c => new CategoryDetailsViewModel
                 {
                     ID = c.ID,
@@ -59,8 +59,8 @@ namespace mvc2025TermProject.Controllers
                     ApprovedDescription = c.ApprovedDescription,
                     PendingCategoryName = c.PendingCategoryName,
                     PendingDescription = c.PendingDescription,
-                    Status = GetCategoryStatus(c)
-                    //AuthorEmail = c.Author != null ? c.Author.Email : "Unknown"
+                    Status = GetCategoryStatus(c),
+                    OwnerID = c.Owner != null ? c.Owner.Email : "Unknown"
                 })
                 .FirstOrDefaultAsync(m => m.ID == id);
 
@@ -73,6 +73,7 @@ namespace mvc2025TermProject.Controllers
         }
 
         // GET: Categories/Create
+        [HttpGet]
         public IActionResult Create()
         {
             return View();
@@ -83,8 +84,7 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Create([Bind("ID,ApprovedCategoryName,PendingCategoryName,ApprovedDescription,PendingDescription,Status")] CategoryCreateViewModel categoryVm)
-        public async Task<IActionResult> Create([Bind("CategoryName,Description,")] CategoryCreateViewModel categoryVm)
+        public async Task<IActionResult> Create([Bind("CategoryName,Description")] CategoryCreateViewModel categoryVm)
         {
             if (ModelState.IsValid)
             {
@@ -103,19 +103,19 @@ namespace mvc2025TermProject.Controllers
                     PendingDescription = categoryVm.Description,
                     Status = CategoryStatus.Pending,
                     OwnerId = currentUserId
-                    //AuthorId = userId
                 };
 
                 _context.Add(newCategory);
                 await _context.SaveChangesAsync();
 
-                TempData["Message"] = $"Category '{categoryVm.CategoryName}' created and set to Pending.";
+                TempData["CategoryMessage"] = $"Category '{categoryVm.CategoryName}' created and set to Pending.";
                 return RedirectToAction(nameof(Index));
             }
             return View(categoryVm);
         }
 
         // GET: Categories/Edit/5
+        [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -126,8 +126,6 @@ namespace mvc2025TermProject.Controllers
             var category = await _context.Categories
                 .Include(c => c.Owner)
                 .FirstOrDefaultAsync(c => c.ID == id);
-
-            
 
             if (category == null)
             {
@@ -142,15 +140,12 @@ namespace mvc2025TermProject.Controllers
                 PendingCategoryName = category.PendingCategoryName,
                 PendingDescription = category.PendingDescription,
                 Status = GetCategoryStatus(category),
-                Owner = category.Owner
-
-                //Status = category.Status
+                OwnerID = category.Owner?.UserName ?? "UnKnown"
             };
 
-            ViewData["Owner"] = category.Owner.UserName;
+            //ViewData["Owner"] = category.Owner!.UserName;
 
             return View(categoryVm);
-            //return View(category);
         }
 
         // POST: Categories/Edit/5
@@ -160,19 +155,19 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("ID,ApprovedCategoryName,PendingCategoryName,ApprovedDescription,PendingDescription,Status")] CategoryEditViewModel categoryVm)
         {
-                if (id != categoryVm.ID)
-                {
-                    return NotFound();
-                }
+            if (id != categoryVm.ID)
+            {
+                return NotFound();
+            }
 
             var category = await _context.Categories
-            .Include(c => c.Owner)
-            .FirstOrDefaultAsync(c => c.ID == id);
+                .Include(c => c.Owner)
+                .FirstOrDefaultAsync(c => c.ID == id);
 
             if (category == null)
-                {
-                    return NotFound();
-                }
+            {
+                return NotFound();
+            }
 
             if (!CategoryExists(categoryVm.PendingCategoryName, categoryVm.ID))
             {
@@ -180,16 +175,6 @@ namespace mvc2025TermProject.Controllers
                 {
                     try
                     {
-                        //var category = await _context.Categories.FindAsync(categoryVm.ID);
-                        //if (category == null) return NotFound();
-
-                        // if it's already approved, mark as "ApprovedPendingChange"
-                        //if (category.Status == CategoryStatus.Approved)
-                        // category.Status = CategoryStatus.ApprovedPendingChange;
-
-                        //category.PendingCategoryName = categoryVm.PendingCategoryName;
-                        //category.PendingDescription = categoryVm.PendingDescription;
-
                         // If category was approved, we create pending changes
                         if (category.Status == CategoryStatus.Approved)
                         {
@@ -197,14 +182,14 @@ namespace mvc2025TermProject.Controllers
                             category.PendingDescription = categoryVm.PendingDescription;
                             category.Status = CategoryStatus.ApprovedPendingChange;
 
-                            TempData["Message"] = $"Changes saved in pending mode for '{category.ApprovedCategoryName}'.";
+                            TempData["CategoryMessage"] = $"Changes saved in pending mode for '{category.ApprovedCategoryName}'.";
                         }
                         else
                         {
                             // If still pending, overwrite pending values
                             category.PendingCategoryName = categoryVm.PendingCategoryName;
                             category.PendingDescription = categoryVm.PendingDescription;
-                            TempData["Message"] = $"Pending category '{category.PendingCategoryName}' updated.";
+                            TempData["CategoryMessage"] = $"Pending category '{category.PendingCategoryName}' updated.";
                         }
 
                         _context.Update(category);
@@ -227,7 +212,7 @@ namespace mvc2025TermProject.Controllers
             }
             else
             {
-                if(categoryVm.PendingCategoryName != null)
+                if (categoryVm.PendingCategoryName != null)
                 {
                     ModelState.AddModelError("PendingCategoryName", $"The Category Name {categoryVm.PendingCategoryName} already exists");
 
@@ -242,14 +227,13 @@ namespace mvc2025TermProject.Controllers
             //_context.Attach(categoryVm);
             //_context.Entry(categoryVm).Reference(e => e.Owner.UserName).Load();
 
-
-            ViewData["Owner"] = category.Owner.UserName;
-
+            //ViewData["Owner"] = category.Owner!.UserName;
 
             return View(categoryVm);
         }
 
         // GET: Categories/Delete/5
+        [HttpGet]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -265,8 +249,8 @@ namespace mvc2025TermProject.Controllers
                      ApprovedDescription = c.ApprovedDescription,
                      PendingCategoryName = c.PendingCategoryName,
                      PendingDescription = c.PendingDescription,
-                     Status = GetCategoryStatus(c)
-                     //AuthorEmail = c.Author != null ? c.Author.Email : "Unknown"
+                     Status = GetCategoryStatus(c),
+                     OwnerID = c.Owner != null ? c.Owner.Email : "Unknown"
                  })
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (category == null)
@@ -302,8 +286,8 @@ namespace mvc2025TermProject.Controllers
         }
         private bool CategoryExists(string? categoryName, int? id)
         {
-            return _context.Categories.Any(e => 
-            (e.ApprovedCategoryName == categoryName || e.PendingCategoryName == categoryName) &&  e.ID != id);
+            return _context.Categories.Any(e =>
+            (e.ApprovedCategoryName == categoryName || e.PendingCategoryName == categoryName) && e.ID != id);
         }
 
         static private CategoryStatus GetCategoryStatus(Category c)
@@ -323,8 +307,8 @@ namespace mvc2025TermProject.Controllers
         static private string GetCategoryDescription(Category c)
         {
             if (c.ApprovedCategoryName != null)
-                return c.ApprovedDescription;
-            return c.PendingDescription;
+                return c.ApprovedDescription!;
+            return c.PendingDescription!;
         }
 
     }

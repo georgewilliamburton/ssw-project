@@ -8,9 +8,9 @@
 
 <h4>Category</h4>
 
-@if (TempData["Message"] != null)
+@if (TempData["CategoryMessage"] != null)
 {
-    <div class="alert alert-info">@TempData["Message"]</div>
+    <div class="alert alert-info">@TempData["CategoryMessage"]</div>
 }
 
 <hr />
@@ -19,75 +19,11 @@
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ID" />
-            @* <div class="form-group">
-                <label asp-for="ApprovedCategoryName" class="control-label"></label>
-                <input asp-for="ApprovedCategoryName" class="form-control" />
-                <span asp-validation-for="ApprovedCategoryName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PendingCategoryName" class="control-label"></label>
-                <input asp-for="PendingCategoryName" class="form-control" />
-                <span asp-validation-for="PendingCategoryName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ApprovedDescription" class="control-label"></label>
-                <input asp-for="ApprovedDescription" class="form-control" />
-                <span asp-validation-for="ApprovedDescription" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PendingDescription" class="control-label"></label>
-                <input asp-for="PendingDescription" class="form-control" />
-                <span asp-validation-for="PendingDescription" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Status" class="control-label"></label>
-                <select asp-for="Status" class="form-control"></select>
-                <span asp-validation-for="Status" class="text-danger"></span>
-            </div> *@
-
-            @* @if (Model.Status == mvc2025TermProject.Models.CategoryStatus.Approved)
-            {
-                <h4>Approved</h4>
-                <div class="mb-3">
-                    <label>Approved Category Name</label>
-                    <input asp-for="ApprovedCategoryName" class="form-control" readonly />
-                </div>
-                <div class="mb-3">
-                    <label>Approved Description</label>
-                    <textarea asp-for="ApprovedDescription" class="form-control" readonly></textarea>
-                </div>
-
-                <h4>Pending Changes</h4>
-                <div class="mb-3">
-                    <label asp-for="PendingCategoryName"></label>
-                    <input asp-for="PendingCategoryName" class="form-control" />
-                </div>
-                <div class="mb-3">
-                    <label asp-for="PendingDescription"></label>
-                    <textarea asp-for="PendingDescription" class="form-control"></textarea>
-                </div>
-            }
-            else
-            {
-                <h4>Pending Category</h4>
-                <div class="mb-3">
-                    <label asp-for="PendingCategoryName"></label>
-                    <input asp-for="PendingCategoryName" class="form-control" />
-                </div>
-                <div class="mb-3">
-                    <label asp-for="PendingDescription"></label>
-                    <textarea asp-for="PendingDescription" class="form-control"></textarea>
-                </div>
-            } *@
-
-            @* <div class="form-group">
-                <label asp-for="Owner" class="control-label"></label>
-                <input asp-for="Owner.UserName" class="form-control" readonly />
-            </div> *@
 
             <div class="form-group">
                 <label class="control-label">Author</label>
-                <input value="@ViewData["Owner"]" class="form-control" readonly />
+                <input asp-for="OwnerID" class="form-control" readonly />
+
             </div>
 
             @if (Model.Status == mvc2025TermProject.Models.CategoryStatus.Pending || (Model.Status == null && Model.Status == mvc2025TermProject.Models.CategoryStatus.Pending))
