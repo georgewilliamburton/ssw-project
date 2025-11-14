@@ -24,38 +24,38 @@ VALUES
 	('18e27bb3-e5d1-4843-a391-598f363a4fc7', 'bruno@bruno.com', 'BRUNO@BRUNO.COM', 'bruno@bruno.com', 'BRUNO@BRUNO.COM', 1, 'AQAAAAIAAYagAAAAEAojfdw1e3RowYnwBJU0seSrwlS3e1Ih1NuUX+QVcGOd5fJg1BiHcvESbYrmuCkjwA==', 'CR52MQ4OWMLTJTIMM3DRSDLFUW24PD6Z', 'd1d42012-7dc4-474a-aaff-4531565e6d37', null, 0, 0, null, 1, 0),
 	('22e1fd3e-844c-4d9b-a93b-0802f1c06984', 'admin@admin.com', 'ADMIN@ADMIN.COM', 'admin@admin.com', 'ADMIN@ADMIN.COM', 1, 'AQAAAAIAAYagAAAAENNL8hSpZmxtf/vpg8DXK5dDb+hFYEsA3G3/zvRQNggfFs/+k0jFEFYM+VOZirEF3A==', 'OFDNZRMZTSWXS6RY3Q6QTOBGR463WZMJ', '69f02c00-5c96-4dee-8ea0-76c6fb75d7bf', null, 0, 0, null, 1, 0);
 
-INSERT INTO CategoryList (PendingDescription, ApprovedCategoryName, ApprovedDescription, PendingCategoryName, Status)
+INSERT INTO CategoryList (PendingDescription, ApprovedCategoryName, ApprovedDescription, PendingCategoryName, Status, OwnerId)
 VALUES
-	('Good food, but more', 'Americano', 'Everything and the kitchen sink.', 'Americano', 2),
-    (null, 'Breakfast', 'It’s brunch every day.', null, 1),
-	(null, 'Chinese', 'Think burgers and fries but more.', null, 1),
-	('Your favorite dishes Grandma never made you.', null, null, 'Diner', 0),
-	('Delicious', 'Italian', 'Your favorite dishes Grandma never made you.', 'Italiano', 2),
-	(null, 'Lounge', 'Hold the veggies.', null, 1),
-	(null, 'Meat Lovers', 'Hold the veggies.', null, 1),
-	(null, 'Mexican', 'How about a siesta.', null, 1),
-	(null, 'Dessert', 'Yummy yum yum', null, 1),
-	(null, null, null, 'Mongolian', 0);
+	('Good food, but more', 'Americano', 'Everything and the kitchen sink.', 'Americano', 2, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+    (null, 'Breakfast', 'It’s brunch every day.', null, 1, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	(null, 'Chinese', 'Think burgers and fries but more.', null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	('Your favorite dishes Grandma never made you.', null, null, 'Diner', 0, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	('Delicious', 'Italian', 'Your favorite dishes Grandma never made you.', 'Italiano', 2, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	(null, 'Lounge', 'Hold the veggies.', null, 1, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	(null, 'Meat Lovers', 'Hold the veggies.', null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	(null, 'Mexican', 'How about a siesta.', null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	(null, 'Dessert', 'Yummy yum yum', null, 1, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	(null, null, null, 'Mongolian', 0, '22e1fd3e-844c-4d9b-a93b-0802f1c06984');
 
-INSERT INTO IngredientList (ApprovedIngredientName, ApprovedIngredientType, PendingIngredientName, PendingIngredientType, Status)
+INSERT INTO IngredientList (ApprovedIngredientName, ApprovedIngredientType, PendingIngredientName, PendingIngredientType, Status, OwnerId)
 VALUES
-	('Celery', 'Vegetable', null, null, 1),
-	('Carrot', 'Vegetable', null, null, 1),
-	('Onion', 'Vegetable', null, null, 1),
-	(null, null, 'Potatoe', 'Vegetable', 0),
-	('Cheese', 'Dairy', null, null, 1),
-	('Chicken', 'Poultry', null, null, 1),
-	('Steak', 'Beef', null, null, 1),
-	('Hamburger', 'Beef', 'Ground Beef', 'Protein',2),
-	('Eggs', 'Poultry', 'Egg', 'Protein', 2),
-	('Milk', 'Dairy', null, null, 1),
-	(null, null, 'Macaroni', 'Wheat', 0),
-	('Mustard', 'Sauce', null, null, 1),
-	('Pepper', 'Spice', null, null, 1),
-	('Salt', 'Spice', null, null, 1),
-	('Sugar', 'Spice', 'Sugar', 'Sweetener', 2),
-	('Flour', 'Wheat', null, null, 1),
-	('Water', 'h2O', null, null, 1);
+	('Celery', 'Vegetable', null, null, 1, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	('Carrot', 'Vegetable', null, null, 1, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	('Onion', 'Vegetable', null, null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	(null, null, 'Potatoe', 'Vegetable', 0, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	('Cheese', 'Dairy', null, null, 1, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	('Chicken', 'Poultry', null, null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	('Steak', 'Beef', null, null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	('Hamburger', 'Beef', 'Ground Beef', 'Protein',2, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	('Eggs', 'Poultry', 'Egg', 'Protein', 2, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	('Milk', 'Dairy', null, null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	(null, null, 'Macaroni', 'Wheat', 0, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	('Mustard', 'Sauce', null, null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	('Pepper', 'Spice', null, null, 1, '18e27bb3-e5d1-4843-a391-598f363a4fc7'),
+	('Salt', 'Spice', null, null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	('Sugar', 'Spice', 'Sugar', 'Sweetener', 2, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	('Flour', 'Wheat', null, null, 1, '22e1fd3e-844c-4d9b-a93b-0802f1c06984'),
+	('Water', 'h2O', null, null, 1, '18e27bb3-e5d1-4843-a391-598f363a4fc7');
 
 
 

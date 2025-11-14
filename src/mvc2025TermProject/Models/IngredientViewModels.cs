@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
 namespace mvc2025TermProject.Models
 {
@@ -31,6 +32,11 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Status")]
         public IngredientStatus? Status { get; set; }
+        
+        public string? OwnerID { get; set; }
+
+        [Display(Name = "Author")]
+        public virtual IdentityUser? Owner { get; set; }
     }
 
     public class IngredientIndexViewModel

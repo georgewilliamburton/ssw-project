@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
 namespace mvc2025TermProject.Models
 {
@@ -22,6 +23,8 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Description")]
         public string? ApprovedDescription { get; set; }
 
+        
+
         [Display(Name = "(Pending) Category Name")]
         public string? PendingCategoryName { get; set; }
 
@@ -30,6 +33,11 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Status")]
         public CategoryStatus? Status { get; set; }
+
+        
+        public string? OwnerID { get; set; }
+        [Display(Name = "Author")]
+        public virtual IdentityUser? Owner { get; set; }
     }
 
     public class CategoryIndexViewModel

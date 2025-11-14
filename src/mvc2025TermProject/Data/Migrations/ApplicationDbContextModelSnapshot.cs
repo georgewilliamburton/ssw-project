@@ -238,6 +238,9 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<string>("ApprovedDescription")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("OwnerId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("PendingCategoryName")
                         .HasColumnType("nvarchar(max)");
 
@@ -248,6 +251,8 @@ namespace mvc2025TermProject.Data.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("OwnerId");
 
                     b.ToTable("CategoryList", (string)null);
                 });
@@ -266,6 +271,9 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<string>("ApprovedIngredientType")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("OwnerId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("PendingIngredientName")
                         .HasColumnType("nvarchar(max)");
 
@@ -276,6 +284,8 @@ namespace mvc2025TermProject.Data.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("OwnerId");
 
                     b.ToTable("IngredientList", (string)null);
                 });
@@ -402,6 +412,24 @@ namespace mvc2025TermProject.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("mvc2025TermProject.Models.Category", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId");
+
+                    b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("mvc2025TermProject.Models.Ingredient", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId");
+
+                    b.Navigation("Owner");
                 });
 
             modelBuilder.Entity("mvc2025TermProject.Models.Recipe", b =>

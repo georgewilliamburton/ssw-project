@@ -1,22 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using mvc2025TermProject.Data;
 using mvc2025TermProject.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace mvc2025TermProject.Controllers
 {
     public class IngredientsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public IngredientsController(ApplicationDbContext context)
+        public IngredientsController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: Ingredients
@@ -88,11 +91,14 @@ namespace mvc2025TermProject.Controllers
                     return View(ingredientVm);
                 }
 
+                var currentUserId = _userManager.GetUserId(User);
+
                 var newIngredient = new Ingredient
                 {
                     PendingIngredientName = ingredientVm.IngredientName,
                     PendingIngredientType = ingredientVm.IngredientType,
-                    Status = IngredientStatus.Pending
+                    Status = IngredientStatus.Pending,
+                    OwnerId = currentUserId
                 };
 
                 _context.Add(newIngredient);
@@ -112,7 +118,11 @@ namespace mvc2025TermProject.Controllers
                 return NotFound();
             }
 
-            var ingredient = await _context.Ingredients.FindAsync(id);
+            var ingredient = await _context.Ingredients
+                .Include(c => c.Owner)
+                .FirstOrDefaultAsync(c => c.ID == id);
+
+
             if (ingredient == null)
             {
                 return NotFound();
@@ -125,8 +135,11 @@ namespace mvc2025TermProject.Controllers
                 ApprovedIngredientType = ingredient.ApprovedIngredientType,
                 PendingIngredientName = ingredient.PendingIngredientName,
                 PendingIngredientType = ingredient.PendingIngredientType,
-                Status = GetIngredientStatus(ingredient)
+                Status = GetIngredientStatus(ingredient),
+                Owner = ingredient.Owner
             };
+
+            ViewData["Owner"] = ingredient.Owner.UserName;
 
             return View(ingredientVm);
         }
@@ -138,18 +151,23 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("ID,ApprovedIngredientName,ApprovedIngredientType,PendingIngredientName,PendingIngredientType,Status")] IngredientEditViewModel ingredientVm)
         {
-            if (!IngredientExists(ingredientVm.PendingIngredientName, ingredientVm.ID))
-            {
+            
                 if (id != ingredientVm.ID)
                 {
                     return NotFound();
                 }
 
-                var ingredient = await _context.Ingredients.FindAsync(id);
+                var ingredient = await _context.Ingredients
+                .Include(c => c.Owner)
+                .FirstOrDefaultAsync(c => c.ID == id);
+
+
                 if (ingredient == null)
                 {
                     return NotFound();
                 }
+            if (!IngredientExists(ingredientVm.PendingIngredientName, ingredientVm.ID))
+            { 
 
                 if (ModelState.IsValid)
                 {
@@ -190,9 +208,20 @@ namespace mvc2025TermProject.Controllers
             }
             else
             {
-                ModelState.AddModelError("PendingIngredientName", $"The Ingredient Name {ingredientVm.PendingIngredientName} already exists");
-                return View(ingredientVm);
+                if(ingredientVm.PendingIngredientName != null)
+                {
+                    ModelState.AddModelError("PendingIngredientName", $"The Ingredient Name {ingredientVm.PendingIngredientName} already exists");
+                }
+                else
+                {
+                    ModelState.AddModelError("PendingIngredientName", $"This Feild is Required");
+                }               
+
             }
+
+            ViewData["Owner"] = ingredient.Owner.UserName;
+
+
             return View(ingredientVm);
         }
 

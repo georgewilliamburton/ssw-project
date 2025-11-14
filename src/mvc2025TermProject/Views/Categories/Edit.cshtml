@@ -80,16 +80,27 @@
                 </div>
             } *@
 
+            @* <div class="form-group">
+                <label asp-for="Owner" class="control-label"></label>
+                <input asp-for="Owner.UserName" class="form-control" readonly />
+            </div> *@
+
+            <div class="form-group">
+                <label class="control-label">Author</label>
+                <input value="@ViewData["Owner"]" class="form-control" readonly />
+            </div>
+
             @if (Model.Status == mvc2025TermProject.Models.CategoryStatus.Pending)
             {
                 <h4>Pending Category</h4>
                 <div class="mb-3">
                     <label asp-for="PendingCategoryName"></label>
                     <input asp-for="PendingCategoryName" class="form-control" />
+                    <span asp-validation-for="PendingCategoryName" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
                     <label asp-for="PendingDescription"></label>
-                    <textarea asp-for="PendingDescription" class="form-control"></textarea>
+                    <textarea asp-for="PendingDescription" class="form-control"></textarea>                    
                 </div>
             }
             else
@@ -108,10 +119,11 @@
                 <div class="mb-3">
                     <label asp-for="PendingCategoryName"></label>
                     <input asp-for="PendingCategoryName" class="form-control" />
+                    <span asp-validation-for="PendingCategoryName" class="text-danger"></span>
                 </div>
                 <div class="mb-3">
                     <label asp-for="PendingDescription"></label>
-                    <textarea asp-for="PendingDescription" class="form-control"></textarea>
+                    <textarea asp-for="PendingDescription" class="form-control"></textarea>                    
                 </div>
             }
 

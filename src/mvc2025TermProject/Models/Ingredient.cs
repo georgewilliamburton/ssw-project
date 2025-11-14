@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace mvc2025TermProject.Models
@@ -31,6 +32,8 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Status")]
         public IngredientStatus Status { get; set; } = IngredientStatus.Pending;
         public virtual ICollection<RecipeIngredient>? Recipes { get; set; }
+        public string? OwnerId { get; set; } // Foreign Key
+        public virtual IdentityUser? Owner { get; set; } // Navigation Property
 
     }
 }

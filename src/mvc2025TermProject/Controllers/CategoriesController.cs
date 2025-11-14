@@ -1,22 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using mvc2025TermProject.Data;
 using mvc2025TermProject.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace mvc2025TermProject.Controllers
 {
     public class CategoriesController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public CategoriesController(ApplicationDbContext context)
+        public CategoriesController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: Categories
@@ -92,11 +95,14 @@ namespace mvc2025TermProject.Controllers
                     return View(categoryVm);
                 }
 
+                var currentUserId = _userManager.GetUserId(User);
+
                 var newCategory = new Category
                 {
                     PendingCategoryName = categoryVm.CategoryName,
                     PendingDescription = categoryVm.Description,
-                    Status = CategoryStatus.Pending
+                    Status = CategoryStatus.Pending,
+                    OwnerId = currentUserId
                     //AuthorId = userId
                 };
 
@@ -117,7 +123,12 @@ namespace mvc2025TermProject.Controllers
                 return NotFound();
             }
 
-            var category = await _context.Categories.FindAsync(id);
+            var category = await _context.Categories
+                .Include(c => c.Owner)
+                .FirstOrDefaultAsync(c => c.ID == id);
+
+            
+
             if (category == null)
             {
                 return NotFound();
@@ -130,10 +141,13 @@ namespace mvc2025TermProject.Controllers
                 ApprovedDescription = category.ApprovedDescription,
                 PendingCategoryName = category.PendingCategoryName,
                 PendingDescription = category.PendingDescription,
-                Status = GetCategoryStatus(category)
+                Status = GetCategoryStatus(category),
+                Owner = category.Owner
 
                 //Status = category.Status
             };
+
+            ViewData["Owner"] = category.Owner.UserName;
 
             return View(categoryVm);
             //return View(category);
@@ -146,19 +160,22 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("ID,ApprovedCategoryName,PendingCategoryName,ApprovedDescription,PendingDescription,Status")] CategoryEditViewModel categoryVm)
         {
-            if (!CategoryExists(categoryVm.PendingCategoryName, categoryVm.ID))
-            {
                 if (id != categoryVm.ID)
                 {
                     return NotFound();
                 }
 
-                var category = await _context.Categories.FindAsync(id);
-                if (category == null)
+            var category = await _context.Categories
+            .Include(c => c.Owner)
+            .FirstOrDefaultAsync(c => c.ID == id);
+
+            if (category == null)
                 {
                     return NotFound();
                 }
 
+            if (!CategoryExists(categoryVm.PendingCategoryName, categoryVm.ID))
+            {
                 if (ModelState.IsValid)
                 {
                     try
@@ -210,9 +227,24 @@ namespace mvc2025TermProject.Controllers
             }
             else
             {
-                ModelState.AddModelError("PendingCategoryName", $"The Category Name {categoryVm.PendingCategoryName} already exists");
-                return View(categoryVm);
+                if(categoryVm.PendingCategoryName != null)
+                {
+                    ModelState.AddModelError("PendingCategoryName", $"The Category Name {categoryVm.PendingCategoryName} already exists");
+
+                }
+                else
+                {
+                    ModelState.AddModelError("PendingCategoryName", $"This Feild is Required");
+
+                }
+
             }
+            //_context.Attach(categoryVm);
+            //_context.Entry(categoryVm).Reference(e => e.Owner.UserName).Load();
+
+
+            ViewData["Owner"] = category.Owner.UserName;
+
 
             return View(categoryVm);
         }
