@@ -2,22 +2,30 @@ USE mvc2025TermProject;
 GO
 
 
+SELECT * FROM AspNetRoleClaims;
+SELECT * FROM AspNetRoles;
+SELECT * FROM AspNetUserClaims;
+SELECT * FROM AspNetUserLogins;
+SELECT * FROM AspNetUserRoles;
+SELECT * FROM AspNetUserTokens;
+
 SELECT * FROM AspNetUsers;
+
 SELECT * FROM CategoryList;
 SELECT * FROM IngredientList;
 SELECT * FROM RecipeList;
 SELECT * FROM RecipeIngredient;
 
---DELETE FROM AspNetUsers
---DELETE FROM CategoryList
---DELETE FROM IngredientList
---DELETE FROM RecipeList
---DELETE FROM RecipeIngredient;
+DELETE FROM RecipeIngredient;
+DELETE FROM RecipeList
+DELETE FROM CategoryList
+DELETE FROM IngredientList
+DELETE FROM AspNetUsers
 
---DBCC CHECKIDENT ('CategoryList', RESEED, 0);
---DBCC CHECKIDENT ('IngredientList', RESEED, 0);
---DBCC CHECKIDENT ('RecipeList', RESEED, 0);
---DBCC CHECKIDENT ('RecipeList', RESEED, 0);
+DBCC CHECKIDENT ('CategoryList', RESEED, 0);
+DBCC CHECKIDENT ('IngredientList', RESEED, 0);
+DBCC CHECKIDENT ('RecipeList', RESEED, 0);
+DBCC CHECKIDENT ('RecipeList', RESEED, 0);
 
 INSERT INTO AspNetUsers (Id, UserName, NormalizedUserName, Email, NormalizedEmail, EmailConfirmed, PasswordHash, SecurityStamp, ConcurrencyStamp, PhoneNumber, PhoneNumberConfirmed, TwoFactorEnabled, LockoutEnd, LockoutEnabled, AccessFailedCount)
 VALUES 
