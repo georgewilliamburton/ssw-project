@@ -178,7 +178,7 @@ namespace mvc2025TermProject.Controllers
                 if (RecipeExists(recipeVM.RecipeName))
                 {
                     ModelState.AddModelError("RecipeName", $"The Recipe Name {recipeVM.RecipeName} already exists");
-                    ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName", recipeVM.CategoryID);
+                    ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName");
                     return View(recipeVM);
                 }
 
@@ -209,7 +209,7 @@ namespace mvc2025TermProject.Controllers
 
                 return RedirectToAction("Create", "RecipeIngredients");
             }
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName", recipeVM.CategoryID);
+            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName");
             //ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "UserName", recipeVM.OwnerID);
             return View(recipeVM);
         }
@@ -224,7 +224,12 @@ namespace mvc2025TermProject.Controllers
             }
 
             var currentUserId = _userManager.GetUserId(User);
-            var recipe = await _context.Recipes.FindAsync(id);
+            var recipe = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients)
+                .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(m => m.ID == id);
 
             if (recipe == null)
             {
@@ -242,13 +247,13 @@ namespace mvc2025TermProject.Controllers
                 PreparationTime = recipe.PreparationTime,
                 CookingTime = recipe.CookingTime,
                 Temperature = recipe.Temperature,
-
+                Ingredients = recipe.Ingredients,
                 OwnerID = currentUserId,
                 RecipeStatus = RecipeStatus.Draft
 
             };
 
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName", recipe.CategoryID);
+            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
 
             return View(recipeEditVM);
         }
@@ -317,10 +322,10 @@ namespace mvc2025TermProject.Controllers
             else
             {
                 ModelState.AddModelError("RecipeName", $"The Recipe Name {recipeEditVM.RecipeName} already exists");
-                return View(recipeEditVM);
+               
             }
 
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
+            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved), "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
             return View(recipeEditVM);
         }
 

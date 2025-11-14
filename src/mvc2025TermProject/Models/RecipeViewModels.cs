@@ -98,6 +98,9 @@ namespace mvc2025TermProject.Models
 
         public string? OwnerID { get; set; }
 
+        [Display(Name = "Ingredients")]
+        public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
+
         [Display(Name = "Image")]
         public string? Image { get; set; }
 
