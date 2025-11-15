@@ -95,6 +95,7 @@ VALUES
 --(6, 15, '1', 'cup');
 
 
+
 --INSERT INTO CategoryList (PendingDescription, ApprovedCategoryName, ApprovedDescription, PendingCategoryName, Status)
 --VALUES
 --	(null, 'Americano', 'Everything and the kitchen sink.', null, 1)
@@ -104,18 +105,6 @@ VALUES
 --	('Celery', 'Vegetable', null, null, 1)
 
 UPDATE AspNetUsers SET LockoutEnd = null
-
---UPDATE RecipeList SET Status = 2 WHERE ID = 1;
---UPDATE CategoryList SET ApprovedCategoryName = 'SeaFood', PendingCategoryName=null WHERE ID = 7;
---UPDATE IngredientList SET ApprovedIngredientName = 'SeaFood', PendingIngredientName=null WHERE ID = 7;
-
---INSERT INTO CategoryList (PendingDescription, ApprovedCategoryName, ApprovedDescription, PendingCategoryName, Status)
---VALUES
---	(null, 'Americano', 'Everything and the kitchen sink.', null, 1)
-
---INSERT INTO IngredientList (ApprovedIngredientName, ApprovedIngredientType, PendingIngredientName, PendingIngredientType, Status)
---VALUES
---	('Celery', 'Vegetable', null, null, 1)
 
 --UPDATE RecipeList SET Status = 2 WHERE ID = 1;
 --UPDATE CategoryList SET ApprovedCategoryName = 'SeaFood', PendingCategoryName=null WHERE ID = 7;

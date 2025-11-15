@@ -19,59 +19,14 @@
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ID" />
-
-
-          @*   <div class="form-group">
-                <label asp-for="ApprovedIngredientName" class="control-label"></label>
-                <input asp-for="ApprovedIngredientName" class="form-control" />
-                <span asp-validation-for="ApprovedIngredientName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ApprovedIngredientType" class="control-label"></label>
-                <input asp-for="ApprovedIngredientType" class="form-control" />
-                <span asp-validation-for="ApprovedIngredientType" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PendingIngredientName" class="control-label"></label>
-                <input asp-for="PendingIngredientName" class="form-control" />
-                <span asp-validation-for="PendingIngredientName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PendingIngredientType" class="control-label"></label>
-                <input asp-for="PendingIngredientType" class="form-control" />
-                <span asp-validation-for="PendingIngredientType" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Status" class="control-label"></label>
-                <select asp-for="Status" class="form-control"></select>
-                <span asp-validation-for="Status" class="text-danger"></span>
-            </div> *@
             <div class="form-group">
                 <label class="control-label">Author</label>
-                @* <input value="@ViewData["Owner"]" class="form-control" readonly /> *@
-                <input asp-for="OwnerName" class="form-control" readonly />
+                <input asp-for="Owner.UserName" class="form-control" readonly />
 
             </div>
 
-            @if (Model.Status == mvc2025TermProject.Models.IngredientStatus.Pending || (Model.Status == null && Model.Status == mvc2025TermProject.Models.IngredientStatus.Pending))
-            {
-                <h4>Pending Ingredient</h4>
-                <div class="form-group">
-                    <label asp-for="PendingIngredientName" class="control-label"></label>
-                    <input asp-for="PendingIngredientName" class="form-control" />
-                    <span asp-validation-for="PendingIngredientName" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="PendingIngredientType" class="control-label"></label>
-                    <input asp-for="PendingIngredientType" class="form-control" />
-                    <span asp-validation-for="PendingIngredientType" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="PendingDescription"></label>
-                    <textarea asp-for="PendingDescription" class="form-control"></textarea>
-                </div>
-            }
-            else
+            @if (Model.ApprovedIngredientName != null)
+
             {
                 <h4>Approved</h4>
                 <div class="form-group">
@@ -89,6 +44,8 @@
                     <textarea asp-for="ApprovedDescription" class="form-control" readonly></textarea>
                 </div>
 
+            }
+
                 <h4>Pending Changes</h4>
                 <div class="form-group">
                     <label asp-for="PendingIngredientName" class="control-label"></label>
@@ -104,8 +61,6 @@
                     <label asp-for="PendingDescription"></label>
                     <textarea asp-for="PendingDescription" class="form-control"></textarea>
                 </div>
-            }
-
             <div class="form-group">
                 <input type="submit" value="Save" class="btn-primary" />
             </div>

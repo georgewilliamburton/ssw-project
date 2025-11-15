@@ -16,6 +16,11 @@
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.OwnerName)
         </dd>
+
+        @if(Model.ApprovedIngredientName != null)
+        {
+
+
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.ApprovedIngredientName)
         </dt>
@@ -28,12 +33,17 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.ApprovedIngredientType)
         </dd>
+
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ApprovedDescription)
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ApprovedDescription)
         </dd>
+
+
+        }
+
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.PendingIngredientName)
         </dt>

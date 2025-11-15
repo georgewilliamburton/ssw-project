@@ -150,7 +150,7 @@ namespace mvc2025TermProject.Controllers
                 OwnerName = ingredient.Owner?.UserName ?? "Unknown"
             };
 
-            //ViewData["Owner"] = ingredient.Owner.UserName;
+            ingredientVm.Owner = ingredient.Owner;
 
             return View(ingredientVm);
         }
@@ -230,8 +230,9 @@ namespace mvc2025TermProject.Controllers
                     ModelState.AddModelError("PendingIngredientName", $"This Feild is Required");
                 }               
             }
-            //ViewData["Owner"] = ingredient.Owner.UserName;
 
+
+            ingredientVm.Owner = ingredient.Owner;
             return View(ingredientVm);
         }
 
