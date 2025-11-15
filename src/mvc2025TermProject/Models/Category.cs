@@ -27,13 +27,12 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "(Pending) Description")]
         public string? PendingDescription { get; set; }
-
-        [Display(Name = "Status")]
-        public CategoryStatus Status { get; set; } = CategoryStatus.Pending;
-
         public virtual ICollection<Recipe>? Recipes { get; set; }
         public string? OwnerId { get; set; } // Foreign Key
         public virtual IdentityUser? Owner { get; set; } // Navigation Property
 
+        [NotMapped]
+        [Display(Name = "Status")]
+        public CategoryStatus Status { get; set; } = CategoryStatus.Pending;
     }
 }

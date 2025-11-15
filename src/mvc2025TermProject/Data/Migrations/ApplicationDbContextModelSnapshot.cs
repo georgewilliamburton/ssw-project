@@ -247,9 +247,6 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<string>("PendingDescription")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
                     b.HasKey("ID");
 
                     b.HasIndex("OwnerId");
@@ -265,6 +262,9 @@ namespace mvc2025TermProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
+                    b.Property<string>("ApprovedDescription")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ApprovedIngredientName")
                         .HasColumnType("nvarchar(max)");
 
@@ -274,14 +274,14 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<string>("OwnerId")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("PendingDescription")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("PendingIngredientName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PendingIngredientType")
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
 
                     b.HasKey("ID");
 
