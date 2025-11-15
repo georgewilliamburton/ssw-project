@@ -290,7 +290,7 @@ namespace mvc2025TermProject.Controllers
             (e.ApprovedCategoryName == categoryName || e.PendingCategoryName == categoryName) && e.ID != id);
         }
 
-        static private CategoryStatus GetCategoryStatus(Category c)
+        static internal CategoryStatus GetCategoryStatus(Category c)
         {
             if (c.ApprovedCategoryName == null
                 && c.PendingCategoryName != null)
@@ -304,7 +304,7 @@ namespace mvc2025TermProject.Controllers
             return CategoryStatus.Pending;
         }
 
-        static private string GetCategoryDescription(Category c)
+        static internal string GetCategoryDescription(Category c)
         {
             if (c.ApprovedCategoryName != null)
                 return c.ApprovedDescription!;
