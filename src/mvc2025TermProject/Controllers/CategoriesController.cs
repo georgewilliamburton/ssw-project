@@ -144,7 +144,7 @@ namespace mvc2025TermProject.Controllers
             };
 
             //ViewData["Owner"] = category.Owner!.UserName;
-
+            categoryVm.Owner = category.Owner;
             return View(categoryVm);
         }
 
@@ -224,6 +224,8 @@ namespace mvc2025TermProject.Controllers
                 }
 
             }
+
+            categoryVm.Owner = category.Owner;
             //_context.Attach(categoryVm);
             //_context.Entry(categoryVm).Reference(e => e.Owner.UserName).Load();
 

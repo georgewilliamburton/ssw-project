@@ -25,7 +25,7 @@ DELETE FROM AspNetUsers
 DBCC CHECKIDENT ('CategoryList', RESEED, 0);
 DBCC CHECKIDENT ('IngredientList', RESEED, 0);
 DBCC CHECKIDENT ('RecipeList', RESEED, 0);
-DBCC CHECKIDENT ('RecipeList', RESEED, 0);
+DBCC CHECKIDENT ('RecipeIngredient', RESEED, 0);
 
 INSERT INTO AspNetUsers (Id, UserName, NormalizedUserName, Email, NormalizedEmail, EmailConfirmed, PasswordHash, SecurityStamp, ConcurrencyStamp, PhoneNumber, PhoneNumberConfirmed, TwoFactorEnabled, LockoutEnd, LockoutEnabled, AccessFailedCount)
 VALUES 
@@ -86,12 +86,28 @@ VALUES
 (3, 5, '1', 'cup'),
 (3, 12, '1', 'tsp'),
 (4, 5, '2', 'cup'),
-(4, 15, '2', 'tbsp'),
-(4, 10, '1', 'cup'),
-(5, 16, '2', 'cup'),
-(5, 15, '1', 'cup'),
-(5, 9, '2', 'whole'),
-(5, 10, '1', 'cup'),
-(6, 10, '2', 'cup'),
-(6, 15, '1', 'cup');
+(4, 15, '2', 'tbsp');
+
+--(4, 10, '1', 'cup'),
+--(5, 16, '2', 'cup'),
+--(5, 15, '1', 'cup'),
+--(5, 9, '2', 'whole'),
+--(5, 10, '1', 'cup'),
+--(6, 10, '2', 'cup'),
+--(6, 15, '1', 'cup');
+
+
+--INSERT INTO CategoryList (PendingDescription, ApprovedCategoryName, ApprovedDescription, PendingCategoryName, Status)
+--VALUES
+--	(null, 'Americano', 'Everything and the kitchen sink.', null, 1)
+
+--INSERT INTO IngredientList (ApprovedIngredientName, ApprovedIngredientType, PendingIngredientName, PendingIngredientType, Status)
+--VALUES
+--	('Celery', 'Vegetable', null, null, 1)
+
+UPDATE AspNetUsers SET LockoutEnd = null
+
+--UPDATE RecipeList SET Status = 2 WHERE ID = 1;
+--UPDATE CategoryList SET ApprovedCategoryName = 'SeaFood', PendingCategoryName=null WHERE ID = 7;
+--UPDATE IngredientList SET ApprovedIngredientName = 'SeaFood', PendingIngredientName=null WHERE ID = 7;
 

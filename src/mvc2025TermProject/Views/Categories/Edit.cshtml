@@ -22,11 +22,11 @@
 
             <div class="form-group">
                 <label class="control-label">Author</label>
-                <input asp-for="OwnerID" class="form-control" readonly />
+                <input asp-for="Owner.UserName" class="form-control" readonly />
 
             </div>
 
-            @if (Model.Status == mvc2025TermProject.Models.CategoryStatus.Pending || (Model.Status == null && Model.Status == mvc2025TermProject.Models.CategoryStatus.Pending))
+          @*   @if (Model.PendingCategoryName != null)
             {
                 <h4>Pending Category</h4>
                 <div class="mb-3">
@@ -38,8 +38,9 @@
                     <label asp-for="PendingDescription"></label>
                     <textarea asp-for="PendingDescription" class="form-control"></textarea>                    
                 </div>
-            }
-            else
+            } *@
+            
+            @if (Model.ApprovedCategoryName != null)
             {
                 <h4>Approved</h4>
                 <div class="mb-3">
@@ -50,7 +51,7 @@
                     <label>Approved Description</label>
                     <textarea asp-for="ApprovedDescription" class="form-control" readonly></textarea>
                 </div>
-
+            }
                 <h4>Pending Changes</h4>
                 <div class="mb-3">
                     <label asp-for="PendingCategoryName"></label>
@@ -61,7 +62,7 @@
                     <label asp-for="PendingDescription"></label>
                     <textarea asp-for="PendingDescription" class="form-control"></textarea>                    
                 </div>
-            }
+            
 
             <div class="form-group">
                 <input type="submit" value="Save" class="btn-primary" />
