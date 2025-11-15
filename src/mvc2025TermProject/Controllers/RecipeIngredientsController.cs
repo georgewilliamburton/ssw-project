@@ -54,11 +54,10 @@ namespace mvc2025TermProject.Controllers
         public async Task<IActionResult> Create(int? id)
         {
 
-            var currentUserId = _userManager.GetUserId(User);
-            
-            
-
-
+            if (id == null)
+            {
+                return NotFound();
+            }
 
             var recipeIngredientCreateVM = new RecipeIngredientCreateViewModel
             {
@@ -67,30 +66,37 @@ namespace mvc2025TermProject.Controllers
                 .Include(r => r.Owner)
                 .Include(r => r.Ingredients)
                 .ThenInclude(ri => ri.Ingredient)
-                .Where(recipe => recipe.OwnerId == currentUserId)
+                .Where(recipe => recipe.ID == id)
                 .OrderByDescending(r => r.ID)
                 .FirstOrDefaultAsync()
             };
 
             if (id != null)
             {
-                recipeIngredientCreateVM = new RecipeIngredientCreateViewModel
-                {
-                    CurrentRecipe = await _context.Recipes
+                recipeIngredientCreateVM.CurrentRecipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
                 .Include(r => r.Ingredients)
                 .ThenInclude(ri => ri.Ingredient)
                 .Where(recipe => recipe.ID == id)
-                .OrderByDescending(r => r.ID)
-                .FirstOrDefaultAsync()
+                .FirstOrDefaultAsync();
                 };
-            }
+            
+            var ingredients = await _context.Ingredients
+                .Select(i => new IngredientIndexViewModel
+                {
+                    ID = i.ID,
+                    DisplayIngredientName = i.ApprovedIngredientName ?? i.PendingIngredientName + " (Pending Ingredient)",
+                    DisplayIngredientType = IngredientsController.GetIngredientType(i),
+                    Status = IngredientsController.GetIngredientStatus(i)
+                })
+                .OrderBy(i => i.DisplayIngredientName)
+                .ToListAsync();
 
 
 
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved || i.Status == IngredientStatus.ApprovedPendingChange), "ID", "ApprovedIngredientName");
-            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName");
+            ViewData["IngredientID"] = new SelectList(ingredients, "ID", "DisplayIngredientName");
+            //ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName");
             return View(recipeIngredientCreateVM);
         }
 
@@ -99,16 +105,14 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("RecipeID,IngredientID,Amount,Unit")] RecipeIngredientCreateViewModel recipeIngredientVM)
+        public async Task<IActionResult> Create(int? id, [Bind("RecipeID,IngredientID,Amount,Unit")] RecipeIngredientCreateViewModel recipeIngredientVM)
         {
-            var currentUserId = _userManager.GetUserId(User);
+            if (id == null)
+            {
+                return NotFound();
+            }
 
-            var lastRecipeIDfromCurrentUser = await _context.Recipes
-                .Where(recipe => recipe.OwnerId == currentUserId)
-                .MaxAsync(recipe => recipe.ID);
-
-
-            if (!IngredientIdAndRecipeIdExists(recipeIngredientVM.IngredientID, lastRecipeIDfromCurrentUser))
+            if (!IngredientIdAndRecipeIdExists(id, recipeIngredientVM.IngredientID))
             {
 
                 if (ModelState.IsValid)
@@ -117,7 +121,7 @@ namespace mvc2025TermProject.Controllers
 
                     RecipeIngredient recipeIngredient = new RecipeIngredient
                     {
-                        RecipeID = lastRecipeIDfromCurrentUser,
+                        RecipeID = id,
                         IngredientID = recipeIngredientVM.IngredientID,
                         Amount = recipeIngredientVM.Amount,
                         Unit = recipeIngredientVM.Unit
@@ -127,11 +131,12 @@ namespace mvc2025TermProject.Controllers
 
                     _context.Add(recipeIngredient);
                     await _context.SaveChangesAsync();
-                    return RedirectToAction("Create", "RecipeIngredients");
+                    return RedirectToAction("Create", "RecipeIngredients", new { id = id });
                 }
             }
             else
             {
+                
                 ModelState.AddModelError("IngredientID", "This ingredient already exists in this recipe, please choose another.");
             }
 
@@ -140,30 +145,53 @@ namespace mvc2025TermProject.Controllers
                 .Include(r => r.Owner)
                 .Include(r => r.Ingredients)
                 .ThenInclude(ri => ri.Ingredient)
-                .Where(recipe => recipe.OwnerId == currentUserId)
+                .Where(recipe => recipe.ID == id)
                 .OrderByDescending(r => r.ID)
                 .FirstOrDefaultAsync();
 
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved || i.Status == IngredientStatus.ApprovedPendingChange), "ID", "ApprovedIngredientName", recipeIngredientVM.IngredientID);
+            var ingredients = await _context.Ingredients
+                .Select(i => new IngredientIndexViewModel
+                {
+                    ID = i.ID,
+                    DisplayIngredientName = i.ApprovedIngredientName ?? i.PendingIngredientName + " (Pending Ingredient)",
+                    DisplayIngredientType = IngredientsController.GetIngredientType(i),
+                    Status = IngredientsController.GetIngredientStatus(i)
+                })
+                .OrderBy(i => i.DisplayIngredientName)
+                .ToListAsync();
 
-            ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName", recipeIngredientVM.RecipeID);
+            ViewData["IngredientID"] = new SelectList(ingredients, "ID", "DisplayIngredientName");
+            //ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName", recipeIngredientVM.RecipeID);
             return View(recipeIngredientVM);
         }
 
         // GET: RecipeIngredients/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        [HttpGet]
+        public async Task<IActionResult> Edit(int? recipeID, int? ingredientID)
         {
-            if (id == null)
+            if (recipeID == null || ingredientID == null)
             {
                 return NotFound();
             }
 
-            var recipeIngredient = await _context.RecipeIngredients.FindAsync(id);
+            var recipeIngredient = await _context.RecipeIngredients.FindAsync(recipeID, ingredientID);
+
             if (recipeIngredient == null)
             {
                 return NotFound();
             }
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved || i.Status == IngredientStatus.ApprovedPendingChange), "ID", "ApprovedIngredientName", recipeIngredient.IngredientID);
+            var ingredients = await _context.Ingredients
+                .Select(i => new IngredientIndexViewModel
+                {
+                    ID = i.ID,
+                    DisplayIngredientName = i.ApprovedIngredientName ?? i.PendingIngredientName + " (Pending Ingredient)",
+                    DisplayIngredientType = IngredientsController.GetIngredientType(i),
+                    Status = IngredientsController.GetIngredientStatus(i)
+                })
+                .OrderBy(i => i.DisplayIngredientName)
+                .ToListAsync();
+
+            ViewData["IngredientID"] = new SelectList(ingredients, "ID", "DisplayIngredientName"); 
             ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "Instructions", recipeIngredient.RecipeID);
             return View(recipeIngredient);
         }
@@ -173,9 +201,9 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int? id, [Bind("RecipeID,IngredientID,Amount,Unit")] RecipeIngredient recipeIngredient)
+        public async Task<IActionResult> Edit(int? recipeID, int? ingredientID, [Bind("RecipeID,IngredientID,Amount,Unit")] RecipeIngredient recipeIngredient)
         {
-            if (id != recipeIngredient.RecipeID)
+            if (recipeID != recipeIngredient.RecipeID || ingredientID != recipeIngredient.IngredientID)
             {
                 return NotFound();
             }
@@ -189,7 +217,7 @@ namespace mvc2025TermProject.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!RecipeIngredientExists(recipeIngredient.RecipeID))
+                    if (!IngredientIdAndRecipeIdExists(recipeIngredient.RecipeID, recipeIngredient.IngredientID))
                     {
                         return NotFound();
                     }
@@ -200,7 +228,25 @@ namespace mvc2025TermProject.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IngredientID"] = new SelectList(_context.Ingredients.Where(i => i.Status == IngredientStatus.Approved || i.Status == IngredientStatus.ApprovedPendingChange), "ID", "ApprovedIngredientName", recipeIngredient.IngredientID);
+
+            _context.Attach(recipeIngredient);
+
+            _context.Entry(recipeIngredient).Reference(e => e.Recipe).Load();
+            _context.Entry(recipeIngredient).Reference(e => e.Ingredient).Load();
+
+            var ingredients = await _context.Ingredients
+                .Select(i => new IngredientIndexViewModel
+                {
+                    ID = i.ID,
+                    DisplayIngredientName = i.ApprovedIngredientName ?? i.PendingIngredientName + " (Pending Ingredient)",
+                    DisplayIngredientType = IngredientsController.GetIngredientType(i),
+                    Status = IngredientsController.GetIngredientStatus(i)
+                })
+                .OrderBy(i => i.DisplayIngredientName)
+                .ToListAsync();
+
+            ViewData["IngredientID"] = new SelectList(ingredients, "ID", "DisplayIngredientName"); 
+            
             ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "Instructions", recipeIngredient.RecipeID);
             return View(recipeIngredient);
         }
@@ -245,9 +291,14 @@ namespace mvc2025TermProject.Controllers
             return _context.RecipeIngredients.Any(e => e.RecipeID == id);
         }
 
-        private bool IngredientIdAndRecipeIdExists(int? IngredientId, int? RecipeId)
+        private bool IngredientExists(int id)
         {
-            return _context.RecipeIngredients.Any(e => e.IngredientID == IngredientId && e.RecipeID == RecipeId);
+            return _context.RecipeIngredients.Any(e => e.IngredientID == id);
+        }
+
+        private bool IngredientIdAndRecipeIdExists(int? RecipeId, int? IngredientId)
+        {
+            return _context.RecipeIngredients.Any(e =>  e.RecipeID == RecipeId && e.IngredientID == IngredientId);
         }
 
 

@@ -181,10 +181,24 @@ namespace mvc2025TermProject.Controllers
 
         // GET: Recipes/Create
         [HttpGet]
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+
+            var categories = await _context.Categories
+               .Include(c => c.Owner)
+               .Select(c => new CategoryIndexViewModel
+               {
+                   ID = c.ID,
+                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending Category)",
+                   DisplayDescription = CategoriesController.GetCategoryDescription(c),
+                   Status = CategoriesController.GetCategoryStatus(c),
+                   OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
+               })
+               .OrderBy(c => c.DisplayCategoryName)
+               .ToListAsync();
+
             ViewData["CurrentDate"] = DateTime.Now.ToString("d");
-            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName");
+            ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
 
             return View();
         }
@@ -197,16 +211,31 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("RecipeName,CategoryID,Instructions,Tips,Servings,PrepTimeMinutes,CookingTime,Temperature")] RecipeCreateViewModel recipeVM)
         {
+            var categories = await _context.Categories
+               .Include(c => c.Owner)
+               .Select(c => new CategoryIndexViewModel
+               {
+                   ID = c.ID,
+                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending Category)",
+                   DisplayDescription = CategoriesController.GetCategoryDescription(c),
+                   Status = CategoriesController.GetCategoryStatus(c),
+                   OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
+               })
+               .OrderBy(c => c.DisplayCategoryName)
+               .ToListAsync();
+
             if (ModelState.IsValid)
             {
                 if (RecipeExists(recipeVM.RecipeName))
                 {
                     ModelState.AddModelError("RecipeName", $"The Recipe Name {recipeVM.RecipeName} already exists");
-                    ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName");
+                    ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
                     return View(recipeVM);
                 }
 
                 var currentUserId = _userManager.GetUserId(User);
+
+
 
                 Recipe recipe = new Recipe
                 {
@@ -231,9 +260,9 @@ namespace mvc2025TermProject.Controllers
 
 
 
-                return RedirectToAction("Create", "RecipeIngredients");
+                return RedirectToAction("Create", "RecipeIngredients", new { id = recipe.ID });
             }
-            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName");
+            ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
             //ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "UserName", recipeVM.OwnerID);
             return View(recipeVM);
         }
@@ -248,6 +277,8 @@ namespace mvc2025TermProject.Controllers
             }
 
             var currentUserId = _userManager.GetUserId(User);
+
+
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
@@ -259,6 +290,20 @@ namespace mvc2025TermProject.Controllers
             {
                 return NotFound();
             }
+
+            var categories = await _context.Categories
+               .Include(c => c.Owner)
+               .Select(c => new CategoryIndexViewModel
+               {
+                   ID = c.ID,
+                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending Category)",
+                   DisplayDescription = CategoriesController.GetCategoryDescription(c),
+                   Status = CategoriesController.GetCategoryStatus(c),
+                   OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
+               })
+               .OrderBy(c => c.DisplayCategoryName)
+               .ToListAsync();
+
 
             RecipeEditViewModel recipeEditVM = new RecipeEditViewModel
             {
@@ -277,7 +322,7 @@ namespace mvc2025TermProject.Controllers
 
             };
 
-            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
+            ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
 
             return View(recipeEditVM);
         }
@@ -345,11 +390,36 @@ namespace mvc2025TermProject.Controllers
             }
             else
             {
+
                 ModelState.AddModelError("RecipeName", $"The Recipe Name {recipeEditVM.RecipeName} already exists");
                
             }
 
-            ViewData["CategoryID"] = new SelectList(_context.Categories.Where(s => s.Status == CategoryStatus.Approved || s.Status == CategoryStatus.ApprovedPendingChange), "ID", "ApprovedCategoryName", recipeEditVM.CategoryID);
+            var categories = await _context.Categories
+               .Include(c => c.Owner)
+               .Select(c => new CategoryIndexViewModel
+               {
+                   ID = c.ID,
+                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending Category)",
+                   DisplayDescription = CategoriesController.GetCategoryDescription(c),
+                   Status = CategoriesController.GetCategoryStatus(c),
+                   OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
+               })
+               .OrderBy(c => c.DisplayCategoryName)
+               .ToListAsync();
+
+            var ingredients = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients)
+                .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(m => m.ID == id);
+
+            recipeEditVM.Ingredients = ingredients.Ingredients;
+
+
+
+            ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName"); 
             return View(recipeEditVM);
         }
 

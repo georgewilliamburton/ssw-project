@@ -271,17 +271,17 @@ namespace mvc2025TermProject.Controllers
         {
             return _context.Ingredients.Any(e => e.ID == id);
         }
-        private bool IngredientExists(string? ingredientName)
+        internal bool IngredientExists(string? ingredientName)
         {
             return _context.Ingredients.Any(e => (e.ApprovedIngredientName == ingredientName || e.PendingIngredientName == ingredientName));
         }
-        private bool IngredientExists(string? ingredientName, int? id)
+        internal bool IngredientExists(string? ingredientName, int? id)
         {
             return _context.Ingredients.Any(e =>
             (e.ApprovedIngredientName == ingredientName || e.PendingIngredientName == ingredientName) && e.ID != id);
         }
 
-        static private IngredientStatus GetIngredientStatus(Ingredient i)
+        static internal IngredientStatus GetIngredientStatus(Ingredient i)
         {
             if (i.ApprovedIngredientName == null
                 && i.PendingIngredientName != null)
@@ -295,7 +295,7 @@ namespace mvc2025TermProject.Controllers
             return IngredientStatus.Pending;
         }
 
-        static private string GetIngredientType(Ingredient i)
+        static internal string GetIngredientType(Ingredient i)
         {
             if (i.ApprovedIngredientName != null)
                 return i.ApprovedIngredientType;

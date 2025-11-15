@@ -20,7 +20,7 @@
         @Html.DisplayNameFor(model => model.CurrentRecipe.Category):
     </dt>
     <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.CurrentRecipe.Category.ApprovedCategoryName)
+        @(Model.CurrentRecipe.Category?.ApprovedCategoryName ?? Model.CurrentRecipe.Category?.PendingCategoryName)
     </dd>
     <dt class="col-sm-2">
         @Html.DisplayNameFor(model => model.CurrentRecipe.Instructions):
@@ -69,22 +69,20 @@
             @foreach (var ingredients in Model.CurrentRecipe.Ingredients)
         {
             <li>
-                @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit) @Html.DisplayFor(item => ingredients.Ingredient.ApprovedIngredientName)
+                    @(ingredients.Ingredient?.ApprovedIngredientName ?? ingredients.Ingredient?.PendingIngredientName), @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit)
             </li>
 
         }
         </ul>
-
-        
-
     </dd>
+    </dl>
     <br />
     <br />
 <hr />
 
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Create">
+        <form asp-action="Create" asp-route-id="@Model.CurrentRecipe.ID">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="form-group">
