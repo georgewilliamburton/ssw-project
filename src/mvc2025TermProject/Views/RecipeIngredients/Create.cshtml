@@ -105,18 +105,18 @@
             </div>
             <hr />
             <div class="form-group">
-                <input type="submit" value="Add Ingredient to Recipe" class="btn btn-dark" />
+                <input type="submit" value="Add Ingredient to Recipe" class="btn-primary" />
             </div>
         </form>
         <hr />
-        <div class="text-black">
         
-        <button class="btn btn-dark">
+        
+        <button class="btn-primary">
 
-            @Html.ActionLink("Save Recipe", "Details", "Recipes", new { id= Model.CurrentRecipe.ID }, new {@class = "text-white text-decoration-none"})
+            @Html.ActionLink("Save Recipe", "Details", "Recipes", new { id= Model.CurrentRecipe.ID }, new {@class = "text-black text-decoration-none"})
 
         </button>
-        </div>
+        
     </div>
 </div>
 
