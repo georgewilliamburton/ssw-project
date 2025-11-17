@@ -37,6 +37,7 @@ namespace mvc2025TermProject.Controllers
                     Status = GetIngredientStatus(i),
                     OwnerName = i.Owner != null ? i.Owner.UserName : "Unknown"
                 })
+                .OrderBy(i => i.DisplayIngredientName)
                 .ToListAsync();
 
             return View(ingredients);

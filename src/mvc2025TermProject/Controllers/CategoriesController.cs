@@ -33,9 +33,10 @@ namespace mvc2025TermProject.Controllers
                    ID = c.ID,
                    DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending)",
                    DisplayDescription = GetCategoryDescription(c),
-                   Status = GetCategoryStatus(c),
+                   Status = GetCategoryStatus(c),                 
                    OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
                })
+               .OrderBy(c => c.DisplayCategoryName)
                .ToListAsync();
 
             return View(categories);
