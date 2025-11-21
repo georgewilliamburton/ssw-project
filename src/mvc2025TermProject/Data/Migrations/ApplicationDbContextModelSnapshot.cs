@@ -307,8 +307,17 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<DateTime?>("CreationDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Equipment")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Instructions")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Links")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NutritionInformation")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("OwnerId")
