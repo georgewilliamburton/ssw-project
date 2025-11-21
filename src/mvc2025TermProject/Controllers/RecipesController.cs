@@ -34,15 +34,11 @@ namespace mvc2025TermProject.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Index(string? sortOrder, string? filterCriteria, string? searchString, int? pageNumber)
         {
-            const int pageSize = 3;
+            const int pageSize = 5;
 
             var currentUserId = _userManager.GetUserId(User);
 
             ViewData["CurrentUserId"] = currentUserId;
-            
-
-
-
 
             var recipeList = _context.Recipes
                    .Include(r => r.Category)
@@ -53,14 +49,11 @@ namespace mvc2025TermProject.Controllers
                    .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public));
 
             ViewData["RecipeOwnerId"] = "";
-
-
+            ViewData["Date"] = DateTime.Now.ToString("MMMM dd, yyyy");
             ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : null;
             ViewData["DateSortParam"] = (sortOrder == "date") ? "date_desc" : "date";
-            ViewData["CategorySortParam"] = (sortOrder == "category") ? "category_desc" : "category";
-
+            //ViewData["CategorySortParam"] = (sortOrder == "category") ? "category_desc" : "category";
             ViewData["CurrentSort"] = sortOrder;
-
             ViewData["SearchFilterParam"] = filterCriteria;
 
             if (searchString != null)
@@ -76,11 +69,12 @@ namespace mvc2025TermProject.Controllers
             {
                 recipeList = recipeList.Where(sl =>
 
-                    sl.RecipeName.Contains(filterCriteria) || sl.Category.ApprovedCategoryName.Contains(filterCriteria)
+                    sl.RecipeName.Contains(filterCriteria) || 
+                    sl.Ingredients.Any(sli => 
+                        sli.Ingredient.ApprovedIngredientName.Contains(filterCriteria) ||
+                        sli.Ingredient.PendingIngredientName.Contains(filterCriteria))
                     
-
                 );
-
             }
 
             switch (sortOrder)
@@ -99,15 +93,15 @@ namespace mvc2025TermProject.Controllers
 
                     break;
 
-                case "category":
+                //case "category":
 
-                    recipeList = recipeList.OrderBy(sl => sl.Category.ApprovedCategoryName);
-                    break;
+                //    recipeList = recipeList.OrderBy(sl => sl.Category.ApprovedCategoryName);
+                //    break;
 
-                case "category_desc":
-                    recipeList = recipeList.OrderByDescending(sl => sl.Category.ApprovedCategoryName);
+                //case "category_desc":
+                //    recipeList = recipeList.OrderByDescending(sl => sl.Category.ApprovedCategoryName);
 
-                    break;
+                //    break;
 
 
                 default:
