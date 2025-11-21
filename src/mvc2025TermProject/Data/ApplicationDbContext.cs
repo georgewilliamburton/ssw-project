@@ -14,8 +14,7 @@ namespace mvc2025TermProject.Data
 
         public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
 
-
-
+        public DbSet<RecipeImage> RecipeImages { get; set; }
 
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
@@ -29,6 +28,7 @@ namespace mvc2025TermProject.Data
             builder.Entity<Recipe>().ToTable("RecipeList");
             builder.Entity<Category>().ToTable("CategoryList");
             builder.Entity<Ingredient>().ToTable("IngredientList");
+            builder.Entity<RecipeImage>().ToTable("ImagesList");
 
             builder.Entity<Category>()
                 .HasMany(r => r.Recipes)

@@ -342,6 +342,47 @@ namespace mvc2025TermProject.Data.Migrations
                     b.ToTable("RecipeList", (string)null);
                 });
 
+            modelBuilder.Entity("mvc2025TermProject.Models.RecipeImage", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("AltText")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("FileSize")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.Property<string>("FileType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ImageStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UploadDateTime")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("ImagesList", (string)null);
+                });
+
             modelBuilder.Entity("mvc2025TermProject.Models.RecipeIngredient", b =>
                 {
                     b.Property<int?>("RecipeID")
