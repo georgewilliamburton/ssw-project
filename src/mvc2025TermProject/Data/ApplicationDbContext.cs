@@ -52,6 +52,12 @@ namespace mvc2025TermProject.Data
                 .ToTable("RecipeIngredient")
                 .HasKey(en => new { en.RecipeID, en.IngredientID });
 
+            builder.Entity<RecipeImage>()
+                .HasOne(r => r.Recipe)
+                .WithMany(i => i.Images)
+                .HasForeignKey(re => re.RecipeID)
+                .HasConstraintName("FK_RecipeImage_RecipeID");
+
         }
     }
 }

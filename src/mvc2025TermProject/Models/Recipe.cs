@@ -64,6 +64,8 @@ namespace mvc2025TermProject.Models
 
         public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
 
+        public virtual ICollection<RecipeImage>? Images { get; set; }
+
 
     }
 }

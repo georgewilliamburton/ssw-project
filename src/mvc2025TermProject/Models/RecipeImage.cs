@@ -32,6 +32,9 @@ namespace mvc2025TermProject.Models
 
         public string? AltText { get; set; }
 
+        public int? RecipeID { get; set; }
+        public virtual Recipe? Recipe { get; set;  }
+
         [Display(Name = "Uploaded On")]
         [DataType(DataType.DateTime)]
         public DateTime? UploadDateTime { get; set; }
