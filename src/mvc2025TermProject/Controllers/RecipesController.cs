@@ -55,7 +55,7 @@ namespace mvc2025TermProject.Controllers
             ViewData["Date"] = DateTime.Now.ToString("MMMM dd, yyyy");
             ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : null;
             ViewData["DateSortParam"] = (sortOrder == "date") ? "date_desc" : "date";
-            //ViewData["CategorySortParam"] = (sortOrder == "category") ? "category_desc" : "category";
+            ViewData["CategorySortParam"] = (sortOrder == "category") ? "category_desc" : "category";
             ViewData["CurrentSort"] = sortOrder;
             ViewData["SearchFilterParam"] = filterCriteria;
 
@@ -101,15 +101,15 @@ namespace mvc2025TermProject.Controllers
 
                     break;
 
-                //case "category":
+                case "category":
 
-                //    recipeList = recipeList.OrderBy(sl => sl.Category.ApprovedCategoryName);
-                //    break;
+                    recipeList = recipeList.OrderBy(sl => sl.Category.ApprovedCategoryName);
+                    break;
 
-                //case "category_desc":
-                //    recipeList = recipeList.OrderByDescending(sl => sl.Category.ApprovedCategoryName);
+                case "category_desc":
+                    recipeList = recipeList.OrderByDescending(sl => sl.Category.ApprovedCategoryName);
 
-                //    break;
+                    break;
 
 
                 default:
@@ -255,12 +255,14 @@ namespace mvc2025TermProject.Controllers
                     Status = RecipeStatus.Draft
                 };
 
-                var welcomeMessage =
-                    new EmailMessage(new string[] { "admin@teamstarbright.ca" },
-                    "New Recipe Created",
-                    $"The following recipe has been created: {recipeVM.RecipeName}");
+                //var welcomeMessage =
+                //    new EmailMessage(new string[] { "admin@teamstarbright.ca" },
+                //    "New Recipe Created",
+                //    $"The following recipe has been created: {recipeVM.RecipeName}");
 
-                _emailSender.SendEmail(welcomeMessage);
+                //_emailSender.SendEmail(welcomeMessage);
+
+
 
                 _context.Add(recipe);
                 await _context.SaveChangesAsync();
