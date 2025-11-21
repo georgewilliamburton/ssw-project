@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using mvc2025TermProject.Data;
+using EmailServices;
 
 namespace mvc2025TermProject
 {
@@ -14,6 +15,14 @@ namespace mvc2025TermProject
             var connectionString = 
                 builder.Configuration.GetConnectionString("DefaultConnection") ?? 
                 throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+            var emailConfig = builder.Configuration
+                .GetSection("EmailConfiguration")
+                .Get<EmailConfiguration>();
+
+            builder.Services.AddSingleton(emailConfig);
+
+            builder.Services.AddScoped<IEmailSender, EmailSender>();
 
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
