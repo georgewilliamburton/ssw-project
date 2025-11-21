@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using EmailServices;
 
 
 namespace mvc2025TermProject.Controllers
@@ -20,12 +21,14 @@ namespace mvc2025TermProject.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly IEmailSender _emailSender;
 
 
-        public RecipesController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
+        public RecipesController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
         {
             _context = context;
             _userManager = userManager;
+            _emailSender = emailSender;
 
         }
 
@@ -252,7 +255,12 @@ namespace mvc2025TermProject.Controllers
                     Status = RecipeStatus.Draft
                 };
 
+                var welcomeMessage =
+                    new EmailMessage(new string[] { "admin@teamstarbright.ca" },
+                    "New Recipe Created",
+                    $"The following recipe has been created: {recipeVM.RecipeName}");
 
+                _emailSender.SendEmail(welcomeMessage);
 
                 _context.Add(recipe);
                 await _context.SaveChangesAsync();
