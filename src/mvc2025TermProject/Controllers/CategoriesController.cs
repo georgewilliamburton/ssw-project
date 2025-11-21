@@ -216,14 +216,11 @@ namespace mvc2025TermProject.Controllers
                 if (categoryVm.PendingCategoryName != null)
                 {
                     ModelState.AddModelError("PendingCategoryName", $"The Category Name {categoryVm.PendingCategoryName} already exists");
-
                 }
                 else
                 {
                     ModelState.AddModelError("PendingCategoryName", $"This Feild is Required");
-
                 }
-
             }
 
             categoryVm.Owner = category.Owner;

@@ -17,44 +17,32 @@
 
     Sort by:
 
-        <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]"
-           asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
-            Recipe |
-        </a>
-
-        <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParam"]"
+    <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]"
        asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
-            Category |
-        </a>
+        Recipe |
+    </a>
 
-        <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]"
+    <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParam"]"
        asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
-            Date
-        </a>
+        Category |
+    </a>
 
+    <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]"
+       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
+        Date
+    </a>
 
-
-<form asp-action="Index" method="get" class="pt-3">
-
-    <div class="form-actions no-color">
-
-        <p>
-            Search Recipe or Category <br />
-            <input type="text" name="filterCriteria" value="@ViewData["SearchFilterParam"]" />
-            <input type="submit" value="Search" class="btn btn-dark" />
-        </p>
-
-
-
-    </div>
-
-</form>
-
-
+    <form asp-action="Index" method="get" class="pt-3">
+        <div class="form-actions no-color">
+            <p>
+                Search Recipe or Category <br />
+                <input type="text" name="filterCriteria" value="@ViewData["SearchFilterParam"]" />
+                <input type="submit" value="Search" class="btn btn-dark" />
+            </p>
+        </div>
+    </form>
     <a asp-action="Index" class="text-dark p-1 fw-light">Clear filters</a>
-
-
-    </div>
+</div>
 
 
 <div class="bg-light p-4 rounded shadow-sm">
@@ -72,17 +60,12 @@
                 @* Detail *@
                 <div class="col-md-9 col-lg-10">
                     <div class="card-body">
-
-
-
                         <p class="mb-1"><strong>Author:</strong> @item.Owner?.UserName</p>
                         <p class="mb-1"><strong>Title:</strong> @item.RecipeName</p>
                         <p class="mb-1"><strong>Category:</strong> @(item.Category?.ApprovedCategoryName ?? item.Category?.PendingCategoryName + " (Pending Category)")</p>
                         <p class="mb-1"><strong>Status:</strong> @item.Status</p>
 
                         <div class="mt-2">
-
-
                             @if (item.Status == RecipeStatus.Public)
                             {
                                 <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">View</a>

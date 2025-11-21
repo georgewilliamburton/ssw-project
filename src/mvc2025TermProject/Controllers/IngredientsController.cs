@@ -231,8 +231,6 @@ namespace mvc2025TermProject.Controllers
                     ModelState.AddModelError("PendingIngredientName", $"This Feild is Required");
                 }               
             }
-
-
             ingredientVm.Owner = ingredient.Owner;
             return View(ingredientVm);
         }

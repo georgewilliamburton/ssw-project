@@ -66,8 +66,8 @@
                 </div>
                 <span asp-validation-for="Temperature" class="text-danger"></span>
             </div>
-<br />
-<p class="fw-bold">Step 2: Click below to add Ingredient(s) </p>
+            <br />
+            <p class="fw-bold">Step 2: Click below to add Ingredient(s) </p>
             <div class="form-group">
 
                 <input type="submit" value="Add Ingredient" class="btn-primary" />
@@ -83,5 +83,7 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

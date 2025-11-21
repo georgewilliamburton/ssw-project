@@ -101,8 +101,8 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Ingredients")]
         public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
 
-        [Display(Name = "Image")]
-        public string? Image { get; set; }
+        //[Display(Name = "Image")]
+        //public string? Image { get; set; }
 
         [Display(Name = "Recipe Status")]
         public RecipeStatus? RecipeStatus { get; set; }
