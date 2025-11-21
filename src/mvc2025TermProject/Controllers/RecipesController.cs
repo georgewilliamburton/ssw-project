@@ -34,7 +34,7 @@ namespace mvc2025TermProject.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Index(string? sortOrder, string? filterCriteria, string? searchString, int? pageNumber)
         {
-            const int pageSize = 5;
+            int pageSize = 3;
 
             var currentUserId = _userManager.GetUserId(User);
 
@@ -59,10 +59,13 @@ namespace mvc2025TermProject.Controllers
             if (searchString != null)
             {
                 pageNumber = 1;
+                
             }
             else
             {
                 searchString = filterCriteria;
+                
+
             }
 
             if (!(String.IsNullOrEmpty(filterCriteria) || String.IsNullOrWhiteSpace(filterCriteria)))
@@ -75,6 +78,8 @@ namespace mvc2025TermProject.Controllers
                         sli.Ingredient.PendingIngredientName.Contains(filterCriteria))
                     
                 );
+                pageSize = 5;
+
             }
 
             switch (sortOrder)

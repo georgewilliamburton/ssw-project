@@ -14,7 +14,7 @@ namespace mvc2025TermProject.Models
 
         public virtual Ingredient? Ingredient { get; set; }
 
-        public double? Amount { get; set; }
+        public decimal? Amount { get; set; }
 
         public string? Unit { get; set; }
     }
@@ -32,8 +32,8 @@ namespace mvc2025TermProject.Models
 
         [Required]
         [Display(Name = "Amount")]
-        [Range(1, 10000, ErrorMessage = "Amount must be greater than 0")]
-        public int? Amount { get; set; }
+        [Range(0.01, 10000, ErrorMessage = "Amount must be greater than 0")]
+        public decimal? Amount { get; set; }
 
         
         public string? Unit { get; set; } 
