@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 
 namespace mvc2025TermProject.Models
 {
@@ -12,7 +13,8 @@ namespace mvc2025TermProject.Models
         public int? IngredientID { get; set; }
         public virtual Ingredient? Ingredient { get; set; }
 
-        public int? Amount { get; set; }
+        [Precision(5, 2)]
+        public decimal? Amount { get; set; }
 
         public string? Unit { get; set; }
 

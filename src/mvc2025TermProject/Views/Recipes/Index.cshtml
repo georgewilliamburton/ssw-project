@@ -7,6 +7,7 @@
 }
 
 <div class="position-fixed start-0 top-2 p-3 fw-bold">
+    <h4 class="text-center">@ViewData["Date"]</h4>
     @if (SignInManager.IsSignedIn(User))
     {
         <button class="btn btn-success btn-lg">
@@ -15,6 +16,22 @@
         <br />
     }
 
+    
+    <form asp-action="Index" method="get" class="pt-3">
+
+        <div class="form-actions no-color">
+
+            <p>
+                Search by Recipe or Ingredient <br />
+                <input type="text" name="filterCriteria" value="@ViewData["SearchFilterParam"]" />
+                <input type="submit" value="Search" class="btn btn-dark" />
+            </p>
+
+
+
+        </div>
+
+    </form>
     Sort by:
 
         <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]"
@@ -31,26 +48,7 @@
        asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
             Date
         </a>
-
-
-
-<form asp-action="Index" method="get" class="pt-3">
-
-    <div class="form-actions no-color">
-
-        <p>
-            Search Recipe or Category <br />
-            <input type="text" name="filterCriteria" value="@ViewData["SearchFilterParam"]" />
-            <input type="submit" value="Search" class="btn btn-dark" />
-        </p>
-
-
-
-    </div>
-
-</form>
-
-
+        <br />
     <a asp-action="Index" class="text-dark p-1 fw-light">Clear filters</a>
 
 

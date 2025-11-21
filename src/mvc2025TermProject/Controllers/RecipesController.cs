@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using EmailServices;
 
 
 namespace mvc2025TermProject.Controllers
@@ -20,12 +21,14 @@ namespace mvc2025TermProject.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly IEmailSender _emailSender;
 
 
-        public RecipesController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
+        public RecipesController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
         {
             _context = context;
             _userManager = userManager;
+            _emailSender = emailSender;
 
         }
 
@@ -34,15 +37,11 @@ namespace mvc2025TermProject.Controllers
         [AllowAnonymous]
         public async Task<IActionResult> Index(string? sortOrder, string? filterCriteria, string? searchString, int? pageNumber)
         {
-            const int pageSize = 3;
+            int pageSize = 3;
 
             var currentUserId = _userManager.GetUserId(User);
 
             ViewData["CurrentUserId"] = currentUserId;
-            
-
-
-
 
             var recipeList = _context.Recipes
                    .Include(r => r.Category)
@@ -53,33 +52,36 @@ namespace mvc2025TermProject.Controllers
                    .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public));
 
             ViewData["RecipeOwnerId"] = "";
-
-
+            ViewData["Date"] = DateTime.Now.ToString("MMMM dd, yyyy");
             ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : null;
             ViewData["DateSortParam"] = (sortOrder == "date") ? "date_desc" : "date";
             ViewData["CategorySortParam"] = (sortOrder == "category") ? "category_desc" : "category";
-
             ViewData["CurrentSort"] = sortOrder;
-
             ViewData["SearchFilterParam"] = filterCriteria;
 
             if (searchString != null)
             {
                 pageNumber = 1;
+                
             }
             else
             {
                 searchString = filterCriteria;
+                
+
             }
 
             if (!(String.IsNullOrEmpty(filterCriteria) || String.IsNullOrWhiteSpace(filterCriteria)))
             {
                 recipeList = recipeList.Where(sl =>
 
-                    sl.RecipeName.Contains(filterCriteria) || sl.Category.ApprovedCategoryName.Contains(filterCriteria)
+                    sl.RecipeName.Contains(filterCriteria) || 
+                    sl.Ingredients.Any(sli => 
+                        sli.Ingredient.ApprovedIngredientName.Contains(filterCriteria) ||
+                        sli.Ingredient.PendingIngredientName.Contains(filterCriteria))
                     
-
                 );
+                pageSize = 5;
 
             }
 
@@ -252,6 +254,13 @@ namespace mvc2025TermProject.Controllers
                     CreationDate = DateTime.Now,
                     Status = RecipeStatus.Draft
                 };
+
+                //var welcomeMessage =
+                //    new EmailMessage(new string[] { "admin@teamstarbright.ca" },
+                //    "New Recipe Created",
+                //    $"The following recipe has been created: {recipeVM.RecipeName}");
+
+                //_emailSender.SendEmail(welcomeMessage);
 
 
 

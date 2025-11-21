@@ -350,8 +350,9 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<int?>("IngredientID")
                         .HasColumnType("int");
 
-                    b.Property<int?>("Amount")
-                        .HasColumnType("int");
+                    b.Property<decimal?>("Amount")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<string>("Unit")
                         .HasColumnType("nvarchar(max)");
