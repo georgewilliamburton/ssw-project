@@ -68,7 +68,6 @@ namespace mvc2025TermProject.Controllers
             {
                 searchString = filterCriteria;
                 
-
             }
 
             if (!(String.IsNullOrEmpty(filterCriteria) || String.IsNullOrWhiteSpace(filterCriteria)))
@@ -90,25 +89,27 @@ namespace mvc2025TermProject.Controllers
                 case "date":
 
                     recipeList = recipeList.OrderBy(sl => sl.CreationDate);
+                    pageSize = 5;
+
                     break;
                 case "date_desc":
                     recipeList = recipeList.OrderByDescending(sl => sl.CreationDate);
-
+                    pageSize = 5;
                     break;
 
                 case "name_desc":
-                    recipeList = recipeList.OrderByDescending(sl => sl.RecipeName);
-
+                    recipeList = recipeList.OrderByDescending(sl => sl.RecipeName);                    
                     break;
 
                 case "category":
 
                     recipeList = recipeList.OrderBy(sl => sl.Category.ApprovedCategoryName);
+                    pageSize = 5;
                     break;
 
                 case "category_desc":
                     recipeList = recipeList.OrderByDescending(sl => sl.Category.ApprovedCategoryName);
-
+                    pageSize = 5;
                     break;
 
 
@@ -122,7 +123,10 @@ namespace mvc2025TermProject.Controllers
             }
 
             if (pageNumber == null)
-                pageNumber = 1;
+            {
+                pageNumber = 1; 
+
+            }
 
             return View(await PaginatedList<Recipe>.CreateAsync(recipeList, (int)pageNumber, pageSize));
 
