@@ -64,11 +64,15 @@
                         <p class="mb-1"><strong>Title:</strong> @item.RecipeName</p>
                         <p class="mb-1"><strong>Category:</strong> @(item.Category?.ApprovedCategoryName ?? item.Category?.PendingCategoryName + " (Pending Category)")</p>
                         <p class="mb-1"><strong>Status:</strong> @item.Status</p>
+                        <p class="mb-1"><strong>Date</strong> @item.CreationDate</p>
 
                         <div class="mt-2">
                             @if (item.Status == RecipeStatus.Public)
                             {
                                 <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">View</a>
+                                @* <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Share</a>
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Report</a>
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Print</a> *@
                             }
                             else
                             {

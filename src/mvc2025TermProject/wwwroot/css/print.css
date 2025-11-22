@@ -1,0 +1,23 @@
+﻿body {
+    font-family: Garamond, 'Times New Roman', serif;
+    background: #fff;
+    color: #000;
+    font-size: 1.2em;
+}
+
+img {
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin-bottom: 8px;
+}
+
+
+header, footer,.links {
+    display: none;
+}
+
+
+h4 {
+    font-size: 2.5em;
+}

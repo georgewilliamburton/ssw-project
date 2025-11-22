@@ -6,6 +6,7 @@
     ViewData["Title"] = $"{Model.RecipeName}";
 }
 
+<link href="/css/print.css" rel="stylesheet" media="print" />
 <div class="container mt-4">
 
     <div>
@@ -100,24 +101,29 @@
         }
     </dl>
 </div>
-<div>
 
-    @if (SignInManager.IsSignedIn(User))
-    {
+<div class="links">
+    <div>
+        @if (SignInManager.IsSignedIn(User))
+        {
 
 
-    }
-    @if (@Model.Status == RecipeStatus.Public)
-    {
-        <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
-    }
-    else
-    {
-        <a asp-action="Edit" asp-route-id="@Model.ID" class="text-black">Edit</a>
-        <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
-        <a asp-action="Delete" asp-route-id="@Model.ID" class="text-black">Delete</a>
-    }
-</div>
-<div>
-    <a asp-action="Index" class="text-black">Back to Recipes</a>
+        }
+        @if (@Model.Status == RecipeStatus.Public)
+        {
+            @* <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a> *@
+            <a asp-action="Share" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Share</a>
+            <a asp-action="Report" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Report</a>
+            @* <a asp-action="Print" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Print</a> *@
+        }
+        else
+        {
+            <a asp-action="Edit" asp-route-id="@Model.ID" class="text-black">Edit</a>
+            <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
+            <a asp-action="Delete" asp-route-id="@Model.ID" class="text-black">Delete</a>
+        }
+    </div>
+    <div>
+        <a asp-action="Index" class="text-decoration-none">Back to Recipes</a>
+    </div>
 </div>
