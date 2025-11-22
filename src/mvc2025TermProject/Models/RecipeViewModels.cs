@@ -101,13 +101,40 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Ingredients")]
         public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
 
-        [Display(Name = "Image")]
-        public string? Image { get; set; }
+        //[Display(Name = "Image")]
+        //public string? Image { get; set; }
 
         [Display(Name = "Recipe Status")]
         public RecipeStatus? RecipeStatus { get; set; }
 
     }
+
+    public class RecipeShareViewModel
+    {
+        public int RecipeID { get; set; }
+        public string? RecipeName { get; set; }
+
+        [Required]
+        public string? Email { get; set; } 
+        public string? Subject { get; set; }
+        public string? Message { get; set; }
+    }
+
+    public class RecipeReportViewModel
+    {
+        public int RecipeID { get; set; }
+        public string? RecipeName { get; set; }
+
+        [Required]
+        public string? ReporterName { get; set; }
+
+        [Required]
+        public string? ReporterEmail { get; set; }
+
+        [Required]
+        public string? Reason { get; set; } 
+    }
+
 }
 
 //    public class RecipeIndexViewModel

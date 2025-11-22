@@ -6,16 +6,17 @@
     ViewData["Title"] = $"{Model.RecipeName}";
 }
 
+<link href="/css/print.css" rel="stylesheet" media="print" />
 <div class="container mt-4">
 
     <div>
-            <h4>@Html.DisplayFor(model => model.RecipeName)</h4>
-        </div>
+        <h4>@Html.DisplayFor(model => model.RecipeName)</h4>
+    </div>
+
+    <dl>
         <dt class="col-sm-2">
             @(Model.Category?.ApprovedCategoryName ?? Model.Category?.PendingCategoryName)
         </dt>
-
-
 
         <dt class="col-sm-12">
             <img src="~/img/no-image-available.png"
@@ -24,11 +25,13 @@
         </dt>
 
         <dt class="col-sm-12 text-black-50">
-            @Html.DisplayFor(model => model.Owner.UserName)
+            @Html.DisplayFor(model => model.Owner!.UserName)
         </dt>
         <dt class="col-sm-12 text-black-50">
             @Html.DisplayFor(model => model.CreationDate)
         </dt>
+    </dl>
+
     <dl class="row">
 
         <dt class="col-sm-2">
@@ -72,26 +75,23 @@
         </dt>
         <dd class="col-sm-10">
 
-
             <ul class="list-unstyled">
-            @foreach (var ingredients in Model.Ingredients)
-            {
-                <li>
-                    @(ingredients.Ingredient?.ApprovedIngredientName ?? ingredients.Ingredient?.PendingIngredientName), @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit)<br />
-                </li>
-
-            }
+                @foreach (var ingredients in Model.Ingredients!)
+                {
+                    <li>
+                        @(ingredients.Ingredient?.ApprovedIngredientName ?? ingredients.Ingredient?.PendingIngredientName), @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit)<br />
+                    </li>
+                }
             </ul>
         </dd>
-
 
         @if (SignInManager.IsSignedIn(User))
         {
 
-            if (true)
+            @* if (true)
             {
 
-            }
+            } *@
             <dt class="col-sm-2">
                 @Html.DisplayNameFor(model => model.Status)
             </dt>
@@ -101,24 +101,29 @@
         }
     </dl>
 </div>
-<div>
 
-    @if (SignInManager.IsSignedIn(User))
-    {
+<div class="links">
+    <div>
+        @if (SignInManager.IsSignedIn(User))
+        {
 
 
-    }
-    @if (@Model.Status == RecipeStatus.Public)
-    {
-        <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
-    }
-    else
-    {
-        <a asp-action="Edit" asp-route-id="@Model.ID" class="text-black">Edit</a>
-        <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
-        <a asp-action="Delete" asp-route-id="@Model.ID" class="text-black">Delete</a>
-    }
-</div>
-
-    <a asp-action="Index" class="text-black">Back to Recipes</a>
+        }
+        @if (@Model.Status == RecipeStatus.Public)
+        {
+            @* <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a> *@
+            <a asp-action="Share" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Share</a>
+            <a asp-action="Report" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Report</a>
+            @* <a asp-action="Print" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Print</a> *@
+        }
+        else
+        {
+            <a asp-action="Edit" asp-route-id="@Model.ID" class="text-black">Edit</a>
+            <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
+            <a asp-action="Delete" asp-route-id="@Model.ID" class="text-black">Delete</a>
+        }
+    </div>
+    <div>
+        <a asp-action="Index" class="text-decoration-none">Back to Recipes</a>
+    </div>
 </div>

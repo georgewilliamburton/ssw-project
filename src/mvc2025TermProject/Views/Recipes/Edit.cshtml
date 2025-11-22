@@ -73,7 +73,7 @@
 
 
             <ul class="list-unstyled">
-            @foreach (var ingredients in Model.Ingredients)
+            @foreach (var ingredients in Model.Ingredients!)
             {
                 <li>
                     @(ingredients.Ingredient?.ApprovedIngredientName ?? ingredients.Ingredient?.PendingIngredientName), @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit)<br />
@@ -81,11 +81,7 @@
 
             }
             </ul>
-
-
         </dd>
-
-
             @* <div class="form-group">
                 <label asp-for="CreationDate" class="control-label"></label>
                 <input asp-for="CreationDate" class="form-control" />

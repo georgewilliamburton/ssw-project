@@ -64,7 +64,7 @@ namespace mvc2025TermProject.Controllers
                 CurrentRecipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
-                .Include(r => r.Ingredients)
+                .Include(r => r.Ingredients!)
                 .ThenInclude(ri => ri.Ingredient)
                 .Where(recipe => recipe.ID == id)
                 .OrderByDescending(r => r.ID)
@@ -76,7 +76,7 @@ namespace mvc2025TermProject.Controllers
                 recipeIngredientCreateVM.CurrentRecipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
-                .Include(r => r.Ingredients)
+                .Include(r => r.Ingredients!)
                 .ThenInclude(ri => ri.Ingredient)
                 .Where(recipe => recipe.ID == id)
                 .FirstOrDefaultAsync();
@@ -117,17 +117,13 @@ namespace mvc2025TermProject.Controllers
 
                 if (ModelState.IsValid)
                 {
-
-
                     RecipeIngredient recipeIngredient = new RecipeIngredient
                     {
                         RecipeID = id,
                         IngredientID = recipeIngredientVM.IngredientID,
                         Amount = recipeIngredientVM.Amount,
                         Unit = recipeIngredientVM.Unit
-
                     };
-
 
                     _context.Add(recipeIngredient);
                     await _context.SaveChangesAsync();
@@ -136,14 +132,13 @@ namespace mvc2025TermProject.Controllers
             }
             else
             {
-                
                 ModelState.AddModelError("IngredientID", "This ingredient already exists in this recipe, please choose another.");
             }
 
             recipeIngredientVM.CurrentRecipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
-                .Include(r => r.Ingredients)
+                .Include(r => r.Ingredients!)
                 .ThenInclude(ri => ri.Ingredient)
                 .Where(recipe => recipe.ID == id)
                 .OrderByDescending(r => r.ID)
@@ -300,7 +295,5 @@ namespace mvc2025TermProject.Controllers
         {
             return _context.RecipeIngredients.Any(e =>  e.RecipeID == RecipeId && e.IngredientID == IngredientId);
         }
-
-
     }
 }
