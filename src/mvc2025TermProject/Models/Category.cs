@@ -1,25 +1,38 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace mvc2025TermProject.Models
 {
+    public enum CategoryStatus
+    {
+        Pending,
+        Approved,
+        ApprovedPendingChange
+    }
     public class Category
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int ID { get; set; }
 
-        [Required]
         [Display(Name = "Category Name")]
-        public string? CategoryName { get; set; }
+        public string? ApprovedCategoryName { get; set; }
+
+        [Display(Name = "(Pending) Category Name")]
+        public string? PendingCategoryName { get; set; }
 
         [Display(Name = "Description")]
-        public string? CategoryDescription { get; set; }
+        public string? ApprovedDescription { get; set; }
 
-        [Display(Name = "Is Approved?")]
-        public bool? IsApproved { get; set; } = false;
-
+        [Display(Name = "(Pending) Description")]
+        public string? PendingDescription { get; set; }
         public virtual ICollection<Recipe>? Recipes { get; set; }
+        public string? OwnerId { get; set; } // Foreign Key
+        public virtual IdentityUser? Owner { get; set; } // Navigation Property
 
+        [NotMapped]
+        [Display(Name = "Status")]
+        public CategoryStatus Status { get; set; } = CategoryStatus.Pending;
     }
 }

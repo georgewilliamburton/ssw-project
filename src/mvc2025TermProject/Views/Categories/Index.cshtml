@@ -9,17 +9,26 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+
+@if (TempData["CategoryMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["CategoryMessage"]</div>
+}
+
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.CategoryName)
+                @Html.DisplayNameFor(model => model.DisplayCategoryName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.CategoryDescription)
+                @Html.DisplayNameFor(model => model.DisplayDescription)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.IsApproved)
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Owner)
             </th>
             <th></th>
         </tr>
@@ -29,25 +38,33 @@
         {
             <tr>
                 <td>
-                    @Html.DisplayFor(modelItem => item.CategoryName)
+                    @Html.DisplayFor(modelItem => item.DisplayCategoryName)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.CategoryDescription)
+                    @Html.DisplayFor(modelItem => item.DisplayDescription)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.IsApproved)
-                </td>
-                <td>
-                    @if (@item.IsApproved == false)
+                    @if (item.Status == CategoryStatus.Approved)
                     {
-                        <a asp-action="Details" asp-route-id="@item.CategoryID">Details</a>
+                        <span class="badge bg-success">Approved</span>
+                    }
+                    else if (item.Status == CategoryStatus.ApprovedPendingChange)
+                    {
+                        <span class="badge bg-secondary">Approved (Pending Changes)</span>
                     }
                     else
                     {
-                        <a asp-action="Edit" asp-route-id="@item.CategoryID">Edit</a>
-                        <a asp-action="Details" asp-route-id="@item.CategoryID">Details</a>
-                        <a asp-action="Delete" asp-route-id="@item.CategoryID">Delete</a>
+                        <span class="badge bg-warning text-dark">Pending</span>
                     }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.OwnerID) 
+                    @* @item.OwnerID *@
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
                 </td>
             </tr>
         }

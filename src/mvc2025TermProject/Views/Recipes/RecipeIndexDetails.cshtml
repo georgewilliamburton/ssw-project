@@ -1,0 +1,129 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model mvc2025TermProject.Models.Recipe
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    ViewData["Title"] = $"{Model.RecipeName}";
+}
+
+<link href="/css/print.css" rel="stylesheet" media="print" />
+<div class="container mt-4">
+
+    <div>
+        <h4>@Html.DisplayFor(model => model.RecipeName)</h4>
+    </div>
+
+    <dl>
+        <dt class="col-sm-2">
+            @(Model.Category?.ApprovedCategoryName ?? Model.Category?.PendingCategoryName)
+        </dt>
+
+        <dt class="col-sm-12">
+            <img src="~/img/no-image-available.png"
+                 alt="Recipe Image"
+                 style="width:150px; height:auto;" />
+        </dt>
+
+        <dt class="col-sm-12 text-black-50">
+            @Html.DisplayFor(model => model.Owner!.UserName)
+        </dt>
+        <dt class="col-sm-12 text-black-50">
+            @Html.DisplayFor(model => model.CreationDate)
+        </dt>
+    </dl>
+
+    <dl class="row">
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Instructions)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Instructions)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Tips)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Tips)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Serving)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Serving)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PreparationTime)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PreparationTime)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.CookingTime)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CookingTime)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Temperature)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Temperature)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Ingredients)
+        </dt>
+        <dd class="col-sm-10">
+
+            <ul class="list-unstyled">
+                @foreach (var ingredients in Model.Ingredients!)
+                {
+                    <li>
+                        @(ingredients.Ingredient?.ApprovedIngredientName ?? ingredients.Ingredient?.PendingIngredientName), @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit)<br />
+                    </li>
+                }
+            </ul>
+        </dd>
+
+        @if (SignInManager.IsSignedIn(User))
+        {
+
+            @* if (true)
+            {
+
+            } *@
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Status)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Status)
+            </dd>
+        }
+    </dl>
+</div>
+
+<div class="links">
+    <div>
+        @if (SignInManager.IsSignedIn(User))
+        {
+
+
+        }
+        @if (@Model.Status == RecipeStatus.Public)
+        {
+            @* <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a> *@
+            <a asp-action="Share" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Share</a>
+            <a asp-action="Report" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Report</a>
+            @* <a asp-action="Print" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Print</a> *@
+        }
+        else
+        {
+            <a asp-action="Edit" asp-route-id="@Model.ID" class="text-black">Edit</a>
+            <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a>
+            <a asp-action="Delete" asp-route-id="@Model.ID" class="text-black">Delete</a>
+        }
+    </div>
+    <div>
+        <a asp-action="Index" class="text-decoration-none">Back to Recipes</a>
+    </div>
+</div>

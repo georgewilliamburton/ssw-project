@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
 namespace mvc2025TermProject.Models
 {
@@ -11,44 +12,93 @@ namespace mvc2025TermProject.Models
         [Required]
         [Display(Name = "Ingredient Type")]
         public string? IngredientType { get; set; }
-    }
 
-    public class IngredientDeleteViewModel
-    {
-    }
-
-    public class IngredientDetailsViewModel
-    {
+        [Display(Name = "Description")]
+        public string? Description { get; set; }
     }
 
     public class IngredientEditViewModel
     {
-        public int? IngredientID { get; set; }
+        public int ID { get; set; }
 
-        [Required]
         [Display(Name = "Ingredient Name")]
-        public string? IngredientName { get; set; }
+        public string? ApprovedIngredientName { get; set; }
 
-        [Required]
         [Display(Name = "Ingredient Type")]
-        public string? IngredientType { get; set; }
+        public string? ApprovedIngredientType { get; set; }
 
-        //[Display(Name = "Approval Status")]
-        //public bool? IsApproved { get; set; }
+        [Display(Name = "Description")]
+        public string? ApprovedDescription { get; set; }
+
+        [Display(Name = "(Pending) Ingredient Name")]
+        public string? PendingIngredientName { get; set; }
+
+        [Display(Name = "(Pending) Ingredient Type")]
+        public string? PendingIngredientType { get; set; }
+
+        [Display(Name = "(Pending) Description")]
+        public string? PendingDescription { get; set; }
+
+        [Display(Name = "Status")]
+        public IngredientStatus? Status { get; set; }
+        
+        [Display(Name = "Author")]
+        public string? OwnerName { get; set; }
+        public virtual IdentityUser? Owner { get; set; } // Navigation Property
+
     }
 
     public class IngredientIndexViewModel
     {
-        public int? IngredientID { get; set; }
+        public int ID { get; set; }
 
         [Display(Name = "Ingredient Name")]
-        public string? IngredientName { get; set; }
+        public string? DisplayIngredientName { get; set; }
 
         [Display(Name = "Ingredient Type")]
-        public string? IngredientType { get; set; }
+        public string? DisplayIngredientType { get; set; }
 
-        [Display(Name = "Is Approved?")]
-        public bool? IsApproved { get; set; }
+        [Display(Name = "Description")]
+        public string? DisplayDescription { get; set; }
+
+        [Display(Name = "Status")]
+        public IngredientStatus? Status { get; set; }
+
+        [Display(Name = "Author")]
+        public string? OwnerName { get; set; }
+        public virtual IdentityUser? Owner { get; set; } // Navigation Property
+
+    }
+
+    public class IngredientDetailsViewModel
+    {
+        public int ID { get; set; }
+
+        [Display(Name = "Ingredient Name")]
+        public string? ApprovedIngredientName { get; set; }
+
+        [Display(Name = "Ingredient Type")]
+        public string? ApprovedIngredientType { get; set; }
+
+        [Display(Name = "Description")]
+        public string? ApprovedDescription { get; set; }
+
+        [Display(Name = "(Pending) Ingredient Name")]
+        public string? PendingIngredientName { get; set; }
+
+        [Display(Name = "(Pending) Ingredient Type")]
+        public string? PendingIngredientType { get; set; }
+
+        [Display(Name = "(Pending) Description")]
+        public string? PendingDescription { get; set; }
+
+        [Display(Name = "Status")]
+        public IngredientStatus? Status { get; set; }
+
+        [Display(Name = "Author")]
+        public string? OwnerName { get; set; }
+        public virtual IdentityUser? Owner { get; set; } // Navigation Property
+
     }
 }
 

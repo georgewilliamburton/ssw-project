@@ -1,15 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.VisualBasic;
 using mvc2025TermProject.Data;
 using mvc2025TermProject.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using EmailServices;
+
 
 namespace mvc2025TermProject.Controllers
 {
@@ -18,36 +21,112 @@ namespace mvc2025TermProject.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly IEmailSender _emailSender;
 
 
-        public RecipesController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
+        public RecipesController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
         {
             _context = context;
             _userManager = userManager;
+            _emailSender = emailSender;
 
         }
 
         // GET: Recipes
         [HttpGet]
         [AllowAnonymous]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? sortOrder, string? filterCriteria, string? searchString, int? pageNumber)
         {
+            int pageSize = 3;
+
             var currentUserId = _userManager.GetUserId(User);
 
+            ViewData["CurrentUserId"] = currentUserId;
 
-                var recipes = await _context.Recipes
-                       .Include(r => r.Category)
-                       .Include(r => r.Owner)
-                       .Include(r => r.Ingredients)
-                           .ThenInclude(ri => ri.Ingredient)
-                       .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public))
-                       .ToListAsync();
+            var recipeList = _context.Recipes
+                   .Include(r => r.Category)
+                   .Include(r => r.Owner)
+                   .Include(r => r.Ingredients!)
+                       .ThenInclude(ri => ri.Ingredient)     
+                   .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public));
 
-                return View(recipes);
+            ViewData["RecipeOwnerId"] = "";
 
+            ViewData["Date"] = DateTime.Now.ToString("MMMM dd, yyyy");
 
-            
+            ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : null;
+            ViewData["DateSortParam"] = (sortOrder == "date") ? "date_desc" : "date";
+            ViewData["CategorySortParam"] = (sortOrder == "category") ? "category_desc" : "category";
+            ViewData["CurrentSort"] = sortOrder;
+            ViewData["SearchFilterParam"] = filterCriteria;
 
+            if (searchString != null)
+            {
+                pageNumber = 1;
+                
+            }
+            else
+            {
+                searchString = filterCriteria;
+                
+            }
+
+            if (!(String.IsNullOrEmpty(filterCriteria) || String.IsNullOrWhiteSpace(filterCriteria)))
+            {
+                recipeList = recipeList.Where(sl =>
+
+                    sl.RecipeName.Contains(filterCriteria) || 
+                    sl.Ingredients.Any(sli => 
+                        sli.Ingredient.ApprovedIngredientName.Contains(filterCriteria) ||
+                        sli.Ingredient.PendingIngredientName.Contains(filterCriteria))
+
+                );
+                pageSize = 5;
+
+            }
+
+            switch (sortOrder)
+            {
+                case "date":
+                    recipeList = recipeList.OrderBy(sl => sl.CreationDate);
+                    pageSize = 5;
+
+                    break;
+
+                case "date_desc":
+                    recipeList = recipeList.OrderByDescending(sl => sl.CreationDate);
+
+                    pageSize = 5;
+                    break;
+
+                case "name_desc":
+                    recipeList = recipeList.OrderByDescending(sl => sl.RecipeName);                    
+                    break;
+
+                case "category":
+
+                    recipeList = recipeList.OrderBy(sl => sl.Category.ApprovedCategoryName);
+                    pageSize = 5;
+                    break;
+
+                case "category_desc":
+                    recipeList = recipeList.OrderByDescending(sl => sl.Category.ApprovedCategoryName);
+                    pageSize = 5;
+
+                    break;
+
+                default:
+                    recipeList = recipeList.OrderBy(sl => sl.RecipeName);
+                    break;
+            }
+
+            if (pageNumber == null)
+            {
+                pageNumber = 1; 
+
+            }
+
+            return View(await PaginatedList<Recipe>.CreateAsync(recipeList, (int)pageNumber, pageSize));
         }
 
         // GET: Recipes/Details/5
@@ -63,6 +142,55 @@ namespace mvc2025TermProject.Controllers
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
+                .Include(r => r.Ingredients!)
+                .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (recipe == null)
+            {
+                return NotFound();
+            }
+
+            return View(recipe);
+        }
+
+        // GET: Recipe/RecipeIndexDetails/5
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> RecipeIndexDetails(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var recipe = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients!)
+                .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (recipe == null)
+            {
+                return NotFound();
+            }
+
+            return View(recipe);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> Print(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var recipe = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients!)
+                .ThenInclude(ri => ri.Ingredient)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (recipe == null)
             {
@@ -74,10 +202,25 @@ namespace mvc2025TermProject.Controllers
 
         // GET: Recipes/Create
         [HttpGet]
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName");
-            
+
+            var categories = await _context.Categories
+               .Include(c => c.Owner)
+               .Select(c => new CategoryIndexViewModel
+               {
+                   ID = c.ID,
+                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending Category)",
+                   DisplayDescription = CategoriesController.GetCategoryDescription(c),
+                   Status = CategoriesController.GetCategoryStatus(c),
+                   OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
+               })
+               .OrderBy(c => c.DisplayCategoryName)
+               .ToListAsync();
+
+            ViewData["CurrentDate"] = DateTime.Now.ToString("d");
+            ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
+
             return View();
         }
 
@@ -89,11 +232,25 @@ namespace mvc2025TermProject.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("RecipeName,CategoryID,Instructions,Tips,Servings,PrepTimeMinutes,CookingTime,Temperature")] RecipeCreateViewModel recipeVM)
         {
+            var categories = await _context.Categories
+               .Include(c => c.Owner)
+               .Select(c => new CategoryIndexViewModel
+               {
+                   ID = c.ID,
+                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending Category)",
+                   DisplayDescription = CategoriesController.GetCategoryDescription(c),
+                   Status = CategoriesController.GetCategoryStatus(c),
+                   OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
+               })
+               .OrderBy(c => c.DisplayCategoryName)
+               .ToListAsync();
+
             if (ModelState.IsValid)
             {
                 if (RecipeExists(recipeVM.RecipeName))
                 {
                     ModelState.AddModelError("RecipeName", $"The Recipe Name {recipeVM.RecipeName} already exists");
+                    ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
                     return View(recipeVM);
                 }
 
@@ -101,30 +258,33 @@ namespace mvc2025TermProject.Controllers
 
                 Recipe recipe = new Recipe
                 {
-                    RecipeName =        recipeVM.RecipeName,
-                    CategoryID =        recipeVM.CategoryID,
-                    Instructions =      recipeVM.Instructions,
-                    Tips =              recipeVM.Tips,
-                    Serving =           recipeVM.Servings,
-                    PreparationTime =   recipeVM.PrepTimeMinutes,
-                    CookingTime =       recipeVM.CookTimeMinutes,
-                    Temperature =       recipeVM.Temperature,
+                    RecipeName = recipeVM.RecipeName,
+                    CategoryID = recipeVM.CategoryID,
+                    Instructions = recipeVM.Instructions,
+                    Tips = recipeVM.Tips,
+                    Serving = recipeVM.Servings,
+                    PreparationTime = recipeVM.PrepTimeMinutes,
+                    CookingTime = recipeVM.CookTimeMinutes,
+                    Temperature = recipeVM.Temperature,
 
-                    OwnerId =           currentUserId,
-                    CreationDate =      DateTime.Today,
-                    Status =            RecipeStatus.Draft
+                    OwnerId = currentUserId,
+                    CreationDate = DateTime.Now,
+                    Status = RecipeStatus.Draft
                 };
 
-                
+                //var welcomeMessage =
+                //    new EmailMessage(new string[] { "admin@teamstarbright.ca" },
+                //    "New Recipe Created",
+                //    $"The following recipe has been created: {recipeVM.RecipeName}");
+
+                //_emailSender.SendEmail(welcomeMessage);
 
                 _context.Add(recipe);
                 await _context.SaveChangesAsync();
 
-                
-
-                return RedirectToAction("Create", "RecipeIngredients");
+                return RedirectToAction("Create", "RecipeIngredients", new { id = recipe.ID });
             }
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipeVM.CategoryID);
+            ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
             //ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "UserName", recipeVM.OwnerID);
             return View(recipeVM);
         }
@@ -138,14 +298,53 @@ namespace mvc2025TermProject.Controllers
                 return NotFound();
             }
 
-            var recipe = await _context.Recipes.FindAsync(id);
+            var currentUserId = _userManager.GetUserId(User);
+
+            var recipe = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients!)
+                .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(m => m.ID == id);
+
             if (recipe == null)
             {
                 return NotFound();
             }
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
-            //ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "Id", recipe.OwnerId);
-            return View(recipe);
+
+            var categories = await _context.Categories
+               .Include(c => c.Owner)
+               .Select(c => new CategoryIndexViewModel
+               {
+                   ID = c.ID,
+                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending Category)",
+                   DisplayDescription = CategoriesController.GetCategoryDescription(c),
+                   Status = CategoriesController.GetCategoryStatus(c),
+                   OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
+               })
+               .OrderBy(c => c.DisplayCategoryName)
+               .ToListAsync();
+
+            RecipeEditViewModel recipeEditVM = new RecipeEditViewModel
+            {
+                RecipeID = recipe.ID,
+                RecipeName = recipe.RecipeName,
+                CategoryID = recipe.CategoryID,
+                Instructions = recipe.Instructions,
+                Tips = recipe.Tips,
+                Serving = recipe.Serving,
+                PreparationTime = recipe.PreparationTime,
+                CookingTime = recipe.CookingTime,
+                Temperature = recipe.Temperature,
+                Ingredients = recipe.Ingredients,
+                OwnerID = currentUserId,
+                RecipeStatus = RecipeStatus.Draft
+
+            };
+
+            ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
+
+            return View(recipeEditVM);
         }
 
         // POST: Recipes/Edit/5
@@ -153,42 +352,88 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,RecipeName,CategoryID,Instructions,Tips,Serving,PreparationTime,CookingTime,Temperature")] Recipe recipe)
+        public async Task<IActionResult> Edit(int id, [Bind("RecipeID,RecipeName,CategoryID,Instructions,Tips,Serving,PreparationTime,CookingTime,Temperature, OwnerID, RecipeStatus")] RecipeEditViewModel recipeEditVM)
         {
-            if (id != recipe.ID)
+            if (!RecipeNameAndIDExists(recipeEditVM.RecipeName, recipeEditVM.RecipeID))
             {
-                return NotFound();
+
+                if (id != recipeEditVM.RecipeID)
+                {
+                    return NotFound();
+
+                }
+
+                var recipe = await _context.Recipes.FindAsync(id);
+
+                if (recipe == null)
+                {
+                    return NotFound();
+                }
+
+                if (ModelState.IsValid)
+                {
+                    try
+                    {
+                        var currentUserId = _userManager.GetUserId(User);
+
+                        recipe.RecipeName = recipeEditVM.RecipeName;
+                        recipe.CategoryID = recipeEditVM.CategoryID;
+                        recipe.Instructions = recipeEditVM.Instructions;
+                        recipe.Tips = recipeEditVM.Tips;
+                        recipe.Serving = recipeEditVM.Serving;
+                        recipe.PreparationTime = recipeEditVM.PreparationTime;
+                        recipe.CookingTime = recipeEditVM.CookingTime;
+                        recipe.Temperature = recipeEditVM.Temperature;
+                        recipe.OwnerId = currentUserId;
+                        recipe.Status = RecipeStatus.Draft;
+
+                        _context.Update(recipe);
+                        await _context.SaveChangesAsync();
+
+                    }
+                    catch (DbUpdateConcurrencyException)
+                    {
+                        if (!RecipeExists(recipe.ID))
+                        {
+                            return NotFound();
+                        }
+                        else
+                        {
+                            throw;
+                        }
+                    }
+                    return RedirectToAction("Details", "Recipes", new {recipe.ID});
+                }
+            }
+            else
+            {
+                ModelState.AddModelError("RecipeName", $"The Recipe Name {recipeEditVM.RecipeName} already exists");
             }
 
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    if (RecipeNameAndIDExists(recipe.RecipeName, recipe.ID))
-                    {
-                        ModelState.AddModelError("RecipeName", $"The Recipe Name {recipe.RecipeName} already exists");
-                        return View(recipe);
-                    }
+            var categories = await _context.Categories
+               .Include(c => c.Owner)
+               .Select(c => new CategoryIndexViewModel
+               {
+                   ID = c.ID,
+                   DisplayCategoryName = c.ApprovedCategoryName ?? c.PendingCategoryName + " (Pending Category)",
+                   DisplayDescription = CategoriesController.GetCategoryDescription(c),
+                   Status = CategoriesController.GetCategoryStatus(c),
+                   OwnerID = c.Owner != null ? c.Owner.UserName : "Unknown"
+               })
+               .OrderBy(c => c.DisplayCategoryName)
+               .ToListAsync();
 
-                    _context.Update(recipe);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!RecipeExists(recipe.ID))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["CategoryID"] = new SelectList(_context.Categories, "ID", "CategoryName", recipe.CategoryID);
-            //ViewData["OwnerId"] = new SelectList(_context.Users, "Id", "Id", recipe.OwnerId);
-            return View(recipe);
+            var ingredients = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients!)
+                .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(m => m.ID == id);
+
+            recipeEditVM.Ingredients = ingredients!.Ingredients;
+
+            ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName"); 
+            return View(recipeEditVM);
         }
 
         // GET: Recipes/Delete/5
@@ -240,6 +485,5 @@ namespace mvc2025TermProject.Controllers
         {
             return _context.Recipes.Any(e => e.RecipeName == recipeName && e.ID != recipeID);
         }
-
     }
 }

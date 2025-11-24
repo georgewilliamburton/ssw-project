@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using mvc2025TermProject.Data;
+using EmailServices;
 
 namespace mvc2025TermProject
 {
@@ -15,6 +16,14 @@ namespace mvc2025TermProject
                 builder.Configuration.GetConnectionString("DefaultConnection") ?? 
                 throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
+            var emailConfig = builder.Configuration
+                .GetSection("EmailConfiguration")
+                .Get<EmailConfiguration>();
+
+            builder.Services.AddSingleton(emailConfig);
+
+            builder.Services.AddScoped<IEmailSender, EmailSender>();
+
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
@@ -24,7 +33,7 @@ namespace mvc2025TermProject
                     options.SignIn.RequireConfirmedAccount = true;
 
                     options.Lockout.AllowedForNewUsers = true;
-                    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(365);
+                    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(365 * 1000);
                     options.Lockout.MaxFailedAccessAttempts = 3;
                 })
 

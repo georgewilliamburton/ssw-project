@@ -1,112 +1,134 @@
-﻿@model IEnumerable<mvc2025TermProject.Models.Recipe>
+﻿@using Microsoft.AspNetCore.Identity
+@model PaginatedList<mvc2025TermProject.Models.Recipe>
+@inject SignInManager<IdentityUser> SignInManager
 
 @{
-    ViewData["Title"] = "Recipe";
+    ViewData["Title"] = "World Famous Recipes";
 }
 
-<h1>@ViewData["Title"]</h1>
+<div class="position-fixed start-0 top-2 p-3 fw-bold">
+    <h4 class="text-center">@ViewData["Date"]</h4>
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <button class="btn btn-success btn-lg">
+            <a asp-action="Create" class="text-decoration-none fs-3 text-white">Create New Recipe</a>
+        </button>
+        <br />
+    }
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.RecipeName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Category)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Owner)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Instructions)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Tips)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Serving)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.PreparationTime)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CookingTime)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Temperature)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CreationDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Status)
-            </th>
-            <th>
-                @* @Html.DisplayNameFor(model => model.Image) *@
-                Image
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.RecipeName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Category.CategoryName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Owner.UserName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Instructions)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Tips)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Serving)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PreparationTime)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CookingTime)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Temperature)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CreationDate)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Status)
-            </td>
-                <td>
-                    <img src="~/img/no-image-available.png"
+    
+    <form asp-action="Index" method="get" class="pt-3">
+
+        <div class="form-actions no-color">
+
+            <p>
+                Search by Recipe or Ingredient <br />
+                <input type="text" name="filterCriteria" value="@ViewData["SearchFilterParam"]" />
+                <input type="submit" value="Search" class="btn btn-dark" />
+            </p>
+
+
+
+        </div>
+
+    </form>
+    Sort by:
+
+    <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParam"]"
+       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
+        Recipe |
+    </a>
+
+    <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParam"]"
+       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
+        Category |
+    </a>
+
+    <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParam"]"
+       asp-route-filterCriteria="@ViewData["SearchFilterParam"]" class="text-dark text-decoration-none">
+        Date
+    </a>
+
+  @*   <form asp-action="Index" method="get" class="pt-3">
+        <div class="form-actions no-color">
+            <p>
+                Search Recipe or Category <br />
+                <input type="text" name="filterCriteria" value="@ViewData["SearchFilterParam"]" />
+                <input type="submit" value="Search" class="btn btn-dark" />
+            </p>
+        </div>
+    </form> *@
+    <br />
+    <a asp-action="Index" class="text-dark p-1 fw-light">Clear filters</a>
+</div>
+
+
+<div class="bg-light p-4 rounded shadow-sm">
+    @foreach (var item in Model)
+    {
+        <div class="card mb-3 bg-secondary bg-opacity-25 border-0">
+            <div class="row g-0 align-items-center">
+                @* Image *@
+                <div class="col-md-3 col-lg-2 text-center">
+                    <img class="img-fluid rounded-start"
+                         src="~/img/no-image-available.png"
                          alt="Recipe Image"
                          style="width:150px; height:auto;" />
+                </div>
+                @* Detail *@
+                <div class="col-md-9 col-lg-10">
+                    <div class="card-body">
+                        <p class="mb-1"><strong>Author:</strong> @item.Owner?.UserName</p>
+                        <p class="mb-1"><strong>Title:</strong> @item.RecipeName</p>
+                        <p class="mb-1"><strong>Category:</strong> @(item.Category?.ApprovedCategoryName ?? item.Category?.PendingCategoryName + " (Pending Category)")</p>
+                        <p class="mb-1"><strong>Status:</strong> @item.Status</p>
+                        <p class="mb-1"><strong>Date</strong> @item.CreationDate</p>
 
-                </td>
-            <td>
-                    @if (@item.Status == RecipeStatus.Public)
-                    {
-                        <a asp-action="Details" asp-route-id="@item.ID">Details</a>
-                    }
-                    else
-                    {
-                        <a asp-action="Edit" asp-route-id="@item.ID">Edit</a>
-                        <a asp-action="Details" asp-route-id="@item.ID">Details</a>
-                        <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
-                    }
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+                        <div class="mt-2">
+                            @if (item.Status == RecipeStatus.Public)
+                            {
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">View</a>
+                                @* <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Share</a>
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Report</a>
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Print</a> *@
+                            }
+                            else
+                            {
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">View</a>
+                                <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger bg-white">Delete</a>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div>
+    @{
+
+        string prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+        string nextDisabled = !Model.HasNextPage ? "disabled" : "";
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-sm-2">
+            <a asp-action="Index"
+               asp-route-pageNumber="@(Model.PageIndex - 1)"
+               asp-route-sortOrder="@ViewData["CurrentSort"]"
+               asp-route-filterCriteria="@ViewData["SearchFilterParam"]"
+               class="btn btn-btndefault @prevDisabled">Previous</a>
+        </div>
+        <div class="col-sm-2">
+            <a asp-action="Index"
+               asp-route-pageNumber="@(Model.PageIndex + 1)"
+               asp-route-sortOrder="@ViewData["CurrentSort"]"
+               asp-route-filterCriteria="@ViewData["SearchFilterParam"]"
+               class="btn btn-btndefault @nextDisabled">Next</a>
+        </div>
+    </div>
+
+</div>

@@ -232,17 +232,24 @@ namespace mvc2025TermProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<string>("CategoryDescription")
+                    b.Property<string>("ApprovedCategoryName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("CategoryName")
-                        .IsRequired()
+                    b.Property<string>("ApprovedDescription")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool?>("IsApproved")
-                        .HasColumnType("bit");
+                    b.Property<string>("OwnerId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("PendingCategoryName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PendingDescription")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("OwnerId");
 
                     b.ToTable("CategoryList", (string)null);
                 });
@@ -255,18 +262,30 @@ namespace mvc2025TermProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
-                    b.Property<string>("IngredientName")
-                        .IsRequired()
+                    b.Property<string>("ApprovedDescription")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("IngredientType")
-                        .IsRequired()
+                    b.Property<string>("ApprovedIngredientName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool?>("IsApproved")
-                        .HasColumnType("bit");
+                    b.Property<string>("ApprovedIngredientType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OwnerId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("PendingDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PendingIngredientName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PendingIngredientType")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("OwnerId");
 
                     b.ToTable("IngredientList", (string)null);
                 });
@@ -288,8 +307,17 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<DateTime?>("CreationDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Equipment")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Instructions")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Links")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NutritionInformation")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("OwnerId")
@@ -323,6 +351,52 @@ namespace mvc2025TermProject.Data.Migrations
                     b.ToTable("RecipeList", (string)null);
                 });
 
+            modelBuilder.Entity("mvc2025TermProject.Models.RecipeImage", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("AltText")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("FileSize")
+                        .IsRequired()
+                        .HasColumnType("int");
+
+                    b.Property<string>("FileType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ImageStatus")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RecipeID")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UploadDateTime")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("RecipeID");
+
+                    b.ToTable("ImagesList", (string)null);
+                });
+
             modelBuilder.Entity("mvc2025TermProject.Models.RecipeIngredient", b =>
                 {
                     b.Property<int?>("RecipeID")
@@ -331,8 +405,9 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<int?>("IngredientID")
                         .HasColumnType("int");
 
-                    b.Property<int?>("Amount")
-                        .HasColumnType("int");
+                    b.Property<decimal?>("Amount")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<string>("Unit")
                         .HasColumnType("nvarchar(max)");
@@ -395,6 +470,24 @@ namespace mvc2025TermProject.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("mvc2025TermProject.Models.Category", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId");
+
+                    b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("mvc2025TermProject.Models.Ingredient", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId");
+
+                    b.Navigation("Owner");
+                });
+
             modelBuilder.Entity("mvc2025TermProject.Models.Recipe", b =>
                 {
                     b.HasOne("mvc2025TermProject.Models.Category", "Category")
@@ -409,6 +502,16 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Navigation("Category");
 
                     b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("mvc2025TermProject.Models.RecipeImage", b =>
+                {
+                    b.HasOne("mvc2025TermProject.Models.Recipe", "Recipe")
+                        .WithMany("Images")
+                        .HasForeignKey("RecipeID")
+                        .HasConstraintName("FK_RecipeImage_RecipeID");
+
+                    b.Navigation("Recipe");
                 });
 
             modelBuilder.Entity("mvc2025TermProject.Models.RecipeIngredient", b =>
@@ -444,6 +547,8 @@ namespace mvc2025TermProject.Data.Migrations
 
             modelBuilder.Entity("mvc2025TermProject.Models.Recipe", b =>
                 {
+                    b.Navigation("Images");
+
                     b.Navigation("Ingredients");
                 });
 #pragma warning restore 612, 618

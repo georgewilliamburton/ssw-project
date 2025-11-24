@@ -47,6 +47,15 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Temperature (F)")]
         public double? Temperature { get; set; }
 
+        [Display(Name = "Nutrition Information")]
+        public string? NutritionInformation {  get; set; }
+
+        [Display(Name = "Special Equipment")]
+        public string? Equipment { get; set; }
+
+        [Display(Name = "Links")]
+        public string? Links { get; set; }
+
         [Display(Name = "Created On")]
         [DataType(DataType.Date)]
         public DateTime? CreationDate { get; set; }
@@ -54,6 +63,8 @@ namespace mvc2025TermProject.Models
         public RecipeStatus? Status { get; set; } = RecipeStatus.Draft;
 
         public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
+
+        public virtual ICollection<RecipeImage>? Images { get; set; }
 
 
     }
