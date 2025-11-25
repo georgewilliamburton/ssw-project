@@ -9,6 +9,11 @@
 <link href="/css/print.css" rel="stylesheet" media="print" />
 <div class="container mt-4">
 
+    @if (TempData["Share"] != null)
+    {
+        <div class="alert alert-success">@TempData["Share"]</div>
+    }
+
     <div>
         <h4>@Html.DisplayFor(model => model.RecipeName)</h4>
     </div>
@@ -104,17 +109,11 @@
 
 <div class="links">
     <div>
-        @if (SignInManager.IsSignedIn(User))
-        {
-
-
-        }
         @if (@Model.Status == RecipeStatus.Public)
         {
-            @* <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a> *@
-            <a asp-action="Share" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Share</a>
-            <a asp-action="Report" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Report</a>
-            @* <a asp-action="Print" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Print</a> *@
+            <a asp-action="Share" asp-route-id="@Model.ID" class="btn btn-outline-primary">Share</a>
+            <a asp-action="Report" asp-route-id="@Model.ID" class="btn btn-outline-warning">Report</a>
+            <a asp-action="Print" asp-route-id="@Model.ID" class="btn btn-outline-secondary" target="_blank">Print</a>
         }
         else
         {
