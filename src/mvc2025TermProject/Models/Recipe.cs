@@ -28,7 +28,7 @@ namespace mvc2025TermProject.Models
         public virtual Category? Category { get; set; }
 
         public string? OwnerId { get; set; } // Foreign Key
-        public virtual IdentityUser? Owner { get; set; } // Navigation Property
+        public virtual ApplicationUser? Owner { get; set; } // Navigation Property
 
         [Required]
         public string? Instructions { get; set; }

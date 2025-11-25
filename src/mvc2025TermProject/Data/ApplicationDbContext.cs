@@ -4,7 +4,7 @@ using mvc2025TermProject.Models;
 
 namespace mvc2025TermProject.Data
 {
-    public class ApplicationDbContext : IdentityDbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public DbSet<Recipe> Recipes { get; set; }
 

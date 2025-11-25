@@ -14,7 +14,7 @@ namespace mvc2025TermProject.Models
         public int? CategoryID { get; set; }
 
         public string? OwnerID { get; set; }
-        public virtual IdentityUser? Owner { get; set; }
+        public virtual ApplicationUser? Owner { get; set; }
 
         [Required]
         [Display(Name = "Instructions")]
@@ -145,7 +145,7 @@ namespace mvc2025TermProject.Models
 //        [Display(Name = "Recipe Name")]
 //        public string? RecipeName { get; set; }
 
-//        public virtual IdentityUser? Owner { get; set; }
+//        public virtual ApplicationUser? Owner { get; set; }
 
 //        [Display(Name = "Category")]
 //        public string? CategoryName { get; set; }

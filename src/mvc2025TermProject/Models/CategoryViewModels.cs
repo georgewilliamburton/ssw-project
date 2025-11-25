@@ -37,7 +37,7 @@ namespace mvc2025TermProject.Models
         
         [Display(Name = "Author")]
         public string? OwnerID { get; set; }
-        public virtual IdentityUser? Owner { get; set; }
+        public virtual ApplicationUser? Owner { get; set; }
     }
 
     public class CategoryIndexViewModel
@@ -55,7 +55,7 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Author")]
         public string? OwnerID { get; set; }
-        public virtual IdentityUser? Owner { get; set; }
+        public virtual ApplicationUser? Owner { get; set; }
     }
 
     public class CategoryDeleteViewModel
@@ -83,7 +83,7 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Author")]
         public string? OwnerID { get; set; }
-        public virtual IdentityUser? Owner { get; set; }
+        public virtual ApplicationUser? Owner { get; set; }
     }
 }
 

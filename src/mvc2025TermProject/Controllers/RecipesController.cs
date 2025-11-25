@@ -20,11 +20,11 @@ namespace mvc2025TermProject.Controllers
     public class RecipesController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly IEmailSender _emailSender;
 
 
-        public RecipesController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
+        public RecipesController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IEmailSender emailSender)
         {
             _context = context;
             _userManager = userManager;
