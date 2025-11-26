@@ -8,10 +8,10 @@ namespace mvc2025TermProject.Controllers
     public class ReportController : Controller
     {
 
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly IEmailSender _emailSender;
 
-        public ReportController(UserManager<IdentityUser> userManager, IEmailSender emailSender)
+        public ReportController(UserManager<ApplicationUser> userManager, IEmailSender emailSender)
         {
             _userManager = userManager;
             _emailSender = emailSender;
