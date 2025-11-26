@@ -14,9 +14,9 @@ namespace mvc2025TermProject.Controllers
     public class RecipeIngredientsController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public RecipeIngredientsController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
+        public RecipeIngredientsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
             _userManager = userManager;

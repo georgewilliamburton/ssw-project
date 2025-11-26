@@ -20,11 +20,11 @@ namespace mvc2025TermProject.Controllers
     public class RecipesController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly IEmailSender _emailSender;
 
 
-        public RecipesController(ApplicationDbContext context, UserManager<IdentityUser> userManager, IEmailSender emailSender)
+        public RecipesController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IEmailSender emailSender)
         {
             _context = context;
             _userManager = userManager;
@@ -198,6 +198,83 @@ namespace mvc2025TermProject.Controllers
             }
 
             return View(recipe);
+        }
+
+        // GET: Recipes/Share
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> Share(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var recipe = await _context.Recipes
+                .Include(r => r.Owner)
+                .FirstOrDefaultAsync(r => r.ID == id);
+
+            if (recipe == null) return NotFound();
+
+            var vm = new RecipeShareViewModel
+            {
+                RecipeID = recipe.ID,
+                Subject = $"Check out this recipe: {recipe.RecipeName}",
+                Message = $"I thought you might like this recipe: " +
+                          $"{recipe.RecipeName}. View it here: " +
+                          $"{Url.Action("RecipeIndexDetails", "Recipes", new { id = recipe.ID })}"
+            };
+
+            var currentUserId = _userManager.GetUserId(User);
+            //if (recipe.Status != RecipeStatus.Public || recipe.Status != RecipeStatus.Unlisted)
+            if (recipe.Status != RecipeStatus.Public && recipe.OwnerId != currentUserId)
+            {
+                return Forbid();
+            }
+
+            return View(vm);
+        }
+
+        // POST: Recipes/Share
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // Ensure your bind string matches your ViewModel fields
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Share(RecipeShareViewModel shareVM)
+        {
+            var recipe = await _context.Recipes
+                .FirstOrDefaultAsync(r => r.ID == shareVM.RecipeID);
+
+            if (recipe == null)
+            {
+                return NotFound();
+            }
+
+            if (ModelState.IsValid)
+            {
+                var currentUserId = _userManager.GetUserId(User);
+                if (recipe.Status != RecipeStatus.Public && recipe.OwnerId != currentUserId)
+                {
+                    return Forbid();
+                }
+
+                var email = new string[] { shareVM.Email };
+                var subject = string.IsNullOrWhiteSpace(shareVM.Subject) ? $"Recipe: {recipe.RecipeName}" : shareVM.Subject;
+                //var message = string.IsNullOrEmpty(shareVM.Message) ? $"Recipe: {recipe.RecipeName}" : shareVM.Message;
+                var message = $"{(string.IsNullOrWhiteSpace(shareVM.Message) ? "A recipe has been shared with you." : shareVM.Message)}\n";
+                message += $"\nView the recipe: {Url.Action("RecipeIndexDetails", "Recipes", new { id = recipe.ID }, Request.Scheme)}";
+
+                var shareEmailMessage = new EmailMessage(email, subject, message);
+
+                _emailSender.SendEmail(shareEmailMessage);
+
+                TempData["Share"] = $"Recipe shared to {shareVM.Email}.";
+
+                return RedirectToAction("RecipeIndexDetails", "Recipes", new { id = recipe.ID });
+            }
+            return View(shareVM);
         }
 
         // GET: Recipes/Create

@@ -36,7 +36,7 @@ namespace mvc2025TermProject.Models
         public string? PendingDescription { get; set; }
         public virtual ICollection<RecipeIngredient>? Recipes { get; set; }
         public string? OwnerId { get; set; } // Foreign Key
-        public virtual IdentityUser? Owner { get; set; } // Navigation Property
+        public virtual ApplicationUser? Owner { get; set; } // Navigation Property
 
         [NotMapped]
         [Display(Name = "Status")]

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿    using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 
 namespace mvc2025TermProject.Models
@@ -44,7 +44,7 @@ namespace mvc2025TermProject.Models
         
         [Display(Name = "Author")]
         public string? OwnerName { get; set; }
-        public virtual IdentityUser? Owner { get; set; } // Navigation Property
+        public virtual ApplicationUser? Owner { get; set; } // Navigation Property
 
     }
 
@@ -66,7 +66,7 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Author")]
         public string? OwnerName { get; set; }
-        public virtual IdentityUser? Owner { get; set; } // Navigation Property
+        public virtual ApplicationUser? Owner { get; set; } // Navigation Property
 
     }
 
@@ -97,7 +97,7 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Author")]
         public string? OwnerName { get; set; }
-        public virtual IdentityUser? Owner { get; set; } // Navigation Property
+        public virtual ApplicationUser? Owner { get; set; } // Navigation Property
 
     }
 }

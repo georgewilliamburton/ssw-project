@@ -1,23 +1,34 @@
 ﻿body {
-    font-family: Garamond, 'Times New Roman', serif;
-    background: #fff;
-    color: #000;
+    font-family: "Times New Roman", serif;
+    background-color: white;
+    color: black;
     font-size: 1.2em;
+    margin: 30px;
+}
+
+h1, h2, h3 {
+    font-weight: bold;
 }
 
 img {
-    max-width: 200px;
+    max-width: 150px;
     height: auto;
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 20px;
 }
 
-
-header, footer,.links {
-    display: none;
+hr {
+    margin: 20px 0;
 }
 
+.section-title {
+    font-size: 20px;
+    margin-top: 25px;
+    text-decoration: underline;
+}
 
-h4 {
-    font-size: 2.5em;
+@media print {
+    a, button {
+        display: none;
+    }
 }
