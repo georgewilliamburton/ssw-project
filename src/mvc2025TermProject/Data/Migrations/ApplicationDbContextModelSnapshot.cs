@@ -412,6 +412,9 @@ namespace mvc2025TermProject.Data.Migrations
                     b.Property<int>("ImageStatus")
                         .HasColumnType("int");
 
+                    b.Property<string>("OwnerEmail")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("RecipeID")
                         .HasColumnType("int");
 

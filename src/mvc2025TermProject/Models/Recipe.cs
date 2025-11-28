@@ -38,10 +38,10 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Number of Serving")]
         public int? Serving { get; set; }
 
-        [Display(Name = "Preparation Time (minutes)")]
+        [Display(Name = "Preparation Time")]
         public int? PreparationTime { get; set; }
 
-        [Display(Name = "Cooking Time (minutes)")]
+        [Display(Name = "Cooking Time")]
         public int? CookingTime { get; set; }
 
         [Display(Name = "Temperature (F)")]
@@ -65,6 +65,58 @@ namespace mvc2025TermProject.Models
         public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
 
         public virtual ICollection<RecipeImage>? Images { get; set; }
+
+        [NotMapped]
+        public string? PrepTimeHoursMins
+        {
+            get
+            {
+                if (!PreparationTime.HasValue)
+                {
+                    return string.Empty;
+                }
+                int hours = PreparationTime.Value / 60;
+                int mins = PreparationTime.Value % 60;
+                if (hours == 0)
+                {
+                    return $"{mins} min";
+                }
+                else if (mins == 0)
+                {
+                    return $"{hours} hr";
+                }
+                else
+                {
+                    return $"{hours} hr {mins} min";
+                }
+            }
+        }
+
+        [NotMapped]
+        public string? CookTimeHoursMins
+        {
+            get
+            {
+                if (!CookingTime.HasValue)
+                {
+                    return string.Empty;
+                }
+                int hours = CookingTime.Value / 60;
+                int mins = CookingTime.Value % 60;
+                if (hours == 0)
+                {
+                    return $"{mins} min";
+                }
+                else if (mins == 0)
+                {
+                    return $"{hours} hr";
+                }
+                else
+                {
+                    return $"{hours} hr {mins} min";
+                }
+            }
+        }
 
 
     }

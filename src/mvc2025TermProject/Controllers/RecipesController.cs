@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using EmailServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,9 +10,9 @@ using mvc2025TermProject.Data;
 using mvc2025TermProject.Models;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Threading.Tasks;
-using EmailServices;
 
 
 namespace mvc2025TermProject.Controllers
@@ -22,14 +23,15 @@ namespace mvc2025TermProject.Controllers
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IEmailSender _emailSender;
+        private IWebHostEnvironment _environment;
 
 
-        public RecipesController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IEmailSender emailSender)
+        public RecipesController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, IEmailSender emailSender, IWebHostEnvironment environment)
         {
             _context = context;
             _userManager = userManager;
             _emailSender = emailSender;
-
+            _environment = environment;
         }
 
         // GET: Recipes
@@ -131,12 +133,138 @@ namespace mvc2025TermProject.Controllers
 
         // GET: Recipes/Details/5
         [HttpGet]
-        [AllowAnonymous]
+        [Authorize]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
             {
                 return NotFound();
+            }
+
+            var recipe = await _context.Recipes
+                .Include(r => r.Category)
+                .Include(r => r.Owner)
+                .Include(r => r.Ingredients!)
+                .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            
+
+            if (recipe == null)
+            {
+                return NotFound();
+            }
+
+            var currentUserId = _userManager.GetUserId(User);
+            if (currentUserId != recipe.OwnerId)
+            {
+                return RedirectToAction("RecipeIndexDetails", "Recipes", new { id = recipe.ID });
+            }
+
+            return View(recipe);
+        }
+
+        // POST: Recipes/Details/5 - IMAGAES
+        [HttpPost]
+        [Authorize]
+        public async Task<IActionResult> Details(int? id, IFormFile? postedFile)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }            
+
+            const int fileSizeLimit = 2097152;
+            string path = "";
+            string type = "";
+            bool validFile = false;
+            var currentUserId = _userManager.GetUserId(User);
+            var currentUserEmail = _userManager.GetUserName(User);
+            int uploadedFileAmount = _context.RecipeImages.Where(i => i.RecipeID == id && i.OwnerEmail == currentUserId).Count();
+            
+            if (postedFile != null)
+            {
+                if (uploadedFileAmount < 7)                {
+
+                    if (postedFile.Length <= fileSizeLimit)
+                    {
+                        string fileType = postedFile.ContentType;
+
+
+                        switch (fileType)
+                        {
+                            case "image/jpeg":
+                                validFile = true;
+                                type = "jpg";
+                                break;
+
+                            case "image/gif":
+                                validFile = true;
+                                type = "gif";
+                                break;
+
+                            case "image/png":
+                                validFile = true;
+                                type = "png";
+                                break;
+
+                            default:
+                                ViewBag.Warn = $"Unsupported filetype";
+                                break;
+                        }
+
+                        if (validFile)
+                        {
+                            path = Path.Combine(this._environment.WebRootPath, "Uploads/TempFiles");
+                            if (!Directory.Exists(path))
+                            {
+                                Directory.CreateDirectory(path);
+                            }
+
+                            string fileName = Path.GetFileName(postedFile.FileName);
+
+                            using (FileStream stream = new FileStream(Path.Combine(path, fileName), FileMode.Create))
+                            {
+                                postedFile.CopyTo(stream);
+
+                                ViewBag.Message += string.Format("{0} uploaded successfully.", fileName);
+                            }
+                        }
+
+
+                    }
+                    else
+                    {
+                        ViewBag.Warn = $"File exceeds maximum upload size of {fileSizeLimit / 1000000} MB";
+                    }
+                }
+                else
+                {
+                    ViewBag.Warn = $"File upload maximum reached";
+                }
+            }
+            else
+            {
+                ViewBag.Warn = $"Please choose a file";
+            }           
+
+            if (postedFile != null && validFile)
+            {
+                var imageData = new RecipeImage
+                {
+                    FileName = postedFile.FileName,
+                    FilePath = path,
+                    FileType = postedFile.ContentType,
+                    FileSize = (int)postedFile.Length,
+                    Description = $"A {type} file, {(int)postedFile.Length} KB, uploaded on {DateTime.Now} by user {currentUserId} associated with Recipe ID {id}.",
+                    AltText = "Placeholder",
+                    RecipeID = id,
+                    UploadDateTime = DateTime.Now,
+                    ImageStatus = ImageStatus.Pending,
+                    OwnerEmail = currentUserEmail
+                };
+
+                _context.Add(imageData);
+                await _context.SaveChangesAsync();
             }
 
             var recipe = await _context.Recipes
@@ -169,6 +297,8 @@ namespace mvc2025TermProject.Controllers
                 .Include(r => r.Ingredients!)
                 .ThenInclude(ri => ri.Ingredient)
                 .FirstOrDefaultAsync(m => m.ID == id);
+
+
             if (recipe == null)
             {
                 return NotFound();
@@ -176,7 +306,7 @@ namespace mvc2025TermProject.Controllers
 
             return View(recipe);
         }
-
+        // GET: Recipes/Print
         [HttpGet]
         [AllowAnonymous]
         public async Task<IActionResult> Print(int? id)
@@ -280,7 +410,7 @@ namespace mvc2025TermProject.Controllers
         // GET: Recipes/Create
         [HttpGet]
         public IActionResult Create()
-        {
+        {         
             RecipeAddEditViewModel recipeAddEditVM = new RecipeAddEditViewModel
             {
                 IngredientList =
@@ -294,8 +424,16 @@ namespace mvc2025TermProject.Controllers
                     }
                     )
                     .OrderBy(i => i.IngredientName)
-                    .ToList()
+                    .ToList(),
+                
             };
+
+            //ViewData["CurrentFilter"] = searchString;
+            //if (!String.IsNullOrEmpty(searchString))
+            //{
+            //    recipeAddEditVM.IngredientList = recipeAddEditVM.IngredientList.Where(sl =>
+            //        sl.IngredientName.Contains(searchString)).ToList();
+            //}
 
             var categories = _context.Categories
                .Include(c => c.Owner)

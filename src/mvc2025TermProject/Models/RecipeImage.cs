@@ -40,7 +40,9 @@ namespace mvc2025TermProject.Models
         public DateTime? UploadDateTime { get; set; }
 
         [Display(Name = "Status")]
-        public ImageStatus ImageStatus { get; set; } = ImageStatus.Pending;
+        public ImageStatus ImageStatus { get; set; }
+
+        public string? OwnerEmail { get; set; }
 
     }
 }

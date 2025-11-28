@@ -11,7 +11,21 @@
 }
 <div class="position-fixed start-0 top-2 p-5 fw-bold">
     <h4 class="text-center">@ViewData["CurrentDate"]</h4>
+
+    @* <form asp-action="Create" method="get" class="position-fixed start-0 p-3">
+
+        <div class="form-actions">
+            <p>
+                Search Ingredients: <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" />
+                <input type="submit" value="Search" class="btn btn-outline-primary" /><br />
+                <a asp-action="Create" class="text-decoration-none">Back to Full List</a>
+            </p>
+        </div>
+    </form> *@
 </div>
+
+
+
 
 <p class="fs-6 fw-bold">Add your Recipe details below</p>
 

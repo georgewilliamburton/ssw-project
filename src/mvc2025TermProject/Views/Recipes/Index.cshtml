@@ -85,18 +85,19 @@
                         <p class="mb-1"><strong>Date</strong> @item.CreationDate</p>
 
                         <div class="mt-2">
-                            @if (item.Status == RecipeStatus.Public)
+                            @if (item.OwnerId == ViewData["CurrentUserId"]?.ToString()  )
                             {
                                 <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">View</a>
-                                @* <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Share</a>
-                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Report</a>
-                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Print</a> *@
+                                <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">Edit</a>
+                                <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">Upload Image</a>
+                                <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger bg-white">Delete</a>
                             }
                             else
                             {
                                 <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">View</a>
-                                <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">Edit</a>
-                                <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger bg-white">Delete</a>
+                                @* <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Share</a>
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Report</a>
+                                <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Print</a> *@                                
                             }
 
                         </div>
