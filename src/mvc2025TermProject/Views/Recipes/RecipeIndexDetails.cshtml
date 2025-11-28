@@ -30,9 +30,28 @@
         </dt>
 
         <dt class="col-sm-12">
-            <img src="~/img/no-image-available.png"
-                 alt="Recipe Image"
-                 style="width:150px; height:auto;" />
+
+            @if (Model.Images != null && Model.Images.Any())
+            {
+                foreach (var image in Model.Images.Where(i => i.IsMainImage == true))
+                {
+                    if (image.ImageStatus.ToString() == "Approved")
+                    {
+                        <img src="@image.FilePath" alt="@image.AltText" style="width:150px; height:auto;" />
+                    }
+                    else if (image.ImageStatus.ToString() == "Pending")
+                    {
+                        <img src="~/img/no-image-available.png" alt="Pending Recipe Image" style="width:150px; height:auto;" />
+                    }
+                    else
+                    {
+                        <img src="~/img/image-rejected.png" alt="Rejected Recipe Image" style="width:150px; height:auto;" />
+                    }
+                }
+
+            }
+
+            
         </dt>
 
         <dt class="col-sm-12 text-black-50">

@@ -70,10 +70,34 @@
             <div class="row g-0 align-items-center">
                 @* Image *@
                 <div class="col-md-3 col-lg-2 text-center">
-                    <img class="img-fluid rounded-start"
-                         src="~/img/no-image-available.png"
-                         alt="Recipe Image"
-                         style="width:150px; height:auto;" />
+                    @if (item.Images != null && item.Images.Any())
+                    {
+                        @foreach (var image in item.Images.Where(i => i.IsMainImage == true))
+                        {
+                            if (image.ImageStatus.ToString() == "Approved")
+                            {
+                                <img class="img-fluid rounded-start"
+                                src="@image.FilePath"
+                                alt="@image.AltText"
+                                style="width:150px; height:auto;" />
+                            }
+                            else if (image.ImageStatus.ToString() == "Pending")
+                            {
+                                <img class="img-fluid rounded-start"
+                                     src="~/img/no-image-available.png"
+                                     alt="Recipe Image"
+                                     style="width:150px; height:auto;" />
+                            }
+                            else
+                            {
+                                <img class="img-fluid rounded-start"
+                                     src="~/img/image-rejected.png"
+                                     alt="Recipe Image"
+                                     style="width:150px; height:auto;" />
+                            }
+
+                        }
+                    }
                 </div>
                 @* Detail *@
                 <div class="col-md-9 col-lg-10">

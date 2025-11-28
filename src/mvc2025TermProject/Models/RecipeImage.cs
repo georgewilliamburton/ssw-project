@@ -44,5 +44,6 @@ namespace mvc2025TermProject.Models
 
         public string? OwnerEmail { get; set; }
 
+        public bool? IsMainImage { get; set; }
     }
 }

@@ -48,8 +48,9 @@ namespace mvc2025TermProject.Controllers
             var recipeList = _context.Recipes
                    .Include(r => r.Category)
                    .Include(r => r.Owner)
+                   .Include(r => r.Images)
                    .Include(r => r.Ingredients!)
-                       .ThenInclude(ri => ri.Ingredient)     
+                       .ThenInclude(ri => ri.Ingredient)
                    .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public));
 
             ViewData["RecipeOwnerId"] = "";
@@ -65,20 +66,20 @@ namespace mvc2025TermProject.Controllers
             if (searchString != null)
             {
                 pageNumber = 1;
-                
+
             }
             else
             {
                 searchString = filterCriteria;
-                
+
             }
 
             if (!(String.IsNullOrEmpty(filterCriteria) || String.IsNullOrWhiteSpace(filterCriteria)))
             {
                 recipeList = recipeList.Where(sl =>
 
-                    sl.RecipeName.Contains(filterCriteria) || 
-                    sl.Ingredients.Any(sli => 
+                    sl.RecipeName.Contains(filterCriteria) ||
+                    sl.Ingredients.Any(sli =>
                         sli.Ingredient.ApprovedIngredientName.Contains(filterCriteria) ||
                         sli.Ingredient.PendingIngredientName.Contains(filterCriteria))
 
@@ -102,7 +103,7 @@ namespace mvc2025TermProject.Controllers
                     break;
 
                 case "name_desc":
-                    recipeList = recipeList.OrderByDescending(sl => sl.RecipeName);                    
+                    recipeList = recipeList.OrderByDescending(sl => sl.RecipeName);
                     break;
 
                 case "category":
@@ -124,7 +125,7 @@ namespace mvc2025TermProject.Controllers
 
             if (pageNumber == null)
             {
-                pageNumber = 1; 
+                pageNumber = 1;
 
             }
 
@@ -146,8 +147,9 @@ namespace mvc2025TermProject.Controllers
                 .Include(r => r.Owner)
                 .Include(r => r.Ingredients!)
                 .ThenInclude(ri => ri.Ingredient)
+                .Include(i => i.Images)
                 .FirstOrDefaultAsync(m => m.ID == id);
-            
+
 
             if (recipe == null)
             {
@@ -166,24 +168,23 @@ namespace mvc2025TermProject.Controllers
         // POST: Recipes/Details/5 - IMAGAES
         [HttpPost]
         [Authorize]
-        public async Task<IActionResult> Details(int? id, IFormFile? postedFile)
+        public async Task<IActionResult> Details(int? id, IFormFile? postedFile, string? altText, bool setAsMain)
         {
             if (id == null)
             {
                 return NotFound();
-            }            
+            }
 
             const int fileSizeLimit = 2097152;
-            string path = "";
             string type = "";
             bool validFile = false;
-            var currentUserId = _userManager.GetUserId(User);
             var currentUserEmail = _userManager.GetUserName(User);
-            int uploadedFileAmount = _context.RecipeImages.Where(i => i.RecipeID == id && i.OwnerEmail == currentUserId).Count();
-            
+            int uploadedFileAmount = _context.RecipeImages.Where(i => i.RecipeID == id && i.OwnerEmail == currentUserEmail).Count();
+
             if (postedFile != null)
             {
-                if (uploadedFileAmount < 7)                {
+                if (uploadedFileAmount < 7)
+                {
 
                     if (postedFile.Length <= fileSizeLimit)
                     {
@@ -214,7 +215,7 @@ namespace mvc2025TermProject.Controllers
 
                         if (validFile)
                         {
-                            path = Path.Combine(this._environment.WebRootPath, "Uploads/TempFiles");
+                            string path = Path.Combine(this._environment.WebRootPath, "Uploads/TempFiles");
                             if (!Directory.Exists(path))
                             {
                                 Directory.CreateDirectory(path);
@@ -226,11 +227,9 @@ namespace mvc2025TermProject.Controllers
                             {
                                 postedFile.CopyTo(stream);
 
-                                ViewBag.Message += string.Format("{0} uploaded successfully.", fileName);
+                                ViewBag.Message = $"{uploadedFileAmount + 1}/7 images uploaded successfully.";
                             }
                         }
-
-
                     }
                     else
                     {
@@ -245,22 +244,35 @@ namespace mvc2025TermProject.Controllers
             else
             {
                 ViewBag.Warn = $"Please choose a file";
-            }           
+            }
 
             if (postedFile != null && validFile)
             {
+                if (setAsMain)
+                {
+                    var existingMain = await _context.RecipeImages
+                        .Where(img => img.RecipeID == id && img.IsMainImage == true)
+                        .ToListAsync();
+
+                    foreach (var img in existingMain)
+                    {
+                        img.IsMainImage = false;
+                    }
+                }
+
                 var imageData = new RecipeImage
                 {
                     FileName = postedFile.FileName,
-                    FilePath = path,
+                    FilePath = $"/Uploads/TempFiles/{postedFile.FileName}",
                     FileType = postedFile.ContentType,
                     FileSize = (int)postedFile.Length,
-                    Description = $"A {type} file, {(int)postedFile.Length} KB, uploaded on {DateTime.Now} by user {currentUserId} associated with Recipe ID {id}.",
-                    AltText = "Placeholder",
+                    Description = $"A {type} file, {(int)postedFile.Length} KB, uploaded on {DateTime.Now} by user {currentUserEmail} associated with Recipe ID {id}.",
+                    AltText = altText,
                     RecipeID = id,
                     UploadDateTime = DateTime.Now,
                     ImageStatus = ImageStatus.Pending,
-                    OwnerEmail = currentUserEmail
+                    OwnerEmail = currentUserEmail,
+                    IsMainImage = setAsMain
                 };
 
                 _context.Add(imageData);
@@ -272,7 +284,9 @@ namespace mvc2025TermProject.Controllers
                 .Include(r => r.Owner)
                 .Include(r => r.Ingredients!)
                 .ThenInclude(ri => ri.Ingredient)
+                .Include(i => i.Images)
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (recipe == null)
             {
                 return NotFound();
@@ -294,6 +308,7 @@ namespace mvc2025TermProject.Controllers
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
+                .Include(r => r.Images)
                 .Include(r => r.Ingredients!)
                 .ThenInclude(ri => ri.Ingredient)
                 .FirstOrDefaultAsync(m => m.ID == id);
@@ -319,6 +334,7 @@ namespace mvc2025TermProject.Controllers
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
+                .Include (r => r.Images)
                 .Include(r => r.Ingredients!)
                 .ThenInclude(ri => ri.Ingredient)
                 .FirstOrDefaultAsync(m => m.ID == id);
@@ -410,7 +426,7 @@ namespace mvc2025TermProject.Controllers
         // GET: Recipes/Create
         [HttpGet]
         public IActionResult Create()
-        {         
+        {
             RecipeAddEditViewModel recipeAddEditVM = new RecipeAddEditViewModel
             {
                 IngredientList =
@@ -425,7 +441,7 @@ namespace mvc2025TermProject.Controllers
                     )
                     .OrderBy(i => i.IngredientName)
                     .ToList(),
-                
+
             };
 
             //ViewData["CurrentFilter"] = searchString;
@@ -579,7 +595,7 @@ namespace mvc2025TermProject.Controllers
                         break;
                     }
                 }
-                
+
                 recipeAddEditVM.IngredientList.Add(ingredientSelectionVM);
             }
 
@@ -754,6 +770,7 @@ namespace mvc2025TermProject.Controllers
             var recipe = await _context.Recipes
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
+                .Include(i => i.Images)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (recipe == null)
             {
