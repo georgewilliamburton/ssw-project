@@ -56,9 +56,29 @@ namespace mvc2025TermProject.Areas.Identity.Pages.Account.Manage
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
+
+            [Display(Name = "First Name")]
+            public string FirstName { get; set; }
+
+            [Display(Name = "Middle Name")]
+            public string MiddleName { get; set; }
+
+            [Display(Name = "Last Name")]
+            public string LastName { get; set; }
+
+            [DataType(DataType.Date)]
+            [Display(Name = "Date of Birth")]
+            public DateTime? DateOfBirth { get; set; }
+
             [Phone]
             [Display(Name = "Phone number")]
             public string PhoneNumber { get; set; }
+
+            [Display(Name = "Street Address")]
+            public string StreetAddress { get; set; }
+
+            [Display(Name = "Municipality")]
+            public string Municipality { get; set; }
         }
 
         private async Task LoadAsync(ApplicationUser user)
@@ -66,11 +86,25 @@ namespace mvc2025TermProject.Areas.Identity.Pages.Account.Manage
             var userName = await _userManager.GetUserNameAsync(user);
             var phoneNumber = await _userManager.GetPhoneNumberAsync(user);
 
+            var firstName = user.FirstName;
+            var middleName = user.MiddleName;
+            var lastName = user.LastName;
+            var streetAddress = user.StreetAddress;
+            var municipality = user.Municipality;
+            var dob = user.DateOfBirth;
+
             Username = userName;
 
             Input = new InputModel
             {
-                PhoneNumber = phoneNumber
+                FirstName = firstName,
+                MiddleName = middleName,
+                LastName = lastName,
+                DateOfBirth = dob,
+                PhoneNumber = phoneNumber,
+                StreetAddress = streetAddress,
+                Municipality = municipality
+
             };
         }
 

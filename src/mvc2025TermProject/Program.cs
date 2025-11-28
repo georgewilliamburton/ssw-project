@@ -3,12 +3,13 @@ using Microsoft.EntityFrameworkCore;
 using mvc2025TermProject.Data;
 using EmailServices;
 using mvc2025TermProject.Models;
+using System.Threading.Tasks;
 
 namespace mvc2025TermProject
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -37,13 +38,32 @@ namespace mvc2025TermProject
                     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromDays(365 * 1000);
                     options.Lockout.MaxFailedAccessAttempts = 3;
                 })
-
                 .AddRoles<IdentityRole>()
-
                 .AddEntityFrameworkStores<ApplicationDbContext>();
+
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
+
+            using(var scope = app.Services.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+                var loggerFactory = services.GetRequiredService<ILoggerFactory>();
+
+                try
+                {
+                    var dbContent = services.GetRequiredService<ApplicationDbContext>();
+                    var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
+                    var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+
+                    await ContextSeed.SeedRolesAsync(userManager, roleManager);
+                }
+                catch (Exception ex)
+                {
+                    var logger = loggerFactory.CreateLogger<Program>();
+                    logger.LogError(ex, $"An error occurred seeding the DB");
+                }
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
