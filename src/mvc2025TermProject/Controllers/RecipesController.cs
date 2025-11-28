@@ -227,7 +227,7 @@ namespace mvc2025TermProject.Controllers
                             {
                                 postedFile.CopyTo(stream);
 
-                                ViewBag.Message = $"{uploadedFileAmount + 1}/7 images uploaded successfully.";
+                                ViewBag.Message += $"{uploadedFileAmount + 1}/7 images uploaded successfully.";
                             }
                         }
                     }
@@ -258,6 +258,8 @@ namespace mvc2025TermProject.Controllers
                     {
                         img.IsMainImage = false;
                     }
+                    ViewBag.Warn = "Recipe Profile Picture Has Been Changed Pending Approval\n";
+                    
                 }
 
                 var imageData = new RecipeImage
