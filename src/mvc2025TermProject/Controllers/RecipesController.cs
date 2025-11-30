@@ -35,13 +35,22 @@ namespace mvc2025TermProject.Controllers
         // GET: Recipes
         [HttpGet]
         [AllowAnonymous]
-        public async Task<IActionResult> Index(string? sortOrder, string? filterCriteria, string? searchString, int? pageNumber)
+        public async Task<IActionResult> Index(string? sortOrder, string? dateFilter, string? searchString, int? categoryId, int? pageNumber)
         {
-            int pageSize = 3;
+            int pageSize = categoryId.HasValue ? 10 : 5;
 
             var currentUserId = _userManager.GetUserId(User);
 
             ViewData["CurrentUserId"] = currentUserId;
+
+            ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : null;
+            ViewData["DateSortParam"] = (sortOrder == "date") ? "date_desc" : "date";
+            ViewData["CategorySortParam"] = (sortOrder == "category") ? "category_desc" : "category";
+            ViewData["CurrentSort"] = sortOrder;
+
+            ViewData["CurrentSearch"] = searchString;
+            ViewData["CurrentCategory"] = categoryId;
+            ViewData["CurrentDateFilter"] = dateFilter;
 
             var recipeList = _context.Recipes
                    .Include(r => r.Category)
@@ -50,53 +59,46 @@ namespace mvc2025TermProject.Controllers
                        .ThenInclude(ri => ri.Ingredient)     
                    .Where(r => (r.OwnerId == currentUserId || r.Status == RecipeStatus.Public));
 
-            ViewData["RecipeOwnerId"] = "";
-
             ViewData["Date"] = DateTime.Now.ToString("MMMM dd, yyyy");
 
-            ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : null;
-            ViewData["DateSortParam"] = (sortOrder == "date") ? "date_desc" : "date";
-            ViewData["CategorySortParam"] = (sortOrder == "category") ? "category_desc" : "category";
-            ViewData["CurrentSort"] = sortOrder;
-            ViewData["SearchFilterParam"] = filterCriteria;
+            // Keyword search: match recipe name OR ingredient approved name
 
-            if (searchString != null)
-            {
-                pageNumber = 1;
-                
-            }
-            else
-            {
-                searchString = filterCriteria;
-                
-            }
-
-            if (!(String.IsNullOrEmpty(filterCriteria) || String.IsNullOrWhiteSpace(filterCriteria)))
+            if (!(String.IsNullOrEmpty(searchString) || String.IsNullOrWhiteSpace(searchString)))
             {
                 recipeList = recipeList.Where(sl =>
 
-                    sl.RecipeName.Contains(filterCriteria) || 
-                    sl.Ingredients.Any(sli => 
-                        sli.Ingredient.ApprovedIngredientName.Contains(filterCriteria) ||
-                        sli.Ingredient.PendingIngredientName.Contains(filterCriteria))
-
+                    sl.RecipeName!.Contains(searchString) || 
+                    sl.Ingredients!.Any(sli =>
+                        sli.Ingredient != null &&
+                        sli.Ingredient!.ApprovedIngredientName!.Contains(searchString))
                 );
-                pageSize = 5;
+            }
 
+            // Category Filter
+            if (categoryId.HasValue)
+            {
+                    recipeList = recipeList.Where(r => 
+                        r.CategoryID == categoryId.Value);
+            }
+
+            // Date filter: exact day
+            if (!String.IsNullOrWhiteSpace(dateFilter))
+            {
+                if(DateTime.TryParse(dateFilter, out var parsedDate))
+                {
+                    var dateOnly = parsedDate.Date;
+                    recipeList = recipeList.Where(r => r.CreationDate == dateOnly);
+                }
             }
 
             switch (sortOrder)
             {
                 case "date":
                     recipeList = recipeList.OrderBy(sl => sl.CreationDate);
-                    pageSize = 5;
-
                     break;
 
                 case "date_desc":
                     recipeList = recipeList.OrderByDescending(sl => sl.CreationDate);
-
-                    pageSize = 5;
                     break;
 
                 case "name_desc":
@@ -105,20 +107,29 @@ namespace mvc2025TermProject.Controllers
 
                 case "category":
 
-                    recipeList = recipeList.OrderBy(sl => sl.Category.ApprovedCategoryName);
-                    pageSize = 5;
+                    recipeList = recipeList.OrderBy(sl => sl.Category!.ApprovedCategoryName);
                     break;
 
                 case "category_desc":
-                    recipeList = recipeList.OrderByDescending(sl => sl.Category.ApprovedCategoryName);
-                    pageSize = 5;
-
+                    recipeList = recipeList.OrderByDescending(sl => sl.Category!.ApprovedCategoryName);
                     break;
 
                 default:
                     recipeList = recipeList.OrderBy(sl => sl.RecipeName);
                     break;
             }
+
+            var categories = await _context.Categories
+                .Where(c => c.ApprovedCategoryName != null)
+                .Select(c => new
+                {
+                    c.ID,
+                    DisplayName = c.ApprovedCategoryName
+                })
+                .OrderBy(c => c.DisplayName)
+                .ToListAsync();
+
+            ViewData["Categories"] = new SelectList(categories, "ID", "DisplayName", categoryId);
 
             if (pageNumber == null)
             {
