@@ -15,7 +15,7 @@
 <body>
         <h1>@Model.RecipeName</h1>
         <p><strong>Category:</strong> @(Model.Category?.ApprovedCategoryName ?? Model.Category?.PendingCategoryName)</p>
-        <p><strong>Created By:</strong> @Model.Owner?.UserName</p>
+        <p><strong>Created By:</strong> @(Model.Owner?.FirstName + " " + Model.Owner?.LastName)</p>
         <p><strong>Created On:</strong> @Model.CreationDate?.ToShortDateString()</p>
 
         <img src="~/img/no-image-available.png" alt="Recipe Image" />
