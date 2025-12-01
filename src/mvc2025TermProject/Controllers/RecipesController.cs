@@ -632,10 +632,10 @@ namespace mvc2025TermProject.Controllers
                .OrderBy(c => c.DisplayCategoryName)
                .ToList();
 
-            
 
-            //ViewData["HasApprovedImage"] = _context.RecipeImages
-            //.Any(img => img.RecipeID == id && img.ImageStatus == ImageStatus.Approved);
+            bool hasApprovedImage = _context.RecipeImages
+            .Any(img => img.RecipeID == id && img.ImageStatus == ImageStatus.Approved);
+            ViewData["HasApprovedImage"] = hasApprovedImage;
 
             ViewData["RecipeStatus"] = new SelectList(Enum.GetNames(typeof(RecipeStatus)));
             ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
