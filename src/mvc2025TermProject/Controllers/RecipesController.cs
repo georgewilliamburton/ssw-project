@@ -783,6 +783,8 @@ namespace mvc2025TermProject.Controllers
                 .Include(r => r.Category)
                 .Include(r => r.Owner)
                 .Include(i => i.Images)
+                .Include(r => r.Ingredients!)
+                    .ThenInclude(ri => ri.Ingredient)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (recipe == null)
             {

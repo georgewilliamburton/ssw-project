@@ -43,7 +43,7 @@
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-controller="Recipes" asp-action="RecipeIndexDetails" asp-route-id="@Model.RecipeID">Back to List</a>
 </div>
 
 @section Scripts {
