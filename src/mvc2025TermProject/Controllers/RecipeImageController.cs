@@ -32,8 +32,8 @@ namespace mvc2025TermProject.Controllers
             var currentUserId = _userManager.GetUserId(User);
 
             var recipes = await _context.Recipes
-                //.Where(r => r.OwnerId == currentUserId && r.Status == RecipeStatus.Draft)
-                .Where(r => r.OwnerId == currentUserId)
+                .Where(r => r.OwnerId == currentUserId && r.Status == RecipeStatus.Draft)
+                //.Where(r => r.OwnerId == currentUserId)
                 .OrderBy(r => r.RecipeName)
                 .ToListAsync();
 
@@ -54,8 +54,8 @@ namespace mvc2025TermProject.Controllers
 
                 var UserId = _userManager.GetUserId(User);
                 var recipeReload = await _context.Recipes
-                    //.Where(r => r.OwnerId == UserId && r.Status == RecipeStatus.Draft)
-                    .Where(r => r.OwnerId == UserId)
+                    .Where(r => r.OwnerId == UserId && r.Status == RecipeStatus.Draft)
+                    //.Where(r => r.OwnerId == UserId)
                     .OrderBy(r => r.RecipeName)
                     .ToListAsync();
                 ViewData["RecipeId"] = new SelectList(recipeReload, "ID", "RecipeName");
@@ -115,7 +115,7 @@ namespace mvc2025TermProject.Controllers
                             {
                                 postedFile.CopyTo(stream);
 
-                                ViewBag.Message = $"{uploadedFileAmount + 1}/7 images uploaded successfully.";
+                                ViewBag.Message = $"{uploadedFileAmount + 1}/7 images uploaded successfully. ";
                             }
                         }
                     }
@@ -146,7 +146,7 @@ namespace mvc2025TermProject.Controllers
                     {
                         img.IsMainImage = false;
                     }
-                    ViewBag.Message = "New Recipe Profile Picture Has Been Added (Pending Approval)\n";
+                    ViewBag.Message += "New Recipe Profile Picture Has Been Added (Pending Approval)";
 
                 }
 
@@ -172,8 +172,8 @@ namespace mvc2025TermProject.Controllers
             var currentUserId = _userManager.GetUserId(User);
 
             var recipes = await _context.Recipes
-                //.Where(r => r.OwnerId == currentUserId && r.Status == RecipeStatus.Draft)
-                .Where(r => r.OwnerId == currentUserId)
+                .Where(r => r.OwnerId == currentUserId && r.Status == RecipeStatus.Draft)
+                //.Where(r => r.OwnerId == currentUserId)
                 .OrderBy(r => r.RecipeName)
                 .ToListAsync();
 
