@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Upload Image";
+}
+<div class="col-sm-12">
+    @if (ViewBag.Warn != null)
+    {
+        <div class="alert alert-danger mt-2 w-50 text-center fw-bold">@ViewBag.Warn</div>
+    }
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-success mt-2 w-50 text-center fw-bold">@ViewBag.Message</div>
+    }
+</div>
+
+<div class="mt-4">   
+    <h4>Upload an image and attach it to your recipe</h4>
+    <p class="alert">* Don't see your recipe here? Make you you've changed it into DRAFT status</p>
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Index" method="post" enctype="multipart/form-data" asp-controller="RecipeImage">
+
+        <div class="form-group mb-3">
+            <label for="postedFile" class="control-label">Upload Image (jpg/png/gif less than 2MB)</label>
+            <input type="file" name="postedFile" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="id" class="control-label">Recipe</label>
+            <select name="id" class="form-control" asp-items="ViewBag.RecipeId">
+                <option disabled selected>-- Select Recipe --</option>
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="altText" class="control-label">Add image description (required)</label>
+            <input type="text" name="altText" class="form-control" placeholder="Enter image description" required maxlength="250" />
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" name="setAsMain" value="true" class="form-check-input" id="setAsMain" />
+            <label class="form-check-label" for="setAsMain">
+                Set as Recipe Profile Image
+            </label>
+        </div>
+
+        <div class="form-group">
+            <input type="submit" value="Upload Image" class="btn btn-outline-primary" />
+        </div>
+    </form>
+    </div>
+    </div>
+
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index" asp-controller="Recipes" class="text-black">Back to Recipes</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

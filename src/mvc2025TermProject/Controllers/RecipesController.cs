@@ -159,7 +159,7 @@ namespace mvc2025TermProject.Controllers
             var currentUserId = _userManager.GetUserId(User);
             if (currentUserId != recipe.OwnerId)
             {
-                return RedirectToAction("RecipeIndexDetails", "Recipes", new { id = recipe.ID });
+                return RedirectToAction("Index", "Recipes");
             }
 
             return View(recipe);
@@ -227,7 +227,7 @@ namespace mvc2025TermProject.Controllers
                             {
                                 postedFile.CopyTo(stream);
 
-                                ViewBag.Message += $"{uploadedFileAmount + 1}/7 images uploaded successfully.";
+                                ViewBag.Message = $"{uploadedFileAmount + 1}/7 images uploaded successfully.";
                             }
                         }
                     }
@@ -258,7 +258,7 @@ namespace mvc2025TermProject.Controllers
                     {
                         img.IsMainImage = false;
                     }
-                    ViewBag.Warn = "Recipe Profile Picture Has Been Changed Pending Approval\n";
+                    ViewBag.Warn = "New Recipe Profile Picture Has Been Added (Pending Approval)\n";
                     
                 }
 
@@ -314,11 +314,16 @@ namespace mvc2025TermProject.Controllers
                 .Include(r => r.Ingredients!)
                 .ThenInclude(ri => ri.Ingredient)
                 .FirstOrDefaultAsync(m => m.ID == id);
-
+            var currentUserId = _userManager.GetUserId(User);
 
             if (recipe == null)
             {
                 return NotFound();
+            }
+
+            if (currentUserId != recipe.OwnerId && recipe.Status != RecipeStatus.Public)
+            {
+                return RedirectToAction("Index", "Recipes");
             }
 
             return View(recipe);
@@ -517,7 +522,8 @@ namespace mvc2025TermProject.Controllers
 
                 _context.Add(newRecipe);
                 await _context.SaveChangesAsync();
-                return RedirectToAction("Details", "Recipes", new { newRecipe.ID });
+                //return RedirectToAction("Details", "Recipes", new { newRecipe.ID });
+                return RedirectToAction("RecipeIndexDetails", "Recipes", new { newRecipe.ID });
             }
 
             var categories = _context.Categories
@@ -558,6 +564,13 @@ namespace mvc2025TermProject.Controllers
                 return NotFound();
             }
 
+            var currentUserId = _userManager.GetUserId(User);
+            if (currentUserId != existingRecipe.OwnerId)
+            {
+                return RedirectToAction("Index", "Recipes");
+            }
+
+
             List<int?> assignedIngredients = existingRecipe.Ingredients.Select(ri => ri.IngredientID).ToList();
 
             List<RecipeIngredient> recipeIngredients = _context.RecipeIngredients.ToList();
@@ -575,6 +588,7 @@ namespace mvc2025TermProject.Controllers
                 PrepTimeMinutes = existingRecipe.PreparationTime,
                 CookTimeMinutes = existingRecipe.CookingTime,
                 Temperature = existingRecipe.Temperature,
+                Status = existingRecipe.Status,
                 IngredientList = new List<IngredientSelectionViewModel>()
             };
 
@@ -618,6 +632,12 @@ namespace mvc2025TermProject.Controllers
                .OrderBy(c => c.DisplayCategoryName)
                .ToList();
 
+            
+
+            //ViewData["HasApprovedImage"] = _context.RecipeImages
+            //.Any(img => img.RecipeID == id && img.ImageStatus == ImageStatus.Approved);
+
+            ViewData["RecipeStatus"] = new SelectList(Enum.GetNames(typeof(RecipeStatus)));
             ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
 
             return View(recipeAddEditVM);
@@ -628,7 +648,7 @@ namespace mvc2025TermProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int? id, [Bind("RecipeID,RecipeName,CategoryID,Instructions,Tips,Servings,PrepTimeMinutes,CookTimeMinutes,Temperature,IngredientList")] RecipeAddEditViewModel recipeAddEditVM)
+        public async Task<IActionResult> Edit(int? id, [Bind("RecipeID,RecipeName,CategoryID,Instructions,Tips,Servings,PrepTimeMinutes,CookTimeMinutes,Temperature,Status,IngredientList")] RecipeAddEditViewModel recipeAddEditVM)
         {
             if (id != recipeAddEditVM.RecipeID)
             {
@@ -722,6 +742,7 @@ namespace mvc2025TermProject.Controllers
                 existingRecipe.PreparationTime = recipeAddEditVM.PrepTimeMinutes;
                 existingRecipe.CookingTime = recipeAddEditVM.CookTimeMinutes;
                 existingRecipe.Temperature = recipeAddEditVM.Temperature;
+                existingRecipe.Status = recipeAddEditVM.Status;
                 existingRecipe.Ingredients = new List<RecipeIngredient>();
 
                 foreach (var ingredient in recipeAddEditVM.IngredientList)
@@ -754,7 +775,7 @@ namespace mvc2025TermProject.Controllers
                    })
                    .OrderBy(c => c.DisplayCategoryName)
                    .ToList();
-
+            ViewData["RecipeStatus"] = Enum.GetNames(typeof(RecipeStatus));
             ViewData["CategoryID"] = new SelectList(categories, "ID", "DisplayCategoryName");
 
             return View(recipeAddEditVM);
@@ -774,9 +795,16 @@ namespace mvc2025TermProject.Controllers
                 .Include(r => r.Owner)
                 .Include(i => i.Images)
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (recipe == null)
             {
                 return NotFound();
+            }
+
+            var currentUserId = _userManager.GetUserId(User);
+            if (currentUserId != recipe.OwnerId)
+            {
+                return RedirectToAction("Index", "Recipes");
             }
 
             return View(recipe);

@@ -46,4 +46,5 @@ namespace mvc2025TermProject.Models
 
         public bool? IsMainImage { get; set; }
     }
+
 }

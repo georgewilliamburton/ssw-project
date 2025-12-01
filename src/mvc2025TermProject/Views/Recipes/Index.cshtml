@@ -98,6 +98,13 @@
 
                         }
                     }
+                    else
+                    {
+                        <img class="img-fluid rounded-start"
+                             src="~/img/no-image-available.png"
+                             alt="Recipe Image"
+                             style="width:150px; height:auto;" />
+                    }
                 </div>
                 @* Detail *@
                 <div class="col-md-9 col-lg-10">
@@ -113,7 +120,7 @@
                             {
                                 <a asp-action="RecipeIndexDetails" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">View</a>
                                 <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">Edit</a>
-                                <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">Upload Image</a>
+                                @* <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1 bg-white">Upload Image</a> *@
                                 <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger bg-white">Delete</a>
                             }
                             else

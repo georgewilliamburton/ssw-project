@@ -167,6 +167,8 @@ namespace mvc2025TermProject.Models
 
         //[Display(Name = "Image")]
         //public string? Image { get; set; }
+        [Display(Name = "Recipe Status")]
+        public RecipeStatus? Status { get; set; }
         public List<IngredientSelectionViewModel>? IngredientList { get; set; }
     }
 }
