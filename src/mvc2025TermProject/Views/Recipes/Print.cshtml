@@ -18,7 +18,25 @@
         <p><strong>Created By:</strong> @(Model.Owner?.FirstName + " " + Model.Owner?.LastName)</p>
         <p><strong>Created On:</strong> @Model.CreationDate?.ToShortDateString()</p>
 
-        <img src="~/img/no-image-available.png" alt="Recipe Image" />
+        @if (Model.Images != null && Model.Images.Any())
+        {
+            foreach (var image in Model.Images.Where(i => i.IsMainImage == true))
+            {
+                if (image.ImageStatus.ToString() == "Approved")
+                {
+                    <img src="@image.FilePath" alt="@image.AltText" style="width:150px; height:auto;" />
+                }
+                else if (image.ImageStatus.ToString() == "Pending")
+                {
+                    <img src="~/img/no-image-available.png" alt="Pending Recipe Image" style="width:150px; height:auto;" />
+                }
+                else
+                {
+                    <img src="~/img/image-rejected.png" alt="Rejected Recipe Image" style="width:150px; height:auto;" />
+                }
+            }
+
+        }
 
         <hr />
 
@@ -48,8 +66,8 @@
         <div>
             <span class="section-title">Prep & Cook</span>
             <p><strong>Servings:</strong> @Model.Serving</p>
-            <p><strong>Prep Time:</strong> @Model.PreparationTime minutes</p>
-            <p><strong>Cook Time:</strong> @Model.CookingTime minutes</p>
+            <p><strong>Prep Time:</strong> @Model.PrepTimeHoursMins</p>
+            <p><strong>Cook Time:</strong> @Model.CookTimeHoursMins</p>
             <p><strong>Temperature:</strong> @Model.Temperature °F</p>
         </div>
 

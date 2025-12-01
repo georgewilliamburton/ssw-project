@@ -1,10 +1,12 @@
 ﻿using EmailServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using mvc2025TermProject.Models;
 
 namespace mvc2025TermProject.Controllers
 {
+    [Authorize]
     public class ReportController : Controller
     {
 
@@ -19,6 +21,7 @@ namespace mvc2025TermProject.Controllers
 
         // GET: Report/Create
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Create(int? id)
         {
             if (id == null)
@@ -39,6 +42,7 @@ namespace mvc2025TermProject.Controllers
         // Ensure your bind string matches your ViewModel fields
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
+        [AllowAnonymous]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(ReportRecipeViewModel reportVM, int? id)
         {

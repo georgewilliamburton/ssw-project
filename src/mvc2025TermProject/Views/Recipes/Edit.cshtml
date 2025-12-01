@@ -1,4 +1,4 @@
-﻿@model mvc2025TermProject.Models.RecipeEditViewModel
+﻿@model mvc2025TermProject.Models.RecipeAddEditViewModel
 
 @{
     ViewData["Title"] = "Edit";
@@ -38,25 +38,25 @@
                 <span asp-validation-for="Tips" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Serving" class="control-label"></label>
-                <input asp-for="Serving" class="form-control" />
-                <span asp-validation-for="Serving" class="text-danger"></span>
+                <label asp-for="Servings" class="control-label"></label>
+                <input asp-for="Servings" class="form-control" />
+                <span asp-validation-for="Servings" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="PreparationTime" class="control-label"></label>
+                <label asp-for="PrepTimeMinutes" class="control-label"></label>
                 <div class="input-group">
-                    <input asp-for="PreparationTime" class="form-control" />
+                    <input asp-for="PrepTimeMinutes" class="form-control" />
                     <span class="input-group-text">mins</span>
                 </div>
-                <span asp-validation-for="PreparationTime" class="text-danger"></span>
+                <span asp-validation-for="PrepTimeMinutes" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="CookingTime" class="control-label"></label>
+                <label asp-for="CookTimeMinutes" class="control-label"></label>
                 <div class="input-group">
-                    <input asp-for="CookingTime" class="form-control" />
+                    <input asp-for="CookTimeMinutes" class="form-control" />
                     <span class="input-group-text">mins</span>
                 </div>
-                <span asp-validation-for="CookingTime" class="text-danger"></span>
+                <span asp-validation-for="CookTimeMinutes" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="Temperature" class="control-label"></label>
@@ -66,22 +66,29 @@
                 </div>
                 <span asp-validation-for="Temperature" class="text-danger"></span>
             </div>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Ingredients)
-        </dt>
-        <dd class="col-sm-10">
+            <p class="control-label fw-bold">Ingredients</p>
+        @for (int i = 0; i < Model.IngredientList.Count; i++)
+        {
+            <div class="form-check m-1">
+                <input type="hidden" asp-for="@Model.IngredientList[i].IngredientID" />
 
+                <input asp-for="@Model.IngredientList[i].IsSelected" class="form-check-input" />
+                <label class="form-check-label" asp-for="@Model.IngredientList[i].IsSelected">
+                    @Model.IngredientList[i].IngredientName
+                </label>
 
-            <ul class="list-unstyled">
-            @foreach (var ingredients in Model.Ingredients!)
-            {
-                <li>
-                    @(ingredients.Ingredient?.ApprovedIngredientName ?? ingredients.Ingredient?.PendingIngredientName), @Html.DisplayFor(item => ingredients.Amount) @Html.DisplayFor(item => ingredients.Unit)<br />
-                </li>
-
-            }
-            </ul>
-        </dd>
+                <div class="row" style="margin-left: 20px;">
+                    <div class="col-md-6">
+                        <label asp-for="@Model.IngredientList[i].Amount" class="control-label"></label>
+                        <input asp-for="@Model.IngredientList[i].Amount" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="@Model.IngredientList[i].Unit" class="control-label"></label>
+                        <input asp-for="@Model.IngredientList[i].Unit" class="form-control" />
+                    </div>
+                </div>
+            </div>
+        }
             @* <div class="form-group">
                 <label asp-for="CreationDate" class="control-label"></label>
                 <input asp-for="CreationDate" class="form-control" />
@@ -101,11 +108,11 @@
 </div>
 <br />
 
-    <button class="btn-primary">
+    @* <button class="btn-primary">
 
         @Html.ActionLink("Add Ingredient", "Create", "RecipeIngredients", new { id = Model.RecipeID }, new { @class = "text-black text-decoration-none" })
 
-    </button>
+    </button> *@
 
 <div>
     <a asp-action="Index" class="text-black">Back to List</a>

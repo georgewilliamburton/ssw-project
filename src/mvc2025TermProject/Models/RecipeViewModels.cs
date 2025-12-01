@@ -126,4 +126,47 @@ namespace mvc2025TermProject.Models
         [Required]
         public string? Reason { get; set; } 
     }
+
+    public class RecipeAddEditViewModel
+    {
+        public int? RecipeID { get; set; }
+        [Required]
+        [Display(Name = "Recipe Name")]
+        public string? RecipeName { get; set; }
+
+        [Required]
+        [Display(Name = "Category")]
+        public int? CategoryID { get; set; }
+
+        public string? OwnerID { get; set; }
+        public virtual ApplicationUser? Owner { get; set; }
+
+        [Required]
+        [Display(Name = "Instructions")]
+        [DataType(DataType.MultilineText)]
+        public string? Instructions { get; set; }
+
+        [Display(Name = "Recipe Tips")]
+        public string? Tips { get; set; }
+
+        [Display(Name = "Number of Servings")]
+        [Range(1, 10000, ErrorMessage = "Servings must be between 1 and 10,000")]
+        public int? Servings { get; set; }
+
+        [Display(Name = "Preparation Time (mins)")]
+        [Range(0, 129600, ErrorMessage = "Preparation Time must be between 0 and 129,600 minutes (3-Months)")]
+        public int? PrepTimeMinutes { get; set; }
+
+        [Display(Name = "Cooking Time (mins)")]
+        [Range(0, 4320, ErrorMessage = "Cooking Time must be between 0 and 4320 minutes (3-Days)")]
+        public int? CookTimeMinutes { get; set; }
+
+        [Display(Name = "Temperature(°F)")]
+        [Range(1, 1000, ErrorMessage = "Temperature(°F) must be between 0 and 1000")]
+        public double? Temperature { get; set; }
+
+        //[Display(Name = "Image")]
+        //public string? Image { get; set; }
+        public List<IngredientSelectionViewModel>? IngredientList { get; set; }
+    }
 }

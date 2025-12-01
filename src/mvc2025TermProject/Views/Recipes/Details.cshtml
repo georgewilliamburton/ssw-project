@@ -3,14 +3,63 @@
 @inject SignInManager<ApplicationUser> SignInManager
 
 @{
-    ViewData["Title"] = "Recipe Details";
+    ViewData["Title"] = "Add Images to your Recipe";
 }
 
 <h1>@ViewData["Title"]</h1>
+<div class="col-sm-12">
 
+    @if (ViewBag.Warn != null)
+    {
+        <div class="alert alert-danger mt-2 w-50 text-center fw-bold">@ViewBag.Warn</div>
+    }
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-success mt-2 w-50 text-center fw-bold">@ViewBag.Message</div>
+    }
+</div>
 <div>
     <hr />
     <dl class="row">
+        <dt class="col-sm-2">
+            Recipe Profile Image:
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Images != null && Model.Images.Any())
+            {
+                foreach (var image in Model.Images.Where(i => i.IsMainImage == true))
+                {
+                    if (image.ImageStatus.ToString() == "Approved")
+                    {
+                        <img src="@image.FilePath" alt="@image.AltText" style="width:150px; height:auto;" />
+                    }
+                    else if (image.ImageStatus.ToString() == "Pending")
+                    {
+                        <img src="~/img/no-image-available.png" alt="Pending Recipe Image" style="width:150px; height:auto;" />
+                    }
+                    else
+                    {
+                        <img src="~/img/image-rejected.png" alt="Rejected Recipe Image" style="width:150px; height:auto;" />
+                    }
+                }
+            }
+            else
+            {
+                <p>Upload an Image</p>
+            }
+        </dd>
+
+        <div>
+            <form method="post" enctype="multipart/form-data" asp-controller="Recipes" asp-action="Details">
+                <input type="file" name="postedFile" class="col-sm-2" />
+                <input type="text" name="altText" placeholder="Enter image description" required maxlength="250" />
+                <input type="hidden" name="setAsMain" value="true" class="form-check-input" />
+                <input type="submit" value="Upload" />
+            </form>
+        </div>
+
+        <br />
+        <br />
 
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.RecipeName)
@@ -52,13 +101,13 @@
             @Html.DisplayNameFor(model => model.PreparationTime)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.PreparationTime)
+            @Html.DisplayFor(model => model.PrepTimeHoursMins)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.CookingTime)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CookingTime)
+            @Html.DisplayFor(model => model.CookTimeHoursMins)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Temperature)
@@ -99,13 +148,40 @@
         }
 
         <dt class="col-sm-2">
-                Photos:
+            Additional Photos:
         </dt>
         <dd class="col-sm-10">
-            <img src="~/img/no-image-available.png"
-                 alt="Recipe Image"
-                 style="width:150px; height:auto;" />
+            @if (Model.Images != null && Model.Images.Any())
+            {
+                foreach (var image in Model.Images.Where(i => i.IsMainImage == false))
+                {
+                    if (image.ImageStatus.ToString() == "Approved")
+                    {
+                        <img src="@image.FilePath" alt="image.AltText" style="width:150px; height:auto;" />
+                    }
+                    else if (image.ImageStatus.ToString() == "Pending")
+                    {
+                        <img src="~/img/no-image-available.png" alt="Recipe Image" style="width:150px; height:auto;" />
+                    }
+                    else
+                    {
+                        <img src="~/img/image-rejected.png" alt="Recipe Image" style="width:150px; height:auto;" />
+                    }
+                }
+            }
+            else
+            {
+                <p>Upload an Image</p>
+            }
         </dd>
+        <div>
+            <form method="post" enctype="multipart/form-data" asp-controller="Recipes" asp-action="Details">
+                <input type="file" name="postedFile" class="col-sm-2" />
+                <input type="text" name="altText" placeholder="Enter image description" required maxlength="250" />
+                <input type="hidden" name="setAsMain" value="false" class="form-check-input" />
+                <input type="submit" value="Upload" />
+            </form>
+        </div>
     </dl>
 </div>
 <div>
