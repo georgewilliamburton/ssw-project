@@ -116,7 +116,10 @@
                     @* Detail *@
                     <div class="col-md-9 col-lg-10">
                         <div class="card-body">
-                            <p class="mb-1"><strong>Author:</strong>@item.Owner?.FirstName != null ? @(item.Owner?.FirstName + " " + item.Owner?.LastName) : @item.Owner?.UserName</p>
+                            <p class="mb-1">
+                                <strong>Author:</strong>
+                                @(item.Owner?.FirstName + " " + item.Owner?.LastName)
+                            </p
                             <p class="mb-1"><strong>Title:</strong> @item.RecipeName</p>
                             <p class="mb-1">
                                 <strong>Category:</strong> @(item.Category?.ApprovedCategoryName ?? item.Category?.PendingCategoryName + " (Pending Category)")
