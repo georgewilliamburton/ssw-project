@@ -17,6 +17,18 @@ SELECT * FROM RecipeList;
 SELECT * FROM RecipeIngredient;
 SELECT * FROM ImagesList;
 
+UPDATE ImagesList
+SET FilePath = '/Uploads/ApprovedFiles/' + FileName
+WHERE FilePath LIKE '/Uploads/TempFiles/%';
+
+UPDATE ImagesList
+SET FilePath = '/Uploads/Tempfiles/' + FileName
+WHERE FileName LIKE 'vanilla.jpg'
+
+UPDATE ImagesList
+SET ImageStatus = 0 WHERE FileName LIKE 'jello.jpg'
+
+UPDATE RecipeList SET Status = 0 WHERE RecipeName = 'Vanilla Iced Cream'
 
 --DELETE FROM RecipeIngredient;
 --DELETE FROM RecipeList
@@ -26,6 +38,9 @@ SELECT * FROM ImagesList;
 --DELETE FROM ImagesList;
 --DELETE FROM ImagesList WHERE FileSize = 180000;
 --UPDATE ImagesList SET FilePath = '/Uploads/TempFiles/chickenparm3.jpg' WHERE FileSize = '180000';
+UPDATE RecipeList SET Status = 2 WHERE ID = 13;
+UPDATE ImagesList SET ImageStatus = 1 WHERE ID = 31;
+UPDATE ImagesList SET IsMainImage = 1 WHERE ID = 31;
 
 DBCC CHECKIDENT ('CategoryList', RESEED, 0);
 DBCC CHECKIDENT ('IngredientList', RESEED, 0);

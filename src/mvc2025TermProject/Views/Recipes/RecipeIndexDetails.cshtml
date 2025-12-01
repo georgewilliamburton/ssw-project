@@ -132,6 +132,30 @@
                 @Html.DisplayFor(model => model.Status)
             </dd>
         }
+        @if (Model.Images != null && Model.Images.Any())
+        {
+            <dt class="col-sm-2">
+                Additional Photos:
+            </dt>
+            <dd class="col-sm-10">
+                @foreach (var image in Model.Images.Where(i => i.IsMainImage == false))
+                {
+
+                    if (image.ImageStatus.ToString() == "Approved")
+                    {
+                        <img src="@image.FilePath" alt="image.AltText" style="width:150px; height:auto;" />
+                    }
+                    else if (image.ImageStatus.ToString() == "Pending")
+                    {
+                        <img src="~/img/no-image-available.png" alt="Recipe Image" style="width:150px; height:auto;" />
+                    }
+                    else
+                    {
+                        <img src="~/img/image-rejected.png" alt="Recipe Image" style="width:150px; height:auto;" />
+                    }
+                }
+            </dd>
+        }
     </dl>
 </div>
 
