@@ -46,7 +46,7 @@
         <div class="form-group mb-2">
             <select name="categoryId" class="form-select">
                 <option value="">-- All categories --</option>
-                @foreach (var c in (SelectList)ViewData["Categories"])
+                @foreach (var c in (SelectList)ViewData["Categories"]!)
                 {
                     <option value="@c.Value" selected="@(c.Selected ? "selected" : null)">
                         @c.Text
@@ -75,7 +75,6 @@
         {
             <div class="card mb-3 bg-secondary bg-opacity-25 border-0">
                 <div class="row g-0 align-items-center">
-                    @* Image *@
                     <div class="col-md-3 col-lg-2 text-center">
                         @if (item.Images != null && item.Images.Any())
                         {
@@ -113,13 +112,12 @@
                                  style="width:150px; height:auto;" />
                         }
                     </div>
-                    @* Detail *@
                     <div class="col-md-9 col-lg-10">
                         <div class="card-body">
                             <p class="mb-1">
                                 <strong>Author:</strong>
                                 @(item.Owner?.FirstName + " " + item.Owner?.LastName)
-                            </p
+                            </p>
                             <p class="mb-1"><strong>Title:</strong> @item.RecipeName</p>
                             <p class="mb-1">
                                 <strong>Category:</strong> @(item.Category?.ApprovedCategoryName ?? item.Category?.PendingCategoryName + " (Pending Category)")
@@ -172,5 +170,4 @@
                class="btn btn-btndefault @nextDisabled">Next</a>
         </div>
     </div>
-
 </div>

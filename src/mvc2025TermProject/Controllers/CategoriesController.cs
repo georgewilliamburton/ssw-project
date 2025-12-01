@@ -144,7 +144,6 @@ namespace mvc2025TermProject.Controllers
                 OwnerID = category.Owner?.UserName ?? "UnKnown"
             };
 
-            //ViewData["Owner"] = category.Owner!.UserName;
             categoryVm.Owner = category.Owner;
             return View(categoryVm);
         }
@@ -176,7 +175,6 @@ namespace mvc2025TermProject.Controllers
                 {
                     try
                     {
-                        // If category was approved, we create pending changes
                         if (category.Status == CategoryStatus.Approved)
                         {
                             category.PendingCategoryName = categoryVm.PendingCategoryName;
@@ -187,7 +185,6 @@ namespace mvc2025TermProject.Controllers
                         }
                         else
                         {
-                            // If still pending, overwrite pending values
                             category.PendingCategoryName = categoryVm.PendingCategoryName;
                             category.PendingDescription = categoryVm.PendingDescription;
                             TempData["CategoryMessage"] = $"Pending category '{category.PendingCategoryName}' updated.";
@@ -207,7 +204,6 @@ namespace mvc2025TermProject.Controllers
                             throw;
                         }
                     }
-                    //TempData["Message"] = $"Changes to category '{categoryVm.ApprovedCategoryName ?? categoryVm.PendingCategoryName}' submitted for review.";
                     return RedirectToAction(nameof(Index));
                 }
             }
@@ -224,11 +220,6 @@ namespace mvc2025TermProject.Controllers
             }
 
             categoryVm.Owner = category.Owner;
-            //_context.Attach(categoryVm);
-            //_context.Entry(categoryVm).Reference(e => e.Owner.UserName).Load();
-
-            //ViewData["Owner"] = category.Owner!.UserName;
-
             return View(categoryVm);
         }
 

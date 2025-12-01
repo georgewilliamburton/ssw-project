@@ -15,8 +15,6 @@ namespace mvc2025TermProject.Models
 
         [Precision(5, 2)]
         public decimal? Amount { get; set; }
-
         public string? Unit { get; set; }
-
     }
 }

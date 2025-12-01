@@ -10,7 +10,6 @@ namespace mvc2025TermProject.Models
         Approved,
         ApprovedPendingChange
     }
-
     public class Ingredient
     {
         [Key]
@@ -41,6 +40,5 @@ namespace mvc2025TermProject.Models
         [NotMapped]
         [Display(Name = "Status")]
         public IngredientStatus Status { get; set; } = IngredientStatus.Pending;
-
     }
 }

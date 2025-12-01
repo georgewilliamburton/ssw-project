@@ -26,24 +26,20 @@
             </div>
 
             @if (Model.ApprovedIngredientName != null)
-
             {
                 <h4>Approved</h4>
                 <div class="form-group">
                     <label asp-for="ApprovedIngredientName" class="control-label"></label>
                     <input asp-for="ApprovedIngredientName" class="form-control" readonly />
-                    @* <span asp-validation-for="ApprovedIngredientName" class="text-danger"></span> *@
                 </div>
                 <div class="form-group">
                     <label asp-for="ApprovedIngredientType" class="control-label"></label>
                     <input asp-for="ApprovedIngredientType" class="form-control" readonly />
-                    @* <span asp-validation-for="ApprovedIngredientType" class="text-danger"></span> *@
                 </div>
                 <div class="form-group">
                     <label>Approved Description</label>
                     <textarea asp-for="ApprovedDescription" class="form-control" readonly></textarea>
                 </div>
-
             }
 
                 <h4>Pending Changes</h4>

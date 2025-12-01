@@ -5,7 +5,6 @@ using mvc2025TermProject.Models;
 
 namespace mvc2025TermProject.Controllers
 {
-    //[Authorize(Roles = "NormalUser")]
     [Authorize]
     public class HomeController : Controller
     {

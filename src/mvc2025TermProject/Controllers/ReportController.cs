@@ -69,10 +69,8 @@ namespace mvc2025TermProject.Controllers
                 return RedirectToAction("RecipeIndexDetails", "Recipes", new {id = reportVM.RecipeID});
                 
             }
-
             
             return View(reportVM);
-
         }
     }
 }

@@ -4,31 +4,11 @@
 
 @{
     ViewData["Title"] = "Create your Recipe";
-
-    // Recipe recipe = new Recipe();
-
-    // var recipeName = $"Recipe {recipe.RecipeName}";
 }
 <div class="position-fixed start-0 top-2 p-5 fw-bold">
     <h4 class="text-center">@ViewData["CurrentDate"]</h4>
-
-    @* <form asp-action="Create" method="get" class="position-fixed start-0 p-3">
-
-        <div class="form-actions">
-            <p>
-                Search Ingredients: <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" />
-                <input type="submit" value="Search" class="btn btn-outline-primary" /><br />
-                <a asp-action="Create" class="text-decoration-none">Back to Full List</a>
-            </p>
-        </div>
-    </form> *@
 </div>
-
-
-
-
 <p class="fs-6 fw-bold">Add your Recipe details below</p>
-
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
@@ -87,7 +67,7 @@
             <br />
             <p class="control-label fw-bold">Ingredients</p>
 
-            @for (int i = 0; i < Model.IngredientList.Count; i++)
+            @for (int i = 0; i < Model.IngredientList!.Count; i++)
             {
                 <div class="form-check m-1">
                     <input type="hidden" asp-for="@Model.IngredientList[i].IngredientID" />
@@ -122,7 +102,6 @@
 
 <div>
     <a asp-action="Index" asp-controller="Recipes" class="text-black">Back to Recipes</a>
-
 </div>
 
 @section Scripts {

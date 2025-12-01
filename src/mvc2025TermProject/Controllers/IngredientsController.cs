@@ -196,7 +196,6 @@ namespace mvc2025TermProject.Controllers
                         }
                         else
                         {
-                            // If still pending, overwrite pending values
                             ingredient.PendingIngredientName = ingredientVm.PendingIngredientName;
                             ingredient.PendingIngredientType = ingredientVm.PendingIngredientType;
                             ingredient.PendingDescription = ingredientVm?.PendingDescription;
@@ -322,6 +321,5 @@ namespace mvc2025TermProject.Controllers
                 return i.ApprovedDescription!;
             return i.PendingDescription!;
         }
-
     }
 }

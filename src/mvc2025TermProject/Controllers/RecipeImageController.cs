@@ -20,9 +20,7 @@ namespace mvc2025TermProject.Controllers
             _context = context;
             _userManager = userManager;
             _environment = environment;
-
         }
-
 
         // GET: RecipeImage/Index
         [HttpGet]
@@ -33,7 +31,6 @@ namespace mvc2025TermProject.Controllers
 
             var recipes = await _context.Recipes
                 .Where(r => r.OwnerId == currentUserId && r.Status == RecipeStatus.Draft)
-                //.Where(r => r.OwnerId == currentUserId)
                 .OrderBy(r => r.RecipeName)
                 .ToListAsync();
 
@@ -55,7 +52,6 @@ namespace mvc2025TermProject.Controllers
                 var UserId = _userManager.GetUserId(User);
                 var recipeReload = await _context.Recipes
                     .Where(r => r.OwnerId == UserId && r.Status == RecipeStatus.Draft)
-                    //.Where(r => r.OwnerId == UserId)
                     .OrderBy(r => r.RecipeName)
                     .ToListAsync();
                 ViewData["RecipeId"] = new SelectList(recipeReload, "ID", "RecipeName");
@@ -173,7 +169,6 @@ namespace mvc2025TermProject.Controllers
 
             var recipes = await _context.Recipes
                 .Where(r => r.OwnerId == currentUserId && r.Status == RecipeStatus.Draft)
-                //.Where(r => r.OwnerId == currentUserId)
                 .OrderBy(r => r.RecipeName)
                 .ToListAsync();
 

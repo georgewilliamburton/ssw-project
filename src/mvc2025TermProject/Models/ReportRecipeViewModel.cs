@@ -22,6 +22,5 @@ namespace mvc2025TermProject.Models
         public string? Email { get; set; }
 
         public string? URL { get; set; }
-
     }
 }

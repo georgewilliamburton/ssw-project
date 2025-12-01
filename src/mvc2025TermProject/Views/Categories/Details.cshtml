@@ -18,9 +18,7 @@
         </dd>
 
         @if (Model.ApprovedCategoryName != null)
-        {           
-        
-
+        { 
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.ApprovedCategoryName)
         </dt>
@@ -33,7 +31,6 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.ApprovedDescription)
         </dd>
-
         }
 
         @if(Model.PendingCategoryName != null)
@@ -55,7 +52,6 @@
             @Html.DisplayNameFor(model => model.Status)
         </dt>
         <dd class = "col-sm-10">
-            @* @Html.DisplayFor(model => model.Status) *@
             @if (Model.Status == CategoryStatus.Approved)
             {
                 <span class="badge bg-success">Approved</span>

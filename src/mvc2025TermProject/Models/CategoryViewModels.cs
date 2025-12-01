@@ -21,9 +21,7 @@ namespace mvc2025TermProject.Models
         public string? ApprovedCategoryName { get; set; }
 
         [Display(Name = "Description")]
-        public string? ApprovedDescription { get; set; }
-
-        
+        public string? ApprovedDescription { get; set; }        
 
         [Display(Name = "(Pending) Category Name")]
         public string? PendingCategoryName { get; set; }
@@ -33,7 +31,6 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Status")]
         public CategoryStatus? Status { get; set; }
-
         
         [Display(Name = "Author")]
         public string? OwnerID { get; set; }
@@ -58,9 +55,6 @@ namespace mvc2025TermProject.Models
         public virtual ApplicationUser? Owner { get; set; }
     }
 
-    public class CategoryDeleteViewModel
-    {
-    }
 
     public class CategoryDetailsViewModel
     {

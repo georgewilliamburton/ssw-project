@@ -93,10 +93,7 @@ namespace mvc2025TermProject.Controllers
                 .OrderBy(i => i.DisplayIngredientName)
                 .ToListAsync();
 
-
-
             ViewData["IngredientID"] = new SelectList(ingredients, "ID", "DisplayIngredientName");
-            //ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName");
             return View(recipeIngredientCreateVM);
         }
 
@@ -156,7 +153,6 @@ namespace mvc2025TermProject.Controllers
                 .ToListAsync();
 
             ViewData["IngredientID"] = new SelectList(ingredients, "ID", "DisplayIngredientName");
-            //ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "RecipeName", recipeIngredientVM.RecipeID);
             return View(recipeIngredientVM);
         }
 
@@ -225,7 +221,6 @@ namespace mvc2025TermProject.Controllers
             }
 
             _context.Attach(recipeIngredient);
-
             _context.Entry(recipeIngredient).Reference(e => e.Recipe).Load();
             _context.Entry(recipeIngredient).Reference(e => e.Ingredient).Load();
 
@@ -240,8 +235,7 @@ namespace mvc2025TermProject.Controllers
                 .OrderBy(i => i.DisplayIngredientName)
                 .ToListAsync();
 
-            ViewData["IngredientID"] = new SelectList(ingredients, "ID", "DisplayIngredientName"); 
-            
+            ViewData["IngredientID"] = new SelectList(ingredients, "ID", "DisplayIngredientName");             
             ViewData["RecipeID"] = new SelectList(_context.Recipes, "ID", "Instructions", recipeIngredient.RecipeID);
             return View(recipeIngredient);
         }
@@ -279,16 +273,6 @@ namespace mvc2025TermProject.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-        }
-
-        private bool RecipeIngredientExists(int? id)
-        {
-            return _context.RecipeIngredients.Any(e => e.RecipeID == id);
-        }
-
-        private bool IngredientExists(int id)
-        {
-            return _context.RecipeIngredients.Any(e => e.IngredientID == id);
         }
 
         private bool IngredientIdAndRecipeIdExists(int? RecipeId, int? IngredientId)

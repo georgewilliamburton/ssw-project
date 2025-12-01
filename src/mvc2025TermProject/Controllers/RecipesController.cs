@@ -4,15 +4,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.VisualBasic;
 using mvc2025TermProject.Data;
 using mvc2025TermProject.Models;
-using System;
-using System.Collections.Generic;
-using System.Drawing.Printing;
-using System.Linq;
-using System.Threading.Tasks;
 
 
 namespace mvc2025TermProject.Controllers
@@ -64,7 +57,6 @@ namespace mvc2025TermProject.Controllers
 
             ViewData["Date"] = DateTime.Now.ToString("MMMM dd, yyyy");
 
-            // Keyword search: match recipe name OR ingredient approved name
             if (!(String.IsNullOrEmpty(searchString) || String.IsNullOrWhiteSpace(searchString)))
             {
                 recipeList = recipeList.Where(sl =>
@@ -136,7 +128,6 @@ namespace mvc2025TermProject.Controllers
             if (pageNumber == null)
             {
                 pageNumber = 1;
-
             }
 
             return View(await PaginatedList<Recipe>.CreateAsync(recipeList, (int)pageNumber, pageSize));
@@ -338,6 +329,7 @@ namespace mvc2025TermProject.Controllers
 
             return View(recipe);
         }
+
         // GET: Recipes/Print
         [HttpGet]
         [AllowAnonymous]
@@ -389,7 +381,6 @@ namespace mvc2025TermProject.Controllers
             };
 
             var currentUserId = _userManager.GetUserId(User);
-            //if (recipe.Status != RecipeStatus.Public || recipe.Status != RecipeStatus.Unlisted)
             if (recipe.Status != RecipeStatus.Public && recipe.OwnerId != currentUserId)
             {
                 return Forbid();
@@ -425,7 +416,6 @@ namespace mvc2025TermProject.Controllers
 
                 var email = new string[] { shareVM.Email };
                 var subject = string.IsNullOrWhiteSpace(shareVM.Subject) ? $"Recipe: {recipe.RecipeName}" : shareVM.Subject;
-                //var message = string.IsNullOrEmpty(shareVM.Message) ? $"Recipe: {recipe.RecipeName}" : shareVM.Message;
                 var message = $"{(string.IsNullOrWhiteSpace(shareVM.Message) ? "A recipe has been shared with you." : shareVM.Message)}\n";
                 message += $"\nView the recipe: {Url.Action("RecipeIndexDetails", "Recipes", new { id = recipe.ID }, Request.Scheme)}";
 
@@ -460,13 +450,6 @@ namespace mvc2025TermProject.Controllers
                     .ToList(),
 
             };
-
-            //ViewData["CurrentFilter"] = searchString;
-            //if (!String.IsNullOrEmpty(searchString))
-            //{
-            //    recipeAddEditVM.IngredientList = recipeAddEditVM.IngredientList.Where(sl =>
-            //        sl.IngredientName.Contains(searchString)).ToList();
-            //}
 
             var categories = _context.Categories
                .Include(c => c.Owner)
@@ -532,7 +515,6 @@ namespace mvc2025TermProject.Controllers
 
                 _context.Add(newRecipe);
                 await _context.SaveChangesAsync();
-                //return RedirectToAction("Details", "Recipes", new { newRecipe.ID });
                 return RedirectToAction("RecipeIndexDetails", "Recipes", new { newRecipe.ID });
             }
 
@@ -580,11 +562,8 @@ namespace mvc2025TermProject.Controllers
                 return RedirectToAction("Index", "Recipes");
             }
 
-
             List<int?> assignedIngredients = existingRecipe.Ingredients.Select(ri => ri.IngredientID).ToList();
-
             List<RecipeIngredient> recipeIngredients = _context.RecipeIngredients.ToList();
-
             List<Ingredient> allIngredients = _context.Ingredients.ToList();
 
             RecipeAddEditViewModel recipeAddEditVM = new RecipeAddEditViewModel
@@ -642,7 +621,6 @@ namespace mvc2025TermProject.Controllers
                .OrderBy(c => c.DisplayCategoryName)
                .ToList();
 
-
             bool hasApprovedImage = _context.RecipeImages
             .Any(img => img.RecipeID == id && img.ImageStatus == ImageStatus.Approved);
             ViewData["HasApprovedImage"] = hasApprovedImage;
@@ -667,74 +645,6 @@ namespace mvc2025TermProject.Controllers
 
             if (ModelState.IsValid)
             {
-
-                //try
-                //{
-                //    Recipe? existingRecipe = new Recipe
-                //    {
-                //        ID = (int)recipeAddEditVM.RecipeID,
-                //        RecipeName = recipeAddEditVM.RecipeName,
-                //        CategoryID = recipeAddEditVM.CategoryID,
-                //        Instructions = recipeAddEditVM.Instructions,
-                //        Tips = recipeAddEditVM.Tips,
-                //        Serving = recipeAddEditVM.Servings,
-                //        PreparationTime = recipeAddEditVM.PrepTimeMinutes,
-                //        CookingTime = recipeAddEditVM.CookTimeMinutes,
-                //        Temperature = recipeAddEditVM.Temperature
-                //    };
-
-                //    _context.Attach(existingRecipe)
-                //        .Collection(r => r.Ingredients).Load();
-
-                //    List<int?> deletions =
-                //        existingRecipe.Ingredients
-                //        .Select(ri => ri.IngredientID)
-                //        .Except(
-                //            recipeAddEditVM.IngredientList
-                //            .Where(il => il.IsSelected)
-                //            .Select(il => il.IngredientID)
-                //        )
-                //        .Distinct()
-                //        .ToList();
-
-                //    List<int?> additions =
-                //        recipeAddEditVM.IngredientList
-                //        .Where(il => il.IsSelected)
-                //        .Select(il => il.IngredientID)
-                //        .ToList()
-                //        .Except(
-                //            existingRecipe.Ingredients
-                //            .Select(ri => ri.IngredientID)
-                //        )
-                //        .Distinct()
-                //        .ToList();
-
-                //    foreach (int? deletion in deletions)
-                //    {
-                //        existingRecipe.Ingredients.Remove(_context.Find(deletion));
-                //    }                    
-
-                //    foreach (int? addition in additions)
-                //    {
-                //        existingRecipe.Ingredients.Remove(_context.Add(addition));
-                //    }
-
-                //    _context.Update(existingRecipe);
-                //    await _context.SaveChangesAsync();
-                //}
-                //catch (DbUpdateConcurrencyException)
-                //{
-                //    if (!RecipeExists(recipeAddEditVM.RecipeID))
-                //    {
-                //        return NotFound();
-                //    }
-                //    else
-                //    {
-                //        throw;
-                //    }
-                //}
-                //return RedirectToAction(nameof(Index));
-
                 Recipe? existingRecipe = await _context.Recipes
                 .Include(r => r.Ingredients)
                 .FirstOrDefaultAsync(r => r.ID == id);

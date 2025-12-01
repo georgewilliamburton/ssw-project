@@ -21,7 +21,6 @@ namespace mvc2025TermProject.Models
 
     public class RecipeIngredientCreateViewModel
     {
-
         public int? RecipeID { get; set; }
 
         public Recipe? CurrentRecipe { get; set; }
@@ -42,16 +41,12 @@ namespace mvc2025TermProject.Models
         public int? IngredientID { get; set; }
         public string? IngredientName { get; set; }
         public bool IsSelected { get; set; }
-
-
+        
         [Display(Name = "Amount")]
         [Range(0.01, 10000, ErrorMessage = "Amount must be greater than 0")]
         public decimal? Amount { get; set; }
 
-
         [Display(Name = "Unit")]
         public string? Unit { get; set; }
     }
-
-
 }

@@ -24,21 +24,7 @@
                 <label class="control-label">Author</label>
                 <input asp-for="Owner.UserName" class="form-control" readonly />
 
-            </div>
-
-          @*   @if (Model.PendingCategoryName != null)
-            {
-                <h4>Pending Category</h4>
-                <div class="mb-3">
-                    <label asp-for="PendingCategoryName"></label>
-                    <input asp-for="PendingCategoryName" class="form-control" />
-                    <span asp-validation-for="PendingCategoryName" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="PendingDescription"></label>
-                    <textarea asp-for="PendingDescription" class="form-control"></textarea>                    
-                </div>
-            } *@
+            </div>        
             
             @if (Model.ApprovedCategoryName != null)
             {
@@ -61,8 +47,7 @@
                 <div class="mb-3">
                     <label asp-for="PendingDescription"></label>
                     <textarea asp-for="PendingDescription" class="form-control"></textarea>                    
-                </div>
-            
+                </div>            
 
             <div class="form-group">
                 <input type="submit" value="Save" class="btn-primary" />

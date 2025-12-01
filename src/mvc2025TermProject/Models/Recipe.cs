@@ -117,7 +117,5 @@ namespace mvc2025TermProject.Models
                 }
             }
         }
-
-
     }
 }

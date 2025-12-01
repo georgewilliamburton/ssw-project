@@ -120,11 +120,6 @@
 
         @if (SignInManager.IsSignedIn(User))
         {
-
-            @* if (true)
-            {
-
-            } *@
             <dt class="col-sm-2">
                 @Html.DisplayNameFor(model => model.Status)
             </dt>
@@ -166,11 +161,6 @@
             <a asp-action="Share" asp-route-id="@Model.ID" class="btn btn-outline-primary">Share</a>
             <a asp-action="Print" asp-route-id="@Model.ID" class="btn btn-outline-secondary" target="_blank">Print</a>
             <a asp-controller="Report" asp-action="Create" asp-route-id="@Model.ID" class="btn btn-outline-danger">Report</a>
-
-            @* <a asp-action="Report" asp-route-id="@Model.ID" class="btn btn-outline-warning">Report</a> *@
-            @* <a asp-action="Details" asp-route-id="@Model.ID" class="text-black">Details</a> *@
-            @* <a asp-action="Share" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Share</a> *@
-            @* <a asp-action="Print" asp-route-id="@Model.ID" class="btn btn-sm btn-outline-info me-1 bg-white">Print</a> *@
         }
         else
         {

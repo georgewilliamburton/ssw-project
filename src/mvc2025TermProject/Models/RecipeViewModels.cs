@@ -40,14 +40,11 @@ namespace mvc2025TermProject.Models
         [Range(1, 1000, ErrorMessage = "Temperature(°F) must be between 0 and 1000")]
         public double? Temperature { get; set; }
 
-        //[Display(Name = "Image")]
-        //public string? Image { get; set; }
         public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
     }
 
     public class RecipeEditViewModel
     {
-
         public int? RecipeID { get; set; }
 
         [Required]
@@ -80,18 +77,13 @@ namespace mvc2025TermProject.Models
 
         [Display(Name = "Temperature")]
         public double? Temperature { get; set; }
-
         public string? OwnerID { get; set; }
 
         [Display(Name = "Ingredients")]
         public virtual ICollection<RecipeIngredient>? Ingredients { get; set; }
 
-        //[Display(Name = "Image")]
-        //public string? Image { get; set; }
-
         [Display(Name = "Recipe Status")]
         public RecipeStatus? RecipeStatus { get; set; }
-
     }
 
     public class RecipeShareViewModel
@@ -165,8 +157,6 @@ namespace mvc2025TermProject.Models
         [Range(1, 1000, ErrorMessage = "Temperature(°F) must be between 0 and 1000")]
         public double? Temperature { get; set; }
 
-        //[Display(Name = "Image")]
-        //public string? Image { get; set; }
         [Display(Name = "Recipe Status")]
         public RecipeStatus? Status { get; set; }
         public List<IngredientSelectionViewModel>? IngredientList { get; set; }

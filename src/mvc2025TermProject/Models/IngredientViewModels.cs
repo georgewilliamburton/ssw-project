@@ -47,7 +47,6 @@ namespace mvc2025TermProject.Models
         public virtual ApplicationUser? Owner { get; set; } // Navigation Property
 
     }
-
     public class IngredientIndexViewModel
     {
         public int ID { get; set; }
@@ -67,7 +66,6 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Author")]
         public string? OwnerName { get; set; }
         public virtual ApplicationUser? Owner { get; set; } // Navigation Property
-
     }
 
     public class IngredientDetailsViewModel
@@ -98,7 +96,6 @@ namespace mvc2025TermProject.Models
         [Display(Name = "Author")]
         public string? OwnerName { get; set; }
         public virtual ApplicationUser? Owner { get; set; } // Navigation Property
-
     }
 }
 

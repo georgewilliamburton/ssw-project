@@ -20,7 +20,6 @@ namespace mvc2025TermProject.Data
             : base(options)
         {
         }
-
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -57,7 +56,6 @@ namespace mvc2025TermProject.Data
                 .WithMany(i => i.Images)
                 .HasForeignKey(re => re.RecipeID)
                 .HasConstraintName("FK_RecipeImage_RecipeID");
-
         }
     }
 }

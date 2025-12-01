@@ -7,25 +7,8 @@
 }
 
 <h1>@ViewData["Title"]</h1>
-@* @if(Model.Status == RecipeStatus.Draft)
-{
-<h4>(Your recipe will remain in DRAFT status until your Recipe Profile Image is approved by an administrator)</h4>    
-}
-@if (Model.Status == RecipeStatus.Public)
-{
-    <h4>(To add a new Image you must first Edit your Recipe and change the status to Draft)</h4>
-} *@
-@* <div class="col-sm-12">
 
-    @if (ViewBag.Warn != null)
-    {
-        <div class="alert alert-danger mt-2 w-50 text-center fw-bold">@ViewBag.Warn</div>
-    }
-    @if (ViewBag.Message != null)
-    {
-        <div class="alert alert-success mt-2 w-50 text-center fw-bold">@ViewBag.Message</div>
-    }
-</div> *@
+
 <div>
     <hr />
     <dl class="row">
@@ -52,21 +35,8 @@
                         }
                     }
                 </dd>
-            }
-            
+            }            
         
-        @* @if (Model.Status == RecipeStatus.Draft)
-        {
-            <div>
-                <form method="post" enctype="multipart/form-data" asp-controller="Recipes" asp-action="Details">
-                <input type="file" name="postedFile" class="col-sm-2" />
-                <input type="text" name="altText" placeholder="Enter image description" required maxlength="250" />
-                <input type="hidden" name="setAsMain" value="true" class="form-check-input" />
-                <input type="submit" value="Upload" />
-            </form>
-        </div>
-        } *@
-
         <br />
         <br />
 
@@ -145,7 +115,6 @@
             @Html.DisplayFor(model => model.CreationDate)
         </dd>
 
-
         @if (SignInManager.IsSignedIn(User))
         {
             <dt class="col-sm-2">
@@ -155,7 +124,6 @@
                 @Html.DisplayFor(model => model.Status)
             </dd>
         }
-
         
             @if (Model.Images != null && Model.Images.Any())
             {
@@ -180,19 +148,7 @@
                     }
                 }
              </dd>
-            }
-            
-        @* @if (Model.Status == RecipeStatus.Draft)
-        {
-            <div>
-                <form method="post" enctype="multipart/form-data" asp-controller="Recipes" asp-action="Details">
-                <input type="file" name="postedFile" class="col-sm-2" />
-                <input type="text" name="altText" placeholder="Enter image description" required maxlength="250" />
-                <input type="hidden" name="setAsMain" value="false" class="form-check-input" />
-                <input type="submit" value="Upload" />
-            </form>
-        </div>
-        } *@
+            }            
     </dl>
 </div>
 <div>

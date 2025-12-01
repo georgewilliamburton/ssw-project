@@ -10,7 +10,6 @@ namespace mvc2025TermProject.Data
         RecipeOwner,
         Guest
     }
-
     public static class ContextSeed
     {
         public async static Task SeedRolesAsync(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)

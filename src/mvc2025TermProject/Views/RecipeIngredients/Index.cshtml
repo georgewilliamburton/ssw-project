@@ -3,9 +3,6 @@
 @{
     ViewData["Title"] = "RecipeIngredient";
 }
-
-
-
 <h1>@ViewData["Title"]</h1>
 
 <p>
@@ -33,7 +30,7 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Recipe.Instructions)
+                @Html.DisplayFor(modelItem => item.Recipe!.Instructions)
             </td>
             <td>
                 @(item.Ingredient?.ApprovedIngredientName ?? item.Ingredient?.PendingIngredientName)

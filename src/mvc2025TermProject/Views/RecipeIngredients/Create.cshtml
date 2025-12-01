@@ -9,71 +9,67 @@
 
 <dl class="row">
 
-
     <dt class="col-sm-2">
-        @Html.DisplayNameFor(model => model.CurrentRecipe.RecipeName):
+        @Html.DisplayNameFor(model => model.CurrentRecipe!.RecipeName):
     </dt>
     <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.CurrentRecipe.RecipeName)
+        @Html.DisplayFor(model => model.CurrentRecipe!.RecipeName)
     </dd>
     <dt class="col-sm-2">
-        @Html.DisplayNameFor(model => model.CurrentRecipe.Category):
+        @Html.DisplayNameFor(model => model.CurrentRecipe!.Category):
     </dt>
     <dd class="col-sm-10">
-        @(Model.CurrentRecipe.Category?.ApprovedCategoryName ?? Model.CurrentRecipe.Category?.PendingCategoryName)
+        @(Model.CurrentRecipe!.Category?.ApprovedCategoryName ?? Model.CurrentRecipe!.Category?.PendingCategoryName)
     </dd>
     <dt class="col-sm-2">
-        @Html.DisplayNameFor(model => model.CurrentRecipe.Instructions):
+        @Html.DisplayNameFor(model => model.CurrentRecipe!.Instructions):
     </dt>
     <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.CurrentRecipe.Instructions)
+        @Html.DisplayFor(model => model.CurrentRecipe!.Instructions)
     </dd>
     <dt class="col-sm-2">
-        @Html.DisplayNameFor(model => model.CurrentRecipe.Tips):
+        @Html.DisplayNameFor(model => model.CurrentRecipe!.Tips):
     </dt>
     <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.CurrentRecipe.Tips)
+        @Html.DisplayFor(model => model.CurrentRecipe!.Tips)
     </dd>
     <dt class="col-sm-2">
         Servings:
     </dt>
     <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.CurrentRecipe.Serving)
+        @Html.DisplayFor(model => model.CurrentRecipe!.Serving)
     </dd>
     <dt class="col-sm-2">
         Prep Time (mins):
     </dt>
     <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.CurrentRecipe.PreparationTime)
+        @Html.DisplayFor(model => model.CurrentRecipe!.PreparationTime)
     </dd>
     <dt class="col-sm-2">
         Cook Time (mins):
     </dt>
     <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.CurrentRecipe.CookingTime)
+        @Html.DisplayFor(model => model.CurrentRecipe!.CookingTime)
     </dd>
     <dt class="col-sm-2">
-        @Html.DisplayNameFor(model => model.CurrentRecipe.Temperature):
+        @Html.DisplayNameFor(model => model.CurrentRecipe!.Temperature):
     </dt>
     <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.CurrentRecipe.Temperature)
+        @Html.DisplayFor(model => model.CurrentRecipe!.Temperature)
     </dd>
 
     <dt class="col-sm-2">
         Ingredients:
     </dt>
-    <dd class="col-sm-10">
-
-        
+    <dd class="col-sm-10">        
         <ul class="list-unstyled">
-            @foreach (var ingredients in Model.CurrentRecipe.Ingredients)
+            @foreach (var ingredients in Model.CurrentRecipe!.Ingredients)
         {
             <li>
                     @(ingredients.Ingredient?.ApprovedIngredientName ?? ingredients.Ingredient?.PendingIngredientName), 
                     @Html.DisplayFor(item => ingredients.Amount), 
                     @Html.DisplayFor(item => ingredients.Unit)
             </li>
-
         }
         </ul>
     </dd>
@@ -111,14 +107,9 @@
             </div>
         </form>
         <hr />
-        
-        
         <button class="btn-primary">
-
             @Html.ActionLink("Save Recipe", "Details", "Recipes", new { id= Model.CurrentRecipe.ID }, new {@class = "text-black text-decoration-none"})
-
-        </button>
-        
+        </button>        
     </div>
 </div>
 

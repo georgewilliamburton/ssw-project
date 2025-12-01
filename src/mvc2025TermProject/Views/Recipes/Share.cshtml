@@ -30,19 +30,13 @@
             <div class="form-group">
                 <label asp-for="Message" class="control-label"></label>
                 <textarea asp-for="Message" class="form-control" rows="4"></textarea>
-                <input asp-for="Message" class="form-control" type="url" rows="4"/>
             </div>
-
-            @* <button type="submit" class="btn btn-primary">Send</button> *@
-            @* <input type="submit" value="Share" class="btn btn-primary" /> *@
-
 
             <div class="form-group">
                 <input type="submit" value="Share" class="btn-primary" />
 
             </div>
 
-            @* <a asp-action="RecipeIndexDetails" asp-route-id="@Model.RecipeID" class="btn btn-secondary ms-2">Cancel</a> *@
             <div>
                 <a asp-action="RecipeIndexDetails" asp-route-id="@Model.RecipeID" class="text-decoration-none">Go Back</a>
             </div>
